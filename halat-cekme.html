@@ -1,0 +1,74 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halat Çekme</title>
+<style>
+body{margin:0;background:#14123a;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+.wrap{display:flex;gap:8px;max-width:640px;margin:auto;align-items:flex-start;padding-right:8px}aside{width:160px;flex:none;margin-top:16px;max-height:calc(100vh - 32px);overflow-y:auto;background:#221f56;border-radius:14px;padding:8px;box-sizing:border-box}.g{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;text-align:left}.g i{font-style:normal;font-size:22px;width:26px}.g img{width:26px;height:26px}.g span{flex:1;min-width:0;overflow-wrap:anywhere}.g input{width:52px;font:inherit}.g.hit{background:#ffd23f;color:#14123a;border-radius:6px}main{flex:1;min-width:0;padding:16px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;color:#ffd23f}
+.t{display:flex;gap:8px}.t div{flex:1;border-radius:14px;padding:12px;font-size:20px;font-weight:700}
+.m{background:#1769e0}.k{background:#d92d3e}
+#score{font-size:76px;font-weight:800;font-variant-numeric:tabular-nums}
+#rope{position:relative;height:60px}
+#rope:before{content:"";position:absolute;left:0;right:0;top:26px;height:8px;background:#c99b61}
+#rope:after{content:"";position:absolute;left:50%;top:5px;height:50px;border-left:2px dashed #fff}
+#knot{position:absolute;top:12px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#ffd23f;transition:left .25s;z-index:1}
+#msg{min-height:56px;font-size:22px;font-weight:700;overflow-wrap:anywhere}
+button{font:inherit;padding:10px;border:0;border-radius:10px;cursor:pointer}
+small{color:#bdb9ee;overflow-wrap:anywhere}
+
+html,body{height:100%;overflow:hidden}
+.wrap{max-width:none;height:100vh;height:100dvh;align-items:stretch;gap:1.5vmin;padding:1.5vmin;box-sizing:border-box}
+main{max-width:none;margin:0;padding:0;min-height:0;overflow-y:auto;justify-content:safe center;gap:2vh}
+main>*{flex:none}
+aside{width:clamp(150px,24vw,340px);margin:0;max-height:none}
+h1{font-size:min(7vh,8vw)}
+.t div{font-size:min(3.2vh,3.6vw)}
+#score{font-size:min(20vh,18vw);line-height:1}
+#rope{height:10vh;min-height:60px}#rope:before{top:calc(50% - 4px)}#rope:after{top:0;height:100%}#knot{top:calc(50% - 18px)}
+main>div,#msg,#round{font-size:min(2.8vh,4vw)}#msg{font-size:min(3.6vh,5vw)}
+main>.t,main>#rope{font-size:inherit}
+.g{font-size:clamp(12px,1.8vh,20px);flex-wrap:wrap}.g input{width:6ch;box-sizing:content-box;max-width:calc(100% - 12px)}.g span{min-width:7ch;overflow-wrap:break-word}
+</style>
+<div class="wrap"><main>
+<h1>Halat Çekme</h1><b>Tur <span id="round">1</span></b>
+<div class="t"><div class="m">⬅ Yoruma 1<br>MAVİ ➕<br><span id="wm">0</span> galibiyet</div><div class="k">Yoruma 2 ➡<br>KIRMIZI ➖<br><span id="wk">0</span> galibiyet</div></div>
+<div id="score">0</div>
+<div id="rope"><div id="knot"></div></div>
+<div>+500 olursa Mavi, −500 olursa Kırmızı kazanır!<br>Beğeni ve hediye de takımını güçlendirir.</div>
+<div id="msg"></div>
+<small id="status">Bağlanıyor…</small>
+<button id="full">⛶ Tam ekran</button>
+<button id="demo">Deneme modunu başlat</button>
+</main><aside><b>🎁 Hediye gücü</b><div id="gifts"></div></aside></div>
+<script>
+const GOAL=500,$=id=>document.getElementById(id),team=new Map(),last=new Map(),likes=new Map(),wins={m:0,k:0};
+let score=0,locked=false,demo=null,round=1,queue=[];
+const gifts=new Map();let saved={};try{saved=JSON.parse(localStorage.getItem("halatGuc"))||{}}catch(x){}
+function addGift(name,icon,power,pic){const key=name.toLowerCase();let g=gifts.get(key);
+if(!g){g={power:saved[key]??power};const row=document.createElement("div");row.className="g";const i=document.createElement("i");i.textContent=icon;const t=document.createElement("span");t.textContent=name;const n=document.createElement("input");n.type="number";n.min=0;n.value=g.power;n.setAttribute("aria-label",name+" gücü");
+n.oninput=()=>{g.power=Math.max(0,Math.floor(Number(n.value)||0));saved[key]=g.power;try{localStorage.setItem("halatGuc",JSON.stringify(saved))}catch(x){}};
+row.append(i,t,n);document.getElementById("gifts").append(row);g.row=row;g.icon=i;gifts.set(key,g)}
+if(pic&&/^https:/.test(pic)&&!g.pic){const m=new Image();m.src=pic;m.alt="";g.icon.replaceChildren(m);g.pic=true}return g}
+[["Rose","🌹",1],["TikTok","🎵",1],["Finger Heart","🫰",5],["Perfume","🧴",20],["Doughnut","🍩",30],["Hat and Mustache","🎩",99],["Corgi","🐶",299],["Galaxy","🌌",1000],["Lion","🦁",5000]].forEach(x=>addGift(...x));
+function draw(){$("score").textContent=(score>0?"+":"")+score;$("knot").style.left=(50-score/GOAL*45)+"%"}
+function pull(side,n,who){if(locked){queue.push([side,n,who]);return}score=Math.max(-GOAL,Math.min(GOAL,score+(side=="m"?n:-n)));draw();
+$("msg").textContent=who+(side=="m"?" ➕":" ➖")+n;
+if(Math.abs(score)==GOAL){locked=true;wins[side]++;$("w"+side).textContent=wins[side];$("msg").textContent="🏆 "+(side=="m"?"MAVİ":"KIRMIZI")+" kazandı! Son çekiş: "+who;
+setTimeout(()=>{score=0;locked=false;round++;$("round").textContent=round;draw();$("msg").textContent="Yeni tur! Çekmeye devam";const q=queue;queue=[];q.forEach(a=>pull(...a))},8000)}}
+function handle(ev,d){if(!d)return;const id=d.uniqueId;if(!id)return;const who=d.nickname||id;
+if(ev=="chat"){const c=String(d.comment||"").trim();const s=c=="1"?"m":c=="2"?"k":null;if(!s||locked)return;
+const now=Date.now();if(now-(last.get(id)||0)<2000)return;last.set(id,now);team.set(id,s);pull(s,1,who);return}
+const s=team.get(id);
+if(ev=="like"){if(!s||locked)return;const total=(likes.get(id)||0)+(Number(d.likeCount)||0);likes.set(id,total%20);const n=Math.floor(total/20);if(n)pull(s,Math.min(n,3),who)}
+if(ev=="gift"){if(d.giftType===1&&!d.repeatEnd)return;const name=String(d.giftName||"Hediye");const g=addGift(name,"🎁",Number(d.diamondCount)||1,d.giftPictureUrl);
+$("gifts").prepend(g.row);g.row.classList.add("hit");setTimeout(()=>g.row.classList.remove("hit"),1500);
+if(!s){if(!locked)$("msg").textContent=who+", hediyen için önce 1 veya 2 yaz!";return}
+const count=Number(d.repeatCount)||1,v=g.power*count;if(v)pull(s,v,who+" "+name+" ×"+count)}}
+function connect(){const ws=new WebSocket("ws://localhost:21213/");
+ws.onopen=()=>$("status").textContent="🟢 TikFinity'ye bağlandı";
+ws.onmessage=e=>{try{const m=JSON.parse(e.data);handle(m.event,m.data)}catch(x){console.warn(x)}};
+ws.onclose=()=>{$("status").textContent="🔴 TikFinity bağlantısı yok, tekrar deneniyor…";setTimeout(connect,3000)}}
+$("demo").onclick=()=>{if(demo){location.reload();return}$("demo").textContent="Denemeyi bitir (sıfırlar)";let n=0;demo=setInterval(()=>handle("chat",{uniqueId:"deneme"+n++,comment:Math.random()<.6?"1":"2"}),150)};
+const full=$("full");
+full.onclick=()=>{const p=document.documentElement.requestFullscreen?.();if(!p){$("msg").textContent="Tam ekran bu cihazda desteklenmiyor";return}p.catch(()=>$("msg").textContent="Tam ekran açılamadı")};
+document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;full.hidden=on;$("demo").hidden=on&&!demo});
+draw();connect();
+</script></html>
