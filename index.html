@@ -41,18 +41,27 @@ header{position:relative;display:flex;align-items:center;justify-content:space-b
 #clue{font-size:20px;font-weight:700;line-height:1.3;flex:none;max-width:100%}
 .sub{font-size:13px;font-weight:600;line-height:1.35;margin-top:6px;opacity:.85}
 .ans{font-size:30px;font-weight:900;color:var(--gold);letter-spacing:1px;margin-top:4px}
-#emo{font-size:48px;line-height:1.15;flex:none}
+#emo{font-size:58px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));line-height:1.15;flex:none}
+#emo.tema{font-size:30px}
 .scr{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
 .scr b{min-width:34px;height:40px;padding:0 4px;border-radius:10px;font-size:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--c),var(--b))}
-#draw{flex:1;min-height:60px;width:100%;display:flex;justify-content:center}
-#draw svg{height:100%;max-width:100%;max-height:230px;aspect-ratio:1;border-radius:16px;background:linear-gradient(#ffffff12 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,#ffffff12 1px,transparent 1px) 0 0/18px 18px,rgba(0,0,0,.28)}
-#draw path{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.05}
+#draw{flex:1 1 0;min-height:90px;width:100%;display:flex;flex-direction:column;align-items:center;gap:5px}
+#draw svg{flex:1 1 0;min-height:0;width:100%;max-height:310px;border-radius:18px;border:1.5px solid rgba(255,255,255,.2);background:linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/18px 18px,radial-gradient(circle at 50% 40%,#341b66,#120826 80%);box-shadow:inset 0 0 36px rgba(0,0,0,.45)}
+#draw path{fill:none;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.05;shape-rendering:geometricPrecision}
+#draw path.k{fill:currentColor;fill-opacity:0;transition:fill-opacity .9s}
+#draw svg.full path.k{fill-opacity:.24}
+#draw text{fill:var(--gold);font-size:26px;font-weight:900}
+#dinfo{flex:none;font-size:11.5px;font-weight:700;line-height:1.2}
+#dinfo b{color:var(--gold)}
+body.m-cizim #card{flex-grow:2.5}
+body.m-cizim #bottom{min-height:70px}
 .pen{fill:var(--gold);stroke:#fff;stroke-width:1}
 #hint{flex:none;font-size:12px;font-weight:700;padding:5px 11px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.4);max-width:100%;line-height:1.35}
 #hint.open{border:1.5px solid var(--gold);background:rgba(255,210,63,.18);animation:zoom .4s}
 #hint.off,#hint:empty{display:none}
-#tiles{display:flex;justify-content:center;gap:4px;flex:none;min-height:50px}
-.t{height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28)}
+#tiles{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 12px;flex:none;min-height:50px}
+.wd{display:flex;gap:4px}
+.t{border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28)}
 .t.on{background:linear-gradient(160deg,#fff,#ffe9a8);color:#2a0a52;border-color:var(--gold);animation:flip .5s}
 @keyframes flip{0%{transform:rotateX(90deg) scale(1.3)}100%{transform:none}}
 #puz{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
@@ -70,7 +79,7 @@ header{position:relative;display:flex;align-items:center;justify-content:space-b
 .wc.hint{background:#a8f4ff;color:#2a0a52}
 .wl{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;font-size:11px;font-weight:800}
 .wl span{padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.42)}
-.f0{background:#ff3d81!important}.f1{background:#00a86b!important}.f2{background:#ff8f00!important}.f3{background:#2979ff!important}.f4{background:#aa00ff!important}
+.f5{background:#00897b!important}.f6{background:#c62828!important}.f0{background:#ff3d81!important}.f1{background:#00a86b!important}.f2{background:#ff8f00!important}.f3{background:#2979ff!important}.f4{background:#aa00ff!important}
 .wc.miss{background:rgba(255,255,255,.55);color:#2a0a52}
 #gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:none}
 .g{padding:5px 2px;text-align:center;border-radius:13px;line-height:1.25}
@@ -236,7 +245,7 @@ body.m-bulmaca .clues .done,body.m-hazine .clues .done{color:#8a5300}
 <div id="splash"></div>
 <div id="son"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v7</h2>
+  <h2>⚙️ Yayın Paneli · v9</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
@@ -966,7 +975,119 @@ Sel gider, [kum] kalır|Geçici gider kalıcı kalır
 Mal canın [yongasıdır]|İnsan malına düşkündür
 Sona kalan [dona] kalır|Geç davranan bir şey bulamaz
 Zararın neresinden dönülse [kardır]|Hatadan erken dönmek kazançtır
-Bir fincan kahvenin kırk yıl [hatırı] vardır|Küçük ikram unutulmaz`;
+Bir fincan kahvenin kırk yıl [hatırı] vardır|Küçük ikram unutulmaz
+Ağaca balta vurmuşlar, sapı [bendendir] demiş|İhanet en yakından gelince daha çok acıtır
+Akılsız başın cezasını [ayaklar] çeker|Düşünmeden yapılan iş boşuna yorar
+Araba devrilince [yol] gösteren çok olur|İş işten geçince akıl veren çoğalır
+Ateş [düştüğü] yeri yakar|Acıyı en derinden yaşayan hisseder
+Baş başa vermeyince taş [yerinden] kalkmaz|Zor işler ancak yardımlaşmayla başarılır
+Bilmemek ayıp değil, [öğrenmemek] ayıptır|Öğrenmek her yaşta bir erdemdir
+Boş teneke çok [ses] çıkarır|Bilgisi az olan çok konuşur
+Büyük lokma ye, büyük [söz] söyleme|İddialı konuşan sonra mahcup olur
+Çivi [çiviyi] söker|Bir sorun kendine benzer bir yolla çözülür
+Damdan düşen, damdan düşenin [halinden] anlar|Aynı derdi yaşayan birbirini anlar
+Dost acı [söyler]|Gerçek dost hatanı yüzüne vurur
+El elden [üstündür]|Her ustadan daha iyi bir usta vardır
+Her işte bir [hayır] vardır|Kötü görünenin de iyi bir yanı olabilir
+Her yiğidin bir yoğurt [yiyişi] vardır|Herkesin kendine özgü bir yöntemi vardır
+Ummadık taş baş [yarar]|Küçümsenen şey büyük iş çıkarabilir
+Büyük başın [derdi] büyük olur|Sorumluluğu büyük olanın sıkıntısı da büyüktür
+Ne doğrarsan aşına, o gelir [kaşığına]|Ne yaparsan karşına o çıkar
+Sakınan göze [çöp] batar|Aşırı titizlenilen şey zarar görür
+Sütle giren huy, [canla] çıkar|Küçükken edinilen huy kolay değişmez
+Taşıma suyla [değirmen] dönmez|Zorlama kaynakla uzun süre iş yürümez
+Üzümünü ye, bağını [sorma]|Sana gelen iyiliğin kaynağını kurcalama
+Zaman her şeyin [ilacıdır]|Acılar zamanla hafifler
+Yalnız taş [duvar] olmaz|Tek başına büyük işler başarılamaz
+Aç ayı [oynamaz]|Emeğinin karşılığını alamayan iş yapmaz
+Akıl yaşta değil, [baştadır]|Zekâ yaşla ölçülmez
+Ava giden [avlanır]|Tuzak kuran kendi tuzağına düşebilir
+Bal tutan parmağını [yalar]|İşin başındaki nimetinden de yararlanır
+Bıçak yarası geçer, [dil] yarası geçmez|Kırıcı sözler kolay unutulmaz
+Çocuktan al [haberi]|Çocuklar gerçeği saklamadan söyler
+Dereyi görmeden paçaları [sıvama]|Olmadan hazırlığa girişme
+Denize düşen [yılana] sarılır|Çaresiz kalan her şeye tutunur
+Horozu çok olan köyde sabah [geç] olur|Herkesin karıştığı iş gecikir
+Kaz gelecek yerden tavuk [esirgenmez]|Büyük kazanç için küçük fedakârlık yapılır
+Kervan [yolda] düzülür|Eksikler iş sürerken tamamlanır
+Laf torbaya [girmez]|Ağızdan çıkan söz geri alınamaz
+Mart kapıdan baktırır, kazma kürek [yaktırır]|Mart ayının soğuğu aldatıcıdır
+Öfke baldan [tatlıdır]|Öfkelenen kendini kolay tutamaz
+Sabreden derviş muradına [ermiş]|Sabır sonunda meyvesini verir
+Tilkinin dönüp dolaşacağı yer [kürkçü] dükkanıdır|İnsan sonunda alıştığı yere döner
+Zorla [güzellik] olmaz|Sevgi de iş de zorlamayla olmaz
+Kurunun yanında yaş da [yanar]|Suçluların arasında suçsuz da zarar görür
+Ağlarsa anam ağlar, gerisi [yalan] ağlar|Gerçek acıyı en çok anne duyar
+Bir çiçekle [bahar] gelmez|Tek örnekle büyük sonuç çıkarılmaz
+Nerde birlik, orda [dirlik]|Birlik olan yerde huzur olur
+Körün istediği bir göz, Allah verdi [iki] göz|Umulandan fazlasına kavuşmak
+Kılavuzu karga olanın burnu [pislikten] çıkmaz|Kötü rehber insanı kötü yola sürükler
+Ayağını sıcak tut, başını [serin]|Sağlığına dikkat et, sakin kal
+Ne şiş yansın ne [kebap]|İki tarafı da gözetmek gerekir
+Ağır git ki yol [alasın]|Acele etmeyen daha çok yol kateder
+Ağlamayan çocuğa [meme] vermezler|İhtiyacını söylemeyen karşılık bulamaz
+Akacak kan damarda [durmaz]|Olacak olan engellenemez
+Akan su [yosun] tutmaz|Çalışan insan paslanmaz
+Alma [mazlumun] ahını, çıkar aheste aheste|Haksızlık bir gün karşılığını bulur
+Anasına bak [kızını] al, kenarına bak bezini al|Aile yapısı insana yansır
+Anlayana sivrisinek saz, anlamayana [davul] zurna az|Anlayışlıya ima yeter
+Aşk olmayınca [meşk] olmaz|Sevmeden bir iş gereğince yapılmaz
+At ölür meydan kalır, yiğit ölür [şan] kalır|İnsan eserleriyle anılır
+Aza kanaat etmeyen çoğu [bulamaz]|Kanaat bereket getirir
+Bal bal demekle ağız [tatlanmaz]|Söz değil iş önemlidir
+Birlikten [kuvvet] doğar|Beraberlik güç verir
+Bükemediğin eli [öpeceksin]|Yenemediğinle iyi geçin
+Cahile söz anlatmak, deveye [hendek] atlatmaktan zordur|Anlamak istemeyene laf yetmez
+Çalma elin kapısını, [çalarlar] kapını|Kötülük yapan kötülük görür
+Sürüden ayrılan koyunu [kurt] kapar|Birlikten kopan zarar görür
+Danışan dağı aşmış, danışmayan düz [yolda] şaşmış|Fikir almak yol gösterir
+Deliye her gün [bayram]|Kaygısız için her gün güzeldir
+Derdini söylemeyen [derman] bulamaz|Paylaşmayan çare bulamaz
+Eğri oturalım, [doğru] konuşalım|Gerçekleri dürüstçe söylemek gerekir
+Eken biçer, konan [göçer]|Emek verenin kazancı vardır
+El ile gelen [düğün] bayram|Herkesin başına gelen sıkıntı hafif gelir
+Elin ağzı [torba] değil ki büzesin|Dedikodunun önüne geçilmez
+Erken kalkan [yol] alır|Erken başlayan kazanır
+Gençlikte taş taşı, ihtiyarlıkta [ye] aşı|Gençken çalışan yaşlılıkta rahat eder
+Gözden ırak olan [gönülden] de ırak olur|Görüşmeyenler birbirinden uzaklaşır
+Güneş balçıkla [sıvanmaz]|Gerçek gizlenemez
+Hamama giren [terler]|Bir işe girişen zorluğuna katlanır
+Harman yel ile, düğün [el] ile olur|Her iş kendi desteğiyle yürür
+Her kuşun eti [yenmez]|Herkes her isteğe boyun eğmez
+Her şeyin bir [vakti] vardır|Sabırla zamanı beklenmeli
+Her yokuşun bir [inişi] vardır|Zorlukların sonu gelir
+İki cambaz bir [ipte] oynamaz|İki kurnaz bir arada anlaşamaz
+Misafir on [kısmetle] gelir, birini yer dokuzunu bırakır|Misafir bereket getirir
+Kalp kalbe [karşıdır]|Sevgi karşılıklıdır
+Karga kekliğe özenmiş, kendi [yürüyüşünü] unutmuş|Özenti insanı kendinden eder
+Kendi düşen [ağlamaz]|Kendi hatasının sonucuna katlanır
+Kırk yıllık Kani, olur mu [Yani]|İnsanın huyu kolay değişmez
+Koyunun olmadığı yerde keçiye [Abdurrahman] Çelebi derler|Uzman olmayınca acemi değer kazanır
+Büyük balık küçük balığı [yutar]|Güçlü zayıfı ezer
+Mum yanmayınca [pervane] dönmez|İlgi görmeyen yere kimse gelmez
+Olmaz olmaz [deme], olmaz olmaz|Her şey mümkün olabilir
+Sabır acıdır, [meyvesi] tatlıdır|Sabreden kazanır
+Sağlam kafa sağlam [vücutta] bulunur|Beden sağlığı zihni güçlendirir
+Sana vereyim bir öğüt, ununu [kendin] öğüt|Başkasına güvenmeden işini gör
+Söz gümüşse sükût [altındır]|Susmak bazen daha değerlidir
+Tatlı söz can [azığı], acı söz baş kazığı|İyi söz insanı besler
+Yanlış hesap [Bağdat'tan] döner|Hata bir gün mutlaka düzeltilir
+Yazın başı pişenin kışın [aşı] pişer|Çalışan zamanı gelince rahat eder
+Taş yerinde [ağırdır]|Herkes kendi yerinde değerlidir
+Yiğit meydanda [belli] olur|Cesaret zor anda anlaşılır
+Yol sormakla [bulunur]|Bilmediğini sormak gerekir
+Zahmetsiz [rahmet] olmaz|Emek vermeden kazanç olmaz
+Zenginin malı züğürdün [çenesini] yorar|Başkasının serveti boşa konuşulur
+Akıl akıldan [üstündür]|Danışmak faydalıdır
+Ağaç ne kadar uzasa [göğe] ermez|Her şeyin bir sınırı vardır
+Bıçak kendi sapını [kesmez]|İnsan kendine zarar vermez
+Çıkmadık candan [umut] kesilmez|Son ana kadar ümit vardır
+Baskın [basanındır]|Önce davranan kazanır
+Hazıra dağ [dayanmaz]|Üretmeden tüketen biter
+Ateşle [barut] yan yana durmaz|Tehlikeli şeyler birbirinden uzak tutulmalı
+Oynamasını bilmeyen gelin [yerim] dar demiş|Beceriksiz bahane arar
+Kabul olmayacak [duaya] amin denmez|Olmayacak işle uğraşılmaz
+Atın ölümü [arpadan] olsun|Sevilen şey uğruna risk göze alınır`;
 
 const DEYIM=`Çok sevinmek|Etekleri [zil] çalmak
 Çok şaşırmak|Küçük dilini [yutmak]
@@ -1031,7 +1152,106 @@ Gereksiz yere oyalanmak|[Ayak] sürümek
 Birini kandırmak|[Gözünü] boyamak
 Tehlikeyi göze almak|[Ateşle] oynamak
 Boş umutla beklemek|[Avucunu] yalamak
-Heyecanla beklemek|[Dört] gözle beklemek`;
+Heyecanla beklemek|[Dört] gözle beklemek
+Bir işe büyük bir hevesle girişmek|Kolları [sıvamak]
+Duyduğunu hiç önemsememek|[Kulak] ardı etmek
+Birini boş vaatlerle oyalayıp umutlandırmak|Ağzına bir parmak [bal] çalmak
+İki tarafı birbirine karşı kışkırtmak|Tavşana kaç, [tazıya] tut demek
+Yıllarca okuyup çalışarak emek vermek|Dirsek [çürütmek]
+Aynı sözü bıktırana kadar tekrar etmek|Dilinde [tüy] bitmek
+Birini ilk görüşte sevivermek|[Kanı] kaynamak
+Bir işin çok kısacık bir sürede olup bitmesi|[Göz] açıp kapayıncaya kadar
+Her konuda çok şey bilen biri olmak|[Ayaklı] kütüphane olmak
+Saklanan sırrı sonunda söyleyivermek|Baklayı [ağzından] çıkarmak
+Zor bir durumdan ucuz kurtulmak|Yakayı [sıyırmak]
+Sonunda yakalanıp ortaya çıkmak|Yakayı [ele] vermek
+Acıya ses çıkarmadan katlanmak|[Dişini] sıkmak
+Ani bir korkuyla neye uğradığını şaşırmak|[Yüreği] ağzına gelmek
+Atıp tutarak çok iddialı konuşmak|Mangalda [kül] bırakmamak
+Verdiği karardan ya da sözden dönüvermek|[Çark] etmek
+Bir işi hiç zorlanmadan yapabilmek|[Çocuk] oyuncağı olmak
+Birini telaşa sokup acele ettirmek|İki ayağını bir [pabuca] sokmak
+Söylenenleri duymamış gibi davranmak|[Oralı] olmamak
+Arkasına bakmadan hızla kaçmak|[Tabanları] yağlamak
+Daha söz bitmeden ne denmek istendiğini anlamak|[Leb] demeden leblebiyi anlamak
+Aşırı hesaplı davranıp her şeyden kâr ummak|[Sinekten] yağ çıkarmak
+Bir konuyu ince ince incelemeye almak|[Mercek] altına almak
+Durmadan konuşup karşısındakini yormak|[Kafa] şişirmek
+Konudan hiç anlamadığı için şaşkın kalmak|[Fransız] kalmak
+Çok yorulup bitkin düşmek|[Pestili] çıkmak
+Birinin konuşmasını sert biçimde kesmek|Lafı [ağzına] tıkamak
+Zor bir işte sorumluluk üstlenmek|Taşın altına [elini] koymak
+Bir yeri ayrıntısıyla bilmek|[Avucunun] içi gibi bilmek
+Çok değer verip en küçük zarardan korumak|[Gözünden] sakınmak
+Kafasını sürekli bir düşünce kurcalamak|[Aklına] takılmak
+Bir şeyi çok iyi hatırlamak için not etmek|Bir [kenara] yazmak
+Bir işte çok deneyimli olmak|Bu işin [kurdu] olmak
+Başkasının işini zorlaştırmak için engel çıkarmak|[Ayağına] çelme takmak
+Büyük bir sevinçle yerinde duramamak|[Havalara] uçmak
+Çok utanmak|Yüzü [kızarmak]
+Birine gücenip darılmak|Gönlü [kırılmak]
+Bir sırrı gizlice öğrenmek için kulak vermek|Kulak [misafiri] olmak
+Çok sevinmek, coşmak|Ayakları yere [basmamak]
+Aşırı sinirlenmek|Burnundan [solumak]
+Birinin aklını karıştırmak|Kafasını [bulandırmak]
+Çok beğenip imrenmek|Ağzının suyu [akmak]
+Bir işin sonuçsuz ve belirsiz kalması|Havada [kalmak]
+Kimsesiz ve çaresiz duruma düşmek|Ortada [kalmak]
+Bir işten tamamen uzaklaşmak|El etek [çekmek]
+Bir işi isteksizce yavaşlatmak|Ağırdan [almak]
+Büyük bir tehlikeyi atlatmak|Ucuz [kurtulmak]
+Aynı sözü durmadan tekrarlamak|Ağzında [sakız] etmek
+Çok cimri olmak|Cebinde [akrep] olmak
+Emek vermeden hazır bulduğunun üstüne oturmak|Hazıra [konmak]
+Sözünü hiç sakınmamak|Ağzına geleni [söylemek]
+Çok yorulmak|Canı [burnundan] gelmek
+Bir yeri sürekli ziyaret etmek|Kapısını [aşındırmak]
+Sabredip ses çıkarmamak|Sineye [çekmek]
+Az gelirle kimseye muhtaç olmadan geçinmek|Kendi [yağıyla] kavrulmak
+Bir şeyi çok önemseyip sürekli düşünmek|Kafaya [takmak]
+Aşırı derecede heyecanlanmak|Eli ayağı [titremek]
+Ne yapacağını bilemez hale gelmek|Eli ayağına [dolaşmak]
+Kendi gücüne uygun bir rakip ya da iş seçmek|[Dişine] göre bulmak
+Bir konuda çok bilgili olmak|Kitabını [yazmak]
+Şaşkınlıktan ne diyeceğini bilememek|Ağzı açık [kalmak]
+Bir sorunu görmemiş gibi yapmak|Görmezlikten [gelmek]
+Hiç kuşku duymadan inanmak|Gözü [kapalı] güvenmek
+Bir yeri terk edip uzaklaşmak|Pılıyı pırtıyı [toplamak]
+Öfke ya da açlıktan kendini kaybetmek|Gözü [kararmak]
+Aklına bir şeyin birden gelivermesi|Aklına [esmek]
+Birine boyun eğmek zorunda kalmak|Boynu [bükük] kalmak
+Bir şeyi büyük istekle beklemek|Yolunu [gözlemek]
+Kendini beğenmiş davranmak|Kasım kasım [kasılmak]
+Yersiz sözüne karşılık sert bir cevap almak|Ağzının [payını] almak
+Sözü gereksiz yere uzatmak|Uzun [etmek]
+Birini yüreklendirip pohpohlamak|Sırtını [sıvazlamak]
+Rahat ve tasasız yaşamak|Keyfine [bakmak]
+Hiç değiştirmeden aynen söylemek|[Harfi] harfine aktarmak
+Sıkıntı ve üzüntüyle bunalmak|İçi [daralmak]
+Birini çok etkileyip kendine bağlamak|Gönlünü [çalmak]
+Tedbirli ve dikkatli davranmak|Ayağını [denk] almak
+Kurnazca birinin ağzından bilgi almaya çalışmak|Ağzını [aramak]
+Sözünden dönmek|Ağız [değiştirmek]
+Aşırı derecede övmek|Göklere [çıkarmak]
+Birini hiçe saymak|Burun [kıvırmak]
+Bir işi becerememek, berbat etmek|Yüzüne [gözüne] bulaştırmak
+Çok şaşırıp hayran kalmak|Parmak [ısırmak]
+Birine dokunacak iğneli söz söylemek|Taş [atmak]
+Gizli bir işi ortaya çıkarmak|Foyası [meydana] çıkmak
+Heyecan ve sevinçten kıpır kıpır olmak|[Yerinde] duramamak
+Kimseye danışmadan kendi bildiğini okumak|Başına [buyruk] olmak
+Yakın çevresinin desteğini almak|Arkasında [dağ] gibi durmak
+Güvenilen birinin aldatması|Arkadan [vurmak]
+Ağır bir sorumluluğu üstlenmek|Yükün altına [girmek]
+Uykusuz kalmak|Gözünü [kırpmamak]
+Büyük bir öfkeyle bağırıp çağırmak|Ateş [püskürmek]
+Hiç kimsenin geçmesine izin vermemek|Kuş [uçurtmamak]
+Birini gözetip korumak|Göz [kulak] olmak
+Çok üzülüp acı çekmek|Yüreği [yanmak]
+Sözünün dinlenmeyeceğini bile bile konuşmak|Boşa [nefes] tüketmek
+Beklenmedik bir haberle sarsılmak|Başından aşağı [kaynar] sular dökülmek
+Kimseye belli etmeden gözetlemek|Göz [ucuyla] bakmak
+Bir işe büyük istekle girişmek|Dört elle [sarılmak]`;
 
 const BILMECE=`Ben giderim o gider, arkamda tin tin eder|gölge
 Dağdan gelir, taştan gelir, kükremiş aslan gibi gelir|sel
@@ -1082,7 +1302,118 @@ Geceleri gelir, gündüz kaçar, gözle görülür elle tutulmaz|karanlık
 Kanadı yok uçar, gözü yok ağlar|bulut
 Bahçede durur beyaz adam, güneş çıkınca yok olur|kardan adam
 Kışın gelir, baharda gider, her yeri beyaza boyar|kar
-Yerden biter, şapkası var, yağmuru sever|mantar`;
+Yerden biter, şapkası var, yağmuru sever|mantar
+Gövdem tahtadan, içimde simsiyah bir can; yazdıkça kısalırım, açacağı görünce titrerim. Ben neyim?|kurşun kalem/kalem
+Dört bir yanım su ama bir damla içemem; üstümde ağaç biter, insan yaşar, haritada nokta gibiyim.|ada
+Karnımda su fokurdar, burnumdan buhar tüter; kaynadığımda ıslık çalar, sofraya sıcak haber getiririm.|çaydanlık
+Kapıdan girmez, pencereden süzülür; sabah yatağına uzanır, akşam olunca sessizce çekip gider.|güneş ışığı/güneş
+Boyum küçük ama sesim büyük; sabah olunca bağırır durur, beni susturan da hemen uykuya döner.|çalar saat/alarm/saat
+Sırtında tepecikler taşır, kum denizinde günlerce su içmeden yürür, kirpikleri upuzundur.|deve
+Gözleri gece fener gibi parlar, başını neredeyse arkasına kadar çevirir, herkes uyurken avlanır.|baykuş
+Sekiz bacağım var, ipeğimi kendim üretirim; evimi köşe başlarına ağ ağ örerim.|örümcek
+Kuşum ama uçamam; buzların üstünde paytak paytak yürür, smokin giymiş gibi görünürüm.|penguen
+Önce yerde sürünen bir tırtıldım, sonra uzun bir uyku uyudum, uyandığımda rengârenk kanatlarım vardı.|kelebek
+Upuzun burnumla su fışkırtır, ağaç devirir, yük taşırım; yelpaze gibi iki kulağım var.|fil
+Boyum küçük, gücüm büyük; kendimden ağırını taşır, yaz boyu kışlık erzak biriktiririm.|karınca
+Altıgen odalar örer, çiçekten çiçeğe konar, kahvaltı sofrasının altın tatlısını ben yaparım.|arı/bal arısı
+Püsküllü sarı saçlarım, yapraktan elbisem var; közde ya da kaynar suda pişince lezzetlenirim.|mısır
+Sert kabuğumu kırarsan beyin gibi kıvrım kıvrım içimi bulursun; baklavanın içinde de olurum.|ceviz
+Toprağa gömülü turuncu bir kazığım, yeşil saçlarım dışarıda; tavşanlar beni çok sever.|havuç
+Külahta da olurum, çubukta da; güneşi görünce eriyip akar, çocukları peşimden koştururum.|dondurma
+İki kanadım var ama uçamam; açılırım, kapanırım, camım sayesinde dışarıyı seyredersin.|pencere
+Üstüme basa basa yukarı çıkarsın, yine üstüme basarak inersin ama ben hiç kıpırdamam.|merdiven
+Her gün bir yaprağım kopar, incelirim de incelirim; yılın sonunda işim biter.|takvim
+Ağzım yok konuşurum, kulağım yok dinlerim; cebinde uyur, şarjım bitince susarım.|telefon/cep telefonu
+Kayalıkların başında dikilir, gece boyu döne döne ışık saçar, gemilere yol gösteririm.|deniz feneri/fener
+Motorum yok, iki tekerim var; pedalıma basarsan giderim, durursan dengemi kaybederim.|bisiklet
+Rüzgârla kollarımı döndürür, buğdayı una çeviririm; Don Kişot beni dev sanmıştı.|yel değirmeni/değirmen
+Yaz kış yeşil kalırım, yılbaşında süslenirim, kozalaklarım yere pat pat düşer.|çam ağacı/çam
+Yağmur dinince güneşle gökyüzüne köprü kurarım; yedi rengim var ama üstümden geçilmez.|gökkuşağı
+Kışın camlara ince ince resim çizerim, otları beyaza boyarım, güneş değince kaybolurum.|kırağı/don
+Bir ağzımdan girer, öbür ağzımdan çıkarsın; içim karanlık, trenler içimden vızır vızır geçer.|tünel
+Yelkenim rüzgârı yakalar, suyun üstünde kayar giderim, limana varınca demir atarım.|yelkenli/tekne
+Ağaçtan doğarım, bembeyazım; üstüme yazılır, çizilir, katlanınca uçak olurum.|kağıt/kâğıt
+Kristal gibi altı kollu bir yıldızım; avucuna konunca erir, kardeşlerimle her yeri örterim.|kar tanesi/kar
+Ateşin çocuğuyum ama elim kolum yok; havaya karışır, gözleri yaşartırım.|duman
+Dışım kahverengi tüylü, içim bembeyaz ve sulu; sahildeki palmiyelerde yetişirim.|hindistan cevizi
+Boynum upuzun, en yüksek dallardaki yaprakları yerim; benekli kıyafetimi hiç çıkarmam.|zürafa
+Ata benzerim ama çizgili pijama giyerim; Afrika ovalarında sürüyle koşarım.|zebra
+Yaz gecelerinde küçük bir fener gibi yanıp sönerek bahçelerde dolaşan böceğim.|ateş böceği
+Kırmızı elbisemde siyah benekler var; parmağına konarsam şans getirdiğimi söylerler.|uğur böceği
+Koca gagamın altında torbam var, balığı orada taşırım. Deniz kıyısının iri kuşuyum.|pelikan
+Tek ayak üstünde uyur, pembe tüylerimle göl kıyısında salınarak yürürüm.|flamingo
+Yavrumu karnımdaki kesede taşır, iki ayağımla zıp zıp zıplayarak yol alırım.|kanguru
+Elbisemin rengini istediğim zaman değiştiririm; iki gözüm ayrı ayrı her yöne bakar.|bukalemun
+Bileğine sarılır, tik tak ederek geçip giden vakti gözünün önüne seririm.|kol saati/saat
+İçimde binlerce dünya var; sayfa çevirdikçe gezersin, raflarda sessizce beklerim.|kitap
+Gündüz uyur gece gezer, başının üstünde fener taşır, karanlıkta yolunu gözetir.|far/araba farı
+Bir ağzı var konuşmaz, kulpu var tutulur, sabah çayını o kucaklar.|fincan/bardak/kupa
+Kapısı var kilidi yok, içinde kış hiç bitmez, evin süt ve yoğurt bekçisidir.|buzdolabı
+Ne kadar çok yıkarsa o kadar küçülür, sonunda köpük olur uçar gider.|sabun
+Ağzı var dişleri yok, kâğıdı ikiye böler, iki bacağını hiç ayırmadan duramaz.|makas
+Sıkınca ağlar, bırakınca kurur, mutfakta ve banyoda çalışkan bir dosttur.|sünger/bez
+Kanadı var uçamaz, sıcakta döner durur, serinlik dağıtır odaya.|vantilatör/pervane
+Başını döverler sesi çıkmaz, tahtaya girer tutunur, resimleri duvarda tutar.|çivi
+İçi boş dışı tok, vurdukça bağırır, düğünlerin baş misafiridir.|davul
+Bir sapı var iki kulağı yok, kaynar suyun içinde dönüp durur, çorbayı karıştırır.|kaşık/kepçe
+Ağzı açık dört yana, rüzgârla dolar, evlerin penceresinde dans eder.|perde
+Geceleri baş aşağı asılır, kulaklarıyla görür, kanadı kuşa benzemez.|yarasa
+Damarı var kanı yok, sonbaharda sararır, yere düşünce hışırdar.|yaprak
+Sesim var bedenim yok, dağa seslenirsen sana aynı sözü geri veririm.|yankı
+Ne kadar doldurursan doldur asla dolmaz, içinden her şey akıp gider.|süzgeç/kevgir
+Bir oda dolusu insanı taşır ama adım atmaz, düğmeye basınca katlar değiştirir.|asansör
+Başında yeşil taç, sırtında pul gibi kabuk, tropik bahçenin kralı.|ananas
+Yeşilim ekşiyim, bahçede salkım salkım büyürüm, turşuya da katılırım.|koruk
+Ağzı var yemez, teknesi var yüzmez, avlunun orta yerinde su verir.|çeşme/musluk
+Dört kardeş yan yana gider, biri öne geçemez, arabayı taşırlar.|tekerlek/tekerlekler/teker
+Bir ucu evde bir ucu yolda, dışarıdakiyle içeridekini konuşturur.|zil/kapı zili
+Kulağı var duymaz, içine ekmek koyarsın, kızartıp geri fırlatır.|tost makinesi/ekmek kızartma makinesi
+Konuşmaz ama öğretir, tahtada iz bırakıp toz olur.|tebeşir
+İçine yazılır, sırtında harfler, parmaklar tuşlarında dans eder.|klavye
+Kulağa takılır, müziği sadece sana dinletir.|kulaklık
+Yanlışlarımı siler, kendisi küçülür gider.|silgi
+Sırtımda taşırım okulu, içimde defterler, kalemler.|çanta/okul çantası
+Yaz gelince açılır, kışın köşede uyur, güneşten ve yağmurdan korur.|şemsiye
+Gece başını bana bırakırsın, sabah çukurumu düzeltip kabartırsın.|yastık
+Uzun saplı, sık saçlı; evin her köşesini dolaşır, tozu önüne katıp götürür.|süpürge/elektrik süpürgesi
+Karnım sıcacık, tabanım kaygan; gömleklerdeki kırışıkları kovalarım.|ütü
+İki kefem var, ne yalan söylerim ne kayırırım, ağır gelen aşağı iner.|terazi
+İçimde şehirler var ama evi yok, nehirler var ama suyu yok, dağlar var ama taşı yok.|harita
+İki yakayı el ele tutuşturur, altımdan sular akar, üstümden insanlar geçer.|köprü
+İçime nefes dolunca şişer de şişerim, elden kaçarsam gökyüzüne yükselirim.|balon
+Kanadım var ama tüyüm yok, bulutların üstünde yüzlerce yolcu taşırım.|uçak
+Demirden yolda upuzun bir kuyruk, düdüğü ötünce istasyonlar uyanır.|tren
+Tekme yer ama küsmez, ağlara değince binlerce kişi ayağa fırlar.|top/futbol topu
+İki ipe asılır, ileri geri gider gelir, çocukları göklere doğru uçurur.|salıncak
+Merdivenle tırmanılır, popo üstü inilir, parkların en neşeli kayağıdır.|kaydırak
+Sessizce gelir, göz kapaklarını ağırlaştırır, seni düşler ülkesine götürür.|uyku
+Uzar gider dağlar aşar, üstünden herkes geçer ama kendisi yerinden kıpırdamaz.|yol
+İki yüzüm var ama yalancı değilim; cebinde şıngırdar, kumbarada birikirim.|madeni para/bozuk para/para
+Yüzlerce minik dişim var, bir çekişte kenetlenir, montunu kapatırım.|fermuar
+İkiz doğarız, ayaklarda yaşarız; çamaşır makinesinde birimiz hep kaybolur.|çorap
+Başın üstünde oturur, güneşte gölge, kışın sıcaklık verir.|şapka/bere
+Hem suda hem karada yaşarım, akşamları göl kıyısında koro kurarım.|kurbağa
+Dikenli bir ceket giyerim, korkunca kendimi top yapar saklanırım.|kirpi
+Ayağım yok süzülerek giderim, dar gelince eski giysimi üstümden sıyırırım.|yılan
+Yan yan yürürüm, iki kıskacım var, kumsalda delik kazıp saklanırım.|yengeç
+Bahar müjdecisiyim, uzun bacaklı, bacaların üstüne yuva yaparım.|leylek
+Kırmızı elbisemin üstü nokta nokta, başımda yeşil bir şapka taşırım.|çilek
+Salkım salkım asılırım; kurutursan atıştırmalık, kaynatırsan tatlı şurup olurum.|üzüm
+Dalda yeşil, salamurada kararırım; kahvaltının küçük, yağlı konuğuyum.|zeytin
+Yaprak yaprak sarınırım, kocaman bir top olurum; sarmam da turşum da lezzetlidir.|lahana
+Un, su ve maya ile doğarım, sıcak fırında kabarır, sofranın baş tacı olurum.|ekmek
+Denizden gelir, yemeğe tat verir; fazla kaçırırsan yüzün buruşur.|tuz
+Rengi yok, kokusu yok, tadı yok; ama onsuz hiçbir canlı yaşayamaz.|su
+Yer yer doymaz, su içirirsen ölür; kışın başında herkes toplanır.|ateş
+Elle tutulmaz, yolu gözden saklar, sabahları şehri beyaz bir tülle örter.|sis
+Yumağa bayılır, mırıl mırıl uyur, patisiyle yüzünü yıkar.|kedi
+Sabah akşam süt veririm, çayırda ağır ağır geviş getiririm.|inek
+Sekiz kolum, vantuzlu parmaklarım var, tehlikede mürekkep püskürtüp kaçarım.|ahtapot
+Uzun gövdemde mercekler saklarım, gökyüzündeki gezegenleri ayağına getiririm.|teleskop
+Kuzeyi hiç unutmam, kaybolursan iğnemle yolunu gösteririm.|pusula
+Kendim küçüğüm ama demir görünce tutunur, bir daha bırakmam.|mıknatıs
+Yazın bana sarınan olmaz, kışın üstüne serilip sıcacık uyutan benim.|yorgan/battaniye
+İlik denen kapıdan girer, gömleğinin iki yanını birleştiririm.|düğme`;
 
 const TARIH=`İstanbul hangi yıl fethedildi?|1453|29 Mayıs 1453
 İstanbul'u fetheden padişah kimdir?|fatih/mehmet|Fatih Sultan Mehmet o sırada 21 yaşındaydı
@@ -1167,75 +1498,432 @@ Büyük Taarruz hangi yıl yapıldı?|1922|26 Ağustos 1922
 30 Ağustos hangi bayramdır?|zafer|Zafer Bayramı
 Atatürk hangi sarayda hayatını kaybetti?|dolmabahçe|10 Kasım 1938
 Anıtkabir hangi şehirdedir?|ankara|Ankara
-Dünyanın ilk kadın savaş pilotlarından Türk kimdir?|sabiha/gökçen|Sabiha Gökçen`;
+Dünyanın ilk kadın savaş pilotlarından Türk kimdir?|sabiha/gökçen|Sabiha Gökçen
+1071 yılında Sultan Alp Arslan'ın Bizans imparatoru Romen Diyojen'i yenerek Anadolu kapılarını Türklere açtığı savaş hangisidir?|malazgirt meydan muharebesi/malazgirt savaşı/malazgirt|26 Ağustos 1071|⚔️🐎
+1453 yılında dev toplar döktüren, donanmasını karadan yürüterek Bizans'ın başkentini alan padişah kimdir?|fatih sultan mehmet/fatih/ikinci mehmet/mehmet|Fethedildiğinde 21 yaşındaydı|⚓🏰
+1326 yılında Bursa'yı alarak Osmanlı'ya ilk büyük başkentini kazandıran beyliğin ikinci hükümdarı kimdir?|orhan gazi/orhan bey/orhan|Osman Gazi'nin oğlu Orhan Gazi|🏙️👑
+1389'da Kosova'da büyük bir zafer kazandıktan sonra savaş meydanında hayatını kaybeden padişah kimdir?|birinci murad/murad hüdavendigar/murad/murat|I. Murad Hüdavendigâr|⚔️🌾
+1402'de Ankara Savaşı'nda Yıldırım Bayezid'i yenerek Osmanlı'yı Fetret Devri'ne sürükleyen hükümdar kimdir?|timur/aksak timur/emir timur|Timur|🐘⚔️
+1517 yılında Mısır'ı alarak Memlük Devleti'ne son veren ve halifeliği Osmanlı'ya taşıyan padişah kimdir?|yavuz sultan selim/yavuz/selim/birinci selim|I. Selim, Yavuz lakabıyla anılır|🐪👑
+Kanuni Sultan Süleyman'ın 1526'da Macar ordusunu yalnızca birkaç saatte yendiği ünlü meydan savaşı hangisidir?|mohaç meydan muharebesi/mohaç savaşı/mohaç|29 Ağustos 1526|⚔️⏱️
+1699 yılında imzalanan ve Osmanlı'nın ilk kez çok büyük topraklar kaybettiği antlaşmanın adı nedir?|karlofça antlaşması/karlofça|Gerileme dönemi başladı kabul edilir|📜✒️
+1774'te Rusya ile imzalanan ve Kırım'ın Osmanlı'dan ayrılmasının önünü açan ağır antlaşma hangisidir?|küçük kaynarca antlaşması/küçük kaynarca/kaynarca|1774, Küçük Kaynarca|📜❄️
+1839'da Gülhane Parkı'nda okunan ve herkesin can, mal ve namus güvencesini ilan eden ferman hangisidir?|tanzimat fermanı/tanzimat/gülhane hattı hümayunu|Mustafa Reşid Paşa okudu|🌳📜
+1876'da ilan edilen ve Türk tarihinin ilk anayasası sayılan metnin adı nedir?|kanun-i esasi/kanuni esasi/kanunu esasi|II. Abdülhamid döneminde|📘⚖️
+1826'da Yeniçeri Ocağı'nı kaldırıp yerine yeni bir ordu kuran yenilikçi padişah kimdir?|ikinci mahmud/mahmud/ikinci mahmut/mahmut|Bu olaya Vaka-i Hayriye denir|🛡️🔁
+Osmanlı'da matbaayı kurarak ilk Türkçe kitapları basan, aslen Macar kökenli devlet adamı kimdir?|ibrahim müteferrika/müteferrika|1727'de kuruldu|🖨️📚
+Pasarofça Antlaşması'yla başlayıp Patrona Halil İsyanı'yla sona eren, çiçekli bahçeleriyle anılan döneme ne denir?|lale devri|1718-1730|🌷🎻
+Padişahın ve vezirlerin Topkapı Sarayı'nda devlet işlerini görüştüğü en yüksek meclisin adı nedir?|divan-ı hümayun/divanı hümayun/divan|Kubbealtı'nda toplanırdı|🏛️🗣️
+1919'da Mustafa Kemal'i İstanbul'dan Samsun'a götürerek Millî Mücadele'yi başlatan vapurun adı nedir?|bandırma vapuru/bandırma|19 Mayıs 1919|🚢🇹🇷
+"Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır" sözünün yer aldığı genelge hangisidir?|amasya genelgesi/amasya tamimi/amasya|22 Haziran 1919|📣🍎
+1919 yazında doğu illerinin temsilcilerini toplayan ve manda fikrini reddeden kongre nerede yapıldı?|erzurum kongresi/erzurum|23 Temmuz 1919'da açıldı|🏔️🤝
+4 Eylül 1919'da toplanıp bütün direniş cemiyetlerini tek çatı altında birleştiren kongre hangisidir?|sivas kongresi/sivas|Anadolu ve Rumeli Müdafaa-i Hukuk|🤝🇹🇷
+22 gün 22 gece süren ve ardından Mustafa Kemal'e Gazi unvanı verilen büyük savaş hangisidir?|sakarya meydan muharebesi/sakarya savaşı/sakarya|1921, Polatlı önleri|⚔️🌊
+30 Ağustos 1922'de kazanılan ve Başkomutanlık Meydan Muharebesi diye anılan savaş nerede yapıldı?|dumlupınar/dumlupınar meydan muharebesi|Kütahya'nın ilçesi|🎖️🇹🇷
+1923 yazında İsviçre'de imzalanan ve yeni Türkiye'yi dünyaya kabul ettiren barış antlaşması hangisidir?|lozan antlaşması/lozan barış antlaşması/lozan|24 Temmuz 1923|🕊️🖋️
+Halifeliğin kaldırıldığı gün çıkarılan ve bütün okulları tek çatı altında toplayan yasanın adı nedir?|tevhid-i tedrisat kanunu/tevhidi tedrisat/tevhid-i tedrisat|3 Mart 1924|🏫📗
+Lozan'da Türk heyetine başkanlık eden ve Cumhuriyet'in ilk başbakanı olan devlet adamı kimdir?|ismet inönü/inönü/ismet paşa/ismet|Sonra ikinci cumhurbaşkanı oldu|🎖️🏛️
+Atatürk'ün 1927'de altı gün boyunca okuyarak Kurtuluş Savaşı'nı anlattığı büyük eserinin adı nedir?|nutuk/büyük nutuk/söylev|Okunması 36 saati aştı|📕🎙️
+1925'te köylünün yükünü hafifletmek için kaldırılan, tarım ürününden alınan eski verginin adı nedir?|aşar vergisi/aşar/öşür|Üründen yaklaşık onda bir alınırdı|🌾💰
+Atatürk'ün 1925'te Ankara'da kurdurduğu ve bugün de herkesin gezdiği örnek tarım işletmesi hangisidir?|atatürk orman çiftliği/orman çiftliği/aoç|1937'de hazineye bağışladı|🌳🥛
+Harf Devrimi'nden sonra yetişkinlere yeni yazıyı öğretmek için açılan okuma yazma kurslarına ne denir?|millet mektepleri/millet mektebi|1929'da faaliyete başladı|✏️👵
+Kadınlara milletvekili seçilme hakkı 1934'te tanındıktan sonra ilk kadın vekiller hangi yıl Meclis'e girdi?|1935|8 Şubat 1935 seçimi|👩‍⚖️🗳️
+Firavun II. Ramses ile Hititlerin imzaladığı, bilinen en eski yazılı barış antlaşması hangi adla anılır?|kadeş antlaşması/kadeş barışı/kadeş|Bir kopyası İstanbul Arkeoloji Müzesi'nde|🤝🏺
+"Göze göz, dişe diş" ilkesiyle anılan ve taş bir sütuna kazınan ünlü eski yasalar hangi Babil kralına aittir?|hammurabi/kral hammurabi|MÖ 18. yüzyıl|⚖️🪨
+Uruk ve Ur gibi şehirleri kuran, çivi yazısını geliştiren Mezopotamya uygarlığı hangisidir?|sümerler/sümer|Yazı yaklaşık 5.000 yıl önce|✍️🏺
+Frigya'nın başkenti olan, Büyük İskender'in meşhur düğümü kılıcıyla kestiği antik şehir hangisidir?|gordion/gordiyon|Ankara Polatlı yakınında|🪢🗡️
+Kral Karun'un zenginliğiyle anılan ve tarihte ilk sikkeyi bastığı kabul edilen Anadolu krallığı hangisidir?|lidya krallığı/lidyalılar/lidya|Başkenti Sardes|🪙👑
+Van Kalesi çevresinde kurulan Urartu Devleti'nin başkentinin adı neydi?|tuşpa|Tuşpa|🏯🏔️
+Çorum'da kalıntıları bulunan, Aslanlı Kapı'sıyla ünlü Hitit başkentinin adı nedir?|hattuşa/hattuşaş/boğazköy|UNESCO Dünya Mirası|🦁🚪
+Dünyanın yedi harikasından Artemis Tapınağı, bugünkü İzmir'de hangi antik kentte bulunuyordu?|efes antik kenti/efes/ephesus|Selçuk ilçesi yakınında|🏛️🏹
+Antik dünyanın harikalarından Mausoleum'un yükseldiği, bugünkü Bodrum'un eski adı nedir?|halikarnassos/halikarnas|"Mozole" sözcüğü buradan gelir|⛵🏛️
+Makedonya'dan yola çıkıp Hindistan'a kadar uzanan dev bir imparatorluk kuran genç hükümdar kimdir?|büyük iskender/iskender/aleksandros|32 yaşında hayatını kaybetti|🐎🌍
+Roma'da MÖ 44 yılında senato toplantısında suikasta uğrayan ünlü komutan ve devlet adamı kimdir?|jül sezar/julius caesar/julius sezar/sezar|15 Mart, MÖ 44|🗡️🏛️
+Bizans imparatoru olarak bugünkü Ayasofya'yı 532 ile 537 yılları arasında yaptıran kimdir?|justinianus/justinyen/jüstinyen|Yapımı yaklaşık 5 yıl sürdü|⛪🕌
+1215 yılında İngiltere'de kralın yetkilerini yazılı olarak ilk kez sınırlayan ünlü belge hangisidir?|magna carta/büyük ferman|Hukuk devletinin öncülerinden|📜👑
+1498'de Afrika'nın güneyinden dolaşarak Hindistan'a deniz yoluyla ulaşan Portekizli kaptan kimdir?|vasco da gama/vasco/da gama|Baharat yolunu değiştirdi|⛵🌶️
+Venedik'ten yola çıkıp Kubilay Han'ın sarayına ulaşan ve gördüklerini kitaplaştıran gezgin kimdir?|marco polo/polo|13. yüzyıl|🐫📖
+Dünya'nın Güneş etrafında döndüğünü savunduğu için yargılanan İtalyan bilim insanı kimdir?|galileo galilei/galileo/galile|Teleskopla Jüpiter'in uydularını gördü|🔭☀️
+Güneş merkezli evren modelini 1543'te yayımladığı kitapla anlatan Polonyalı gök bilimci kimdir?|kopernik/copernicus/nikolas kopernik|Nikolas Kopernik|☀️🌍
+Semerkant'ta dev bir gözlemevi kuran, gök bilimci olarak da tanınan Timurlu hükümdarı kimdir?|uluğ bey|Uluğ Bey Rasathanesi|🌌📐
+"Tıbbın Kanunu" adlı eseri yüzyıllarca Avrupa'da ders kitabı olarak okutulan büyük bilgin kimdir?|ibn-i sina/ibni sina/ibn sina/avicenna|Batı'da Avicenna diye anılır|📗⚕️
+Dağın tepesinden ufka bakarak Dünya'nın yarıçapını şaşırtıcı doğrulukla hesaplayan 11. yüzyıl bilgini kimdir?|biruni/el biruni|Ebu Reyhan el-Bîrûnî|⛰️📐
+Kitabından "cebir" sözcüğü doğan ve adı "algoritma" kelimesine ilham veren 9. yüzyıl matematikçisi kimdir?|harezmi/el harezmi/harizmi|Muhammed bin Musa el-Harezmi|➗🔢
+14. yüzyılda Avrupa'nın nüfusunun çok büyük bir bölümünü alıp götüren korkunç salgın hastalık hangisidir?|veba/kara veba/kara ölüm|Tarihte "Kara Ölüm" diye anılır|🐀⚰️
+Neil Armstrong ve Buzz Aldrin'i 1969'da Ay'a götüren ünlü uzay görevinin adı nedir?|apollo 11/apollo on bir|Temmuz 1969|🚀🌕
+And Dağları'nın tepesinde İnkaların kurduğu, "kayıp şehir" diye anılan yerleşim hangisidir?|machu picchu/maçu piçu|Peru'dadır|🦙⛰️
+Osmanlı'da devşirme çocuklar arasından yetiştirilen, maaşlı ve sürekli yaya askerlere ne ad verilirdi?|yeniçeri/yeniçeriler|Kapıkulu ordusunun parçası|🪖🥁
+İstanbul'un Haliç kıyısındaki Galata Kulesi'ni bugünkü hâliyle 14. yüzyılda yaptıran İtalyan denizciler kimlerdir?|cenevizliler/ceneviz|1348'de yapıldı|🗼⛵
+İstanbul'un iki yakasını birleştiren ilk asma köprü, Cumhuriyet'in 50. yılında hangi yıl açıldı?|1973|30 Ekim 1973|🌉🇹🇷
+Osmanlı Devleti'nde "kaime" adı verilen ilk kâğıt para hangi padişahın döneminde piyasaya çıkarılmıştır?|abdülmecid/abdülmecit/sultan abdülmecid|1840 yılında|💵🏛️
+Birinci Meşrutiyet 1876'da ilan edildiğinde tahta yeni çıkan ve 33 yıl hüküm süren Osmanlı padişahı kimdir?|ikinci abdülhamid/abdülhamid/abdülhamit/ikinci abdülhamit|1876-1909 arası|👑📜
+II. Abdülhamid döneminde Şam'dan Medine'ye kadar döşenen ve hacıların yolunu kısaltan ünlü hat hangisidir?|hicaz demiryolu/hicaz demir yolu/hicaz|1908'de Medine'ye ulaştı|🚂🕌
+Mimar Sinan'ın İstanbul'da Kanuni Sultan Süleyman adına yaptığı ve "kalfalık eserim" dediği cami hangisidir?|süleymaniye camii/süleymaniye/süleymaniye cami|Ustalık eseri ise Selimiye|🕌📐
+Mimar Sinan'ın Kanuni'nin genç yaşta ölen oğlu Mehmed anısına yaptığı, "çıraklık eserim" dediği cami hangisidir?|şehzade camii/şehzadebaşı camii/şehzade/şehzadebaşı|İstanbul Fatih'te|🕌🧱
+Fransız İhtilali'nde Parislilerin 14 Temmuz 1789 günü basarak ele geçirdiği kale-hapishanenin adı nedir?|bastille/bastil/bastille hapishanesi|Fransa'nın millî günü|🏰🇫🇷
+1917 Ekim Devrimi ile Rusya'da iktidarı ele geçiren Bolşeviklerin önderi kimdir?|lenin/vladimir lenin|Sovyetler Birliği'nin kurucusu|🚩❄️
+İkinci Dünya Savaşı'nda 6 Haziran 1944'te Müttefik askerlerinin büyük çıkarmayı yaptığı Fransız bölgesi hangisidir?|normandiya/normandiya kıyıları|Tarihe "D-Day" diye geçti|⚓🏖️
+1969'da Neil Armstrong'un ardından Ay yüzeyine ayak basan ikinci insan kimdir?|buzz aldrin/aldrin/edwin aldrin|Apollo 11 mürettebatı|🌕👨‍🚀
+1961'de yükseltilip 1989'da yıkılan ve bir başkenti tam ortadan ikiye bölen ünlü engelin adı nedir?|berlin duvarı/duvar|Soğuk Savaş'ın simgesiydi|🧱🔨
+1799'da Mısır'da bulunan ve hiyerogliflerin çözülmesini sağlayan üç yazılı ünlü taşa ne ad verilir?|rosetta taşı/rosetta/reşit taşı|British Museum'da sergileniyor|🪨📜
+Antik Mısır hiyerogliflerini 1822'de ilk kez çözmeyi başaran Fransız bilginin soyadı nedir?|champollion/şampolyon|Rosetta Taşı sayesinde|🔍🇪🇬
+Amerika kıtasına adı verilen, yeni toprakların ayrı bir kıta olduğunu savunan İtalyan denizci kimdir?|amerigo vespucci/vespucci/amerigo|Amerika adı ondan gelir|🌎🧭
+Büyük Selçuklu Devleti'nin ünlü veziri olan ve "Siyasetname" adlı eseri yazan devlet adamı kimdir?|nizamülmülk/nizam ül mülk|Alparslan ve Melikşah'ın veziri|📘🏛️
+İngiltere'nin başkenti olmadan önce Byzantion denilen şehri Roma'nın yeni başkenti yapan imparator kimdir?|konstantin/büyük konstantin/constantinus/birinci konstantin|330 yılında|🏛️👑
+Mısır'da Gize'de bulunan ve dünyanın yedi harikasından günümüze ulaşabilen tek yapı hangisidir?|keops piramidi/büyük piramit/keops/gize piramidi/büyük piramidi|Yaklaşık 4.500 yıllık|🔺🐪
+Kurtuluş Savaşı'ndaki destansı direnişi nedeniyle 1973'te adının başına "Kahraman" eklenen şehir hangisidir?|kahramanmaraş/maraş|TBMM kararıyla|🏅🏙️
+1402 Ankara Savaşı'ndan sonra Osmanlı şehzadelerinin taht kavgasıyla geçen 11 yıllık döneme ne denir?|fetret devri/fetret dönemi/fetret|1402-1413 arası|⚔️👑
+Fetret Devri'ne son verip Osmanlı birliğini yeniden kurduğu için "ikinci kurucu" sayılan padişah kimdir?|çelebi mehmet/birinci mehmet/çelebi mehmed/mehmet çelebi|1413'te tek başına tahtta|👑🧩
+Lale Devri'nin kapısını açan, Osmanlı'nın 1718'de Avusturya ve Venedik ile imzaladığı antlaşma hangisidir?|pasarofça antlaşması/pasarofça|Balkanlar'da imzalandı|✍️🌷
+1571 yılında Osmanlı donanmasının Haçlı donanması karşısında ağır kayıp verdiği deniz savaşı hangisidir?|inebahtı/inebahtı deniz savaşı/lepanto|Yunanistan kıyılarında|⚓🔥
+Barbaros Hayreddin Paşa'nın 1538'de Haçlı donanmasını yenerek Akdeniz'de üstünlüğü sağladığı zafer hangisidir?|preveze/preveze deniz zaferi/preveze deniz savaşı|27 Eylül Deniz Kuvvetleri Günü|⚓🏆
+Cumhuriyet döneminde 1926 yılında İsviçre örneğinden alınarak kabul edilen ve aile hayatını düzenleyen kanun hangisidir?|medeni kanun/türk medeni kanunu|Kadın erkek eşitliğinde büyük adım|⚖️👨‍👩‍👧
+Birinci Dünya Savaşı'nı tetikleyen 1914 Saraybosna suikastında öldürülen veliaht kimdir?|franz ferdinand/arşidük franz ferdinand/ferdinand|Avusturya-Macaristan veliahtı|🕊️💥
+Çanakkale'de vinç bozulunca 275 kiloluk top mermisini sırtlayıp namluya süren kahraman er kimdir?|seyit onbaşı/koca seyit/seyit ali|Rumeli Mecidiye Tabyası'nda|💪🎖️
+93 Harbi'nde Erzurum'daki Aziziye Tabyası'nın savunulmasında kahramanlığıyla tanınan Türk kadını kimdir?|nene hatun|1877 yılında|🏔️👩
+İzmir'in 15 Mayıs 1919'daki işgalinde düşmana ilk kurşunu atan gazeteci kimdir?|hasan tahsin|Asıl adı Osman Nevres|📰🔫
+Çin'den başlayıp Orta Asya ve Anadolu üzerinden Avrupa'ya uzanan ünlü kervan güzergâhının adı nedir?|ipek yolu|Kervansaraylar bu yol için yapıldı|🐫🧵
+Bodrum'da (Halikarnassos) doğan ve "tarihin babası" olarak anılan Antik Çağ yazarı kimdir?|herodot/heredot/herodotos|"Tarih" adlı eserin sahibi|📚🏺
+İlyada ve Odysseia destanlarının, İzmir çevresinde yaşadığı düşünülen efsanevi ozanı kimdir?|homeros/homer|Batı edebiyatının ilk büyük ozanı|📖🌊
+Konya yakınlarında bulunan ve evlerine damdan girilmesiyle ünlü 9 bin yıllık Neolitik yerleşim hangisidir?|çatalhöyük/çatal höyük|UNESCO Dünya Mirası|🏠🪜
+Dokunduğu her şeyin altına dönüştüğü efsanesiyle tanınan Frigya kralının adı nedir?|midas/kral midas|Başkenti Gordion|👑✨
+1804'te Paris'te kendi kendine taç giyip Fransa İmparatoru olan komutan kimdir?|napolyon/napoleon/napolyon bonapart|Korsika doğumlu|👑🇫🇷
+Fransız imparatorun 1815'te İngiliz ve Prusya ordularına kesin olarak yenildiği savaş hangisidir?|waterloo/waterloo savaşı|Bugünkü Belçika'da|⚔️🌧️
+Rönesans'ın doğduğu kabul edilen, Medici ailesiyle ünlü İtalyan şehri hangisidir?|floransa/firenze|Sanatın beşiği|🎨🇮🇹
+Buharlı makineyi büyük ölçüde geliştirerek Sanayi Devrimi'ne güç veren İskoç mühendis kimdir?|james watt/watt|Güç birimi onun adını taşır|⚙️💨
+Meksika'da göl üzerindeki Tenochtitlan şehrini başkent yapan ve İspanyollarca yıkılan uygarlık hangisidir?|aztekler/aztek/aztek imparatorluğu|Bugünkü Mexico City'nin yerinde|🌵🏛️
+13. yüzyılda bozkır boylarını birleştirip tarihin en geniş kara imparatorluklarından birini kuran hükümdar kimdir?|cengiz han/cengizhan|Asıl adı Temuçin|🏹🐎
+Orhun Yazıtları'nın alfabesini 1893'te ilk kez çözmeyi başaran Danimarkalı bilgin kimdir?|thomsen/vilhelm thomsen|İlk çözdüğü kelime "Tengri" idi|🪨🔤
+Anadolu Selçuklu Devleti'nin 1243'te Moğollara yenilerek gücünü yitirdiği savaş hangisidir?|kösedağ/kösedağ savaşı|Sivas yakınlarında|⚔️📉
+Osman Gazi'nin beyliğinin ilk merkezi olan ve bugün Bilecik'e bağlı bulunan ilçe hangisidir?|söğüt|Osmanlı'nın beşiği|🌳🏕️
+Fatih Sultan Mehmet'in kuşatma sırasında gemileri karadan yürüterek indirdiği koy hangisidir?|haliç|Surların zayıf tarafı buradaydı|⛵🏞️
+Osmanlı padişahlarının yaklaşık dört yüzyıl yönetim merkezi olan Sarayburnu'ndaki saray hangisidir?|topkapı sarayı/topkapı|Bugün müze|🏰👑
+Osmanlı'nın yabancı devletlere tanıdığı ve Lozan'da tamamen kaldırılan ayrıcalıklara ne denir?|kapitülasyon/kapitülasyonlar|Ekonomiyi zayıflatmıştı|📜💰
+Osmanlı'da padişahın mutlak vekili sayılan ve vezirlerin başında gelen makam neydi?|sadrazam/veziriazam/sadrazamlık|Mührü hümayun ondaydı|🖋️👳
+Osmanlı'da din işlerinin en yetkili ismi olan ve fetva veren görevliye ne ad verilirdi?|şeyhülislam|İlmiye sınıfının başı|📚🕌
+Devşirilen yetenekli çocukların devlet adamı olarak yetiştirildiği saray okulunun adı nedir?|enderun/enderun mektebi|Topkapı Sarayı içindeydi|🎓🏰
+1826'da Yeniçeri Ocağı'nın kaldırılmasına tarihte verilen "hayırlı olay" anlamındaki ad nedir?|vaka-i hayriye/vakayi hayriye/vakai hayriye|İkinci Mahmud döneminde|⚔️📜
+1683'teki İkinci Viyana Kuşatması'nı yöneten Osmanlı sadrazamı kimdir?|kara mustafa paşa/merzifonlu kara mustafa paşa/merzifonlu|Merzifon doğumlu|🏰⚔️
+İtalya'nın 1911'de saldırdığı ve Osmanlı'nın gönüllü subaylarla savunduğu Kuzey Afrika toprağı neresiydi?|trablusgarp/libya|Bugünkü Libya'da|🏜️⚔️
+Mustafa Kemal'in "Ben size taarruz emretmiyorum" diye başlayan emri verdiği alay kaçıncı alaydır?|57/elli yedi/57. alay|Çanakkale'nin kahraman alayı|🎖️⛰️
+Osmanlı Devleti'nin Birinci Dünya Savaşı'ndan çekildiği Mondros Ateşkesi hangi yıl imzalandı?|1918|30 Ekim günü|📜🕊️
+Mondros Ateşkesi'ni Osmanlı adına imzalayan, sonradan Başvekil olan denizci kimdir?|rauf orbay/rauf bey/hüseyin rauf|Hamidiye Kruvazörü'nün kahramanı|⚓✍️
+Kurtuluş Savaşı'nı askerî bakımdan sona erdiren 1922 tarihli ateşkes antlaşması hangisidir?|mudanya/mudanya ateşkesi/mudanya ateşkes antlaşması|Bursa'nın sahil ilçesinde imzalandı|🕊️✍️
+TBMM Hükûmeti'nin imzaladığı ilk uluslararası antlaşma olan 1920 tarihli antlaşma hangisidir?|gümrü antlaşması/gümrü|Doğu sınırı için Ermenistan ile|🤝🗺️
+TBMM ile Sovyet Rusya arasında 1921 Mart'ında imzalanan dostluk antlaşması hangisidir?|moskova antlaşması/moskova|Doğu cephesini güvenceye aldı|🤝❄️
+Fransa ile 1921'de imzalanarak Güney Cephesi'ni kapatan antlaşmanın adı nedir?|ankara antlaşması/ankara itilafnamesi/ankara|Hatay'a özel statü tanıdı|🤝🏛️
+Büyük Taarruz sonrasında İzmir'in işgalden kurtulduğu gün hangisidir? (gün ve ay)|9 eylül/dokuz eylül|1922 yılında|🎉🌊
+Başkomutanlık Meydan Muharebesi'ne giden Büyük Taarruz hangi gün başladı? (gün ve ay)|26 ağustos/yirmi altı ağustos|Kocatepe'den yönetildi|🌄⚔️
+Türkiye Büyük Millet Meclisi'nin açıldığı ve sonradan çocuklara armağan edilen gün hangisidir?|23 nisan/yirmi üç nisan|1920 yılında Ankara'da|🎈🏛️
+Her yıl bayram olarak kutladığımız Cumhuriyet'in ilan edildiği gün ve ay hangisidir?|29 ekim/yirmi dokuz ekim|1923 yılında|🇹🇷🎆
+Atatürk'ün Samsun'a ayak bastığı ve gençlere armağan ettiği gün hangisidir? (gün ve ay)|19 mayıs/on dokuz mayıs|1919 yılında|⛴️🤸
+Türkçeyi geliştirmek için Atatürk'ün kurdurduğu Türk Dil Kurumu hangi yıl kuruldu?|1932|12 Temmuz günü|🔤📚
+Halifeliğin kaldırılması ve Tevhid-i Tedrisat Kanunu hangi yılda gerçekleşti?|1924|3 Mart günü|📜🏛️
+Atatürk'ün Selanik'te büyümesinde büyük emeği olan annesinin adı nedir?|zübeyde hanım/zübeyde|İzmir Karşıyaka'da yatıyor|👩‍👦🌹
+Atatürk'ün gümrük memurluğu ve kereste ticareti yapan babasının adı nedir?|ali rıza efendi/ali rıza|Selanik doğumluydu|👨‍👦🪵
+Atatürk'ün manevi kızlarından olan ve tarih profesörü olarak tanınan kimdir?|afet inan|Medeni Bilgiler kitabında adı geçer|📚👩‍🏫
+Matematik öğretmeni, küçük Mustafa'ya "olgunluk" anlamındaki hangi ikinci adı vermiştir?|kemal|Selanik Askerî Rüştiyesi'nde|✏️⭐
+395'te ikiye ayrılan Roma'nın doğuda bin yıldan uzun yaşayan devamı hangi adla bilinir?|bizans/doğu roma/bizans imparatorluğu|Başkenti Konstantinopolis'ti|🏛️✨
+476 yılında yıkılması birçok tarihçiye göre İlk Çağ'ı kapatan devlet hangisidir?|batı roma/batı roma imparatorluğu|Kavimler Göçü sonrası|🏛️📉
+Sorular sorarak düşündüren ve Platon'un hocası olan Atinalı ünlü filozof kimdir?|sokrates|Hiç yazılı eser bırakmadı|🗣️🏛️
+"Devlet" adlı eseri yazan ve Atina'da Akademia'yı kuran filozof kimdir?|platon/eflatun|Aristoteles'in hocası|📜🏛️
+Büyük İskender'in çocukluk hocası olan ve mantık biliminin kurucusu sayılan filozof kimdir?|aristoteles/aristo|Lykeion okulunu kurdu|🦉📚
+Banyoda suyun yükseldiğini görünce "Buldum!" diye bağırdığı anlatılan bilgin kimdir?|arşimet/arşimed/archimedes|Suyun kaldırma kuvveti|🛁💡
+Roma ile ittifakları ve zekâsıyla tanınan Antik Mısır'ın son ünlü kraliçesi kimdir?|kleopatra|Yedinci Kleopatra|👑🐍
+Yüz Yıl Savaşları'nda Fransız ordusuna öncülük eden genç kadın kahraman kimdir?|jeanne d'arc/jeanne darc/jan dark|Orléans kuşatmasını kırdı|🛡️👧
+Amerika Birleşik Devletleri'nin 1789'da göreve başlayan ilk başkanı kimdir?|george washington/washington|Dolar banknotunda resmi var|🇺🇸1️⃣
+Amerikan İç Savaşı sırasında köleliğin kaldırılmasına öncülük eden ABD başkanı kimdir?|abraham lincoln/lincoln|Uzun şapkasıyla bilinir|🎩⛓️
+Güney Afrika'da ırk ayrımına karşı 27 yıl hapis yatıp sonra devlet başkanı olan lider kimdir?|nelson mandela/mandela|1993 Nobel Barış Ödülü|✊🇿🇦
+Hindistan'ın bağımsızlığı için şiddetsiz direnişi savunan ve "Mahatma" diye anılan lider kimdir?|gandhi/gandi/mahatma gandhi|Tuz Yürüyüşü ile bilinir|🕊️🇮🇳
+1912'de ilk seferinde buzdağına çarparak Atlantik'te batan ünlü yolcu gemisi hangisidir?|titanik/titanic|"Batmaz" denilen gemi|🚢🧊
+1957'de Sovyetlerin uzaya yolladığı ve adı tarihe geçen köpeğin ismi neydi?|laika/layka|Sputnik 2 ile gitti|🐕🚀
+1957'de Dünya yörüngesine oturtulan ilk yapay uydunun adı nedir?|sputnik/sputnik 1|Uzay çağını başlattı|🛰️🌍
+1963'te uzaya çıkan ilk kadın kozmonotun soyadı nedir?|tereşkova/valentina tereşkova|Vostok 6 ile uçtu|👩‍🚀🚀
+Kâğıt ve matbaayı kullanan, yerleşik hayata geçen ilk Türk devletlerinden hangisidir?|uygurlar/uygur/uygur devleti|Kendi alfabeleri vardı|📜🏘️
+Malazgirt'ten sonra Erzurum çevresinde kurulan ilk Türk beyliklerinden hangisidir?|saltuklular/saltuklu/saltukoğulları|Kale ve kümbetleriyle bilinir|🏰⚔️
+İzmir'de ilk Türk donanmasını kuran Selçuklu dönemi beyinin adı nedir?|çaka bey/çaka|Ege'nin ilk Türk denizcisi|⛵⚓
+Selçuklu döneminde kervanların konakladığı taş yapılara ne ad verilir?|kervansaray/han/kervansaraylar|Yaklaşık bir günlük yol arayla|🐫🏯
+Osmanlı'da yoksullara ve öğrencilere ücretsiz yemek dağıtılan hayır kurumuna ne denirdi?|imaret/aşevi|Külliyelerin parçasıydı|🍲🤲
+Osmanlı'da şehirlerde davalara bakan ve yönetim işlerini de yürüten görevliye ne ad verilirdi?|kadı|Adalet ondan sorulurdu|⚖️📜
+Toprağın vergisini asker yetiştirme karşılığında görevlilere veren Osmanlı sisteminin adı nedir?|tımar sistemi/tımar/dirlik|Sipahiler bu sistemle yetişirdi|🌾🐎
+1876'da ilk Osmanlı anayasasının hazırlanmasına öncülük eden devlet adamı kimdir?|mithat paşa/midhat paşa|Meşrutiyet'in mimarlarından|📜🏛️
+1877 Osmanlı-Rus Savaşı'nda Plevne'yi aylarca savunan komutan kimdir?|gazi osman paşa/osman paşa|Adına marş bestelendi|🛡️🎖️`;
 
-const EMOJI=`🌙🌸|ayçiçeği
-🌊🐴|denizatı
-🌊⭐|denizyıldızı
-👩✋|hanımeli
-🍯🎃|balkabağı
-🐴🌰|at kestanesi
-🦁👄|aslanağzı
-🐫🐦|devekuşu
-💧🐎|suaygırı
-🍀🐞|uğur böceği
-🔥🪲|ateş böceği
-⚔️🐟|kılıç balığı
-🐶🐟|köpek balığı
-🦶🥣|ayakkabı
-🧊🗄️|buzdolabı
-🧊⛰️|buzdağı
-🔥⛰️|yanardağ
-❄️⚽|kartopu
-☕⬇️|kahvaltı
-🔚🌷|sonbahar
-1️⃣🌷|ilkbahar
-📅👤|yılbaşı
-👤🏙️|başkent
-🌃🛬|gecekondu
-🐦🚫|kuşkonmaz
-🕌😵|imambayıldı
-👑👍|hünkarbeğendi
-🧠🔢|bilgisayar
-🤒🏨|hastane
-💊🏪|eczane
-📮🏢|postane
-📚🏛️|kütüphane
-❄️🛑|dondurma
-📌🪰|sivrisinek
-👁️💧|gözyaşı
-👂🎶|kulaklık
-🌍🙂|yeryüzü
-☁️🙂|gökyüzü
-🍯🐝|bal arısı
-🌳🔨|ağaçkakan
-🫒🛢️|zeytinyağı
-🗣️☝️|başparmak
-🌊⬇️|denizaltı
-🐦👃|kuşburnu
-🥛🍚|sütlaç
-👀🫓|gözleme
-🏃💧|akarsu
-➗🏝️|yarımada
-⬛🛣️|karayolu
-💨✈️|havaalanı
-🌬️🌹|rüzgar gülü
-☀️👀|günebakan
-❤️🛟|cankurtaran
-✏️💈|kalemtıraş
-🐴🐜|atlıkarınca
-🐱👁️|kedigözü
-🌌🪨|göktaşı
-🌊👩|denizanası
-⬛👁️|karagöz
-🧶🏰|pamukkale
-🥣🏰|çanakkale
-🔥🪨|çakmak taşı
-☁️🏢|gökdelen
-📖🐛|kitap kurdu
-🐴👟|at nalı
-🔩🛤️|demiryolu
-🦷🖌️|diş fırçası`;
+const EMOJI=`🌙➕🌸👉☀️👀🫘|ayçiçeği
+🌊➕🐴👉🫧🪸🐠|denizatı
+🌊➕⭐👉🏖️5️⃣🪸|denizyıldızı
+👩➕✋👉🌸👃🐝|hanımeli
+🍯➕🎃👉🍰🟠🥧|balkabağı
+🐴➕🌰👉🌳🍂🚫🍽️|at kestanesi
+🦁➕👄👉🌸🌷🪴|aslanağzı
+🐫➕🐦👉🏃💨🥚|devekuşu
+💧➕🐎👉🏞️😮🦷🌍|suaygırı
+🍀➕🐛👉🔴⚫✋🌿|uğur böceği
+🔥➕🪲👉🌙✨🌿|ateş böceği
+⚔️➕🐟👉🌊👃📏💨|kılıç balığı
+🐶➕🐟👉🦷🦷🌊😱|köpek balığı
+🦶➕🥣👉🚶🧵🛍️|ayakkabı
+🧊➕🗄️👉🥛🥗🍓🏠|buzdolabı
+🧊➕⛰️👉🚢💥🌊|buzdağı
+🔥➕⛰️👉💨🪨🔴😨|yanardağ
+❄️➕⚽👉🤾☃️👧👦|kartopu
+☕➕⬇️👉🥚🧀🫒🍅🍞|kahvaltı
+🔚➕🌷👉🍂🍁🌧️🎒|sonbahar
+1️⃣➕🌷👉🐝🌱☀️🦋|ilkbahar
+📅➕👤👉🎄🎁🎆🕛|yılbaşı
+👤➕🏙️👉🏛️🇹🇷🗳️|başkent
+🌃➕🛬👉🧱🔨🏚️|gecekondu
+🐦➕🚫👉🥗🌿🍽️|kuşkonmaz
+🕌➕😵👉🍆🧅🍅🫒🍽️|imambayıldı
+👑➕👍👉🍆🥩🥛🍽️|hünkarbeğendi
+🧠➕🔢👉⌨️🖱️🖥️|bilgisayar
+🤒➕🏨👉🚑🩺👨‍⚕️|hastane
+💊➕🏪👉🧴🩹➕|eczane
+📮➕🏢👉✉️📦🚚|postane
+📚➕🏛️👉🤫📖👓|kütüphane
+❄️➕🛑👉🍓🍫🥄☀️|dondurma
+📌➕🪰👉🌙👂😤|sivrisinek
+👁️➕💧👉😢😂🥲|gözyaşı
+👂➕🎶👉📱🔌🤫|kulaklık
+🌍➕🙂👉🗺️🚶🏞️|yeryüzü
+☁️➕🙂👉✈️🐦🌈|gökyüzü
+🍯➕🐝👉🌸🌼🏠|bal arısı
+🌳➕🔨👉🐦👃🪵🕳️|ağaçkakan
+🫒➕🛢️👉🥗🍞💛|zeytinyağı
+👤➕☝️👉👍✋🤙|başparmak
+🌊➕⬇️👉🐠🫧🔭🚢|denizaltı
+🐦➕👃👉🌿🔴🫖|kuşburnu
+🥛➕🍚👉🔥🍮🥄|sütlaç
+👀➕🫓👉👩‍🍳🧀🌿🔥|gözleme
+🏃➕💧👉🏞️🌉🐟|akarsu
+➗➕🏝️👉🗺️3️⃣🌊|yarımada
+⬛➕🛣️👉🚗🚚🚦|karayolu
+💨➕✈️👉🧳🛫🛬|havaalanı
+🌬️➕🌹👉🎡👧💨|rüzgar gülü
+☀️➕👀👉🌾🟡🫘|günebakan
+❤️➕🛟👉🏖️🏊🚩|cankurtaran
+✏️➕💈👉🌀📓✨|kalemtıraş
+🐴➕🐜👉🎡🎶👧|atlıkarınca
+🐱➕👁️👉🛣️🌙✨|kedigözü
+🌌➕🪨👉💥🌍🔭|göktaşı
+🌊➕👩‍👧👉🫧⚡😖|denizanası
+⬛➕👁️👉🎭🕯️😂|karagöz
+🧶➕🏰👉🤍💧♨️|pamukkale
+🥣➕🏰👉⚓🌊🌷|çanakkale
+🔥➕🪨👉🏕️✨🪵|çakmak taşı
+☁️➕🏢👉🪟🌆🛗|gökdelen
+📖➕🐛👉🤓📚📚|kitap kurdu
+🐴➕👟👉🍀🔨🧲|at nalı
+🔩➕🛤️👉🚂🚉🎫|demiryolu
+🦷➕🖌️👉🫧🌙☀️|diş fırçası
+💧💧💧➡️🏞️🦆|damlaya damlaya göl olur/göl olur/damlaya damlaya|Atasözü
+🐢🐇🏁😴💨🥇|kaplumbağa ile tavşan/tavşan ile kaplumbağa|Yavaş ve sabırlı olan kazanır
+🌍👂🤫🗣️🧱|yerin kulağı var/yerin kulağı vardır|Atasözü
+🔥❌➡️💨❌🤔🗣️|ateş olmayan yerden duman çıkmaz/duman çıkmaz|Atasözü
+🛏️🌙🐑🐑🐑➡️😴|koyun saymak|Uyuyamayanların yöntemi
+🧠⛈️💡🗣️👥📝|beyin fırtınası|Fikir üretmek
+🌧️💰💵🤑☂️💸|para yağmuru|Gökten paralar
+⏳💧➡️🏃🕰️📅|zaman su gibi akıyor/zaman akıyor/zaman su gibi|Deyim
+🍎🐛🕳️😋🌳|elma kurdu|Kurtlu elma
+🌞🕶️🏖️😎🍹|güneş gözlüğü|Yazın vazgeçilmezi
+🌙⭐🔴⚪🏟️|ay yıldız|Bayrağımız
+✈️🚢🌊⚓🛫|uçak gemisi|Denizde yüzen havaalanı
+🐟🥖🌉🧅🍋⛴️|balık ekmek|Eminönü klasiği
+🍍🍕😋🤨🧀|ananaslı pizza|Tartışmalı lezzet
+🌼🌸🐝🍯🫙|çiçek balı|Arıların armağanı
+🐘🦷🎹🤍|fil dişi/fildişi|Krem rengi
+🐝🐝🏠🍯🌳|arı kovanı/kovan|Arıların evi
+🐦🪺🥚🌳🐣|kuş yuvası/yuva|Dalların arasında
+📱🔋0️⃣😱🔌|şarjı bitti/şarj bitti/pil bitti|Herkesin korkusu
+🍋🌳😖💛🌿|limon ağacı|Mis kokulu
+🌊🏄🏖️🤙😎|dalga sörfü/sörf|Yaz sporu
+👨‍🚒🔥🚒💦🪜|itfaiyeci/itfaiye|Kahraman meslek
+👨‍🚀🚀🌕👣🌍|ay yolculuğu/astronot|Uzay macerası
+🥁🌙🕌😴🍲|ramazan davulcusu/davulcu|Sahur vakti
+🎂🕯️🎉🎁🥳|doğum günü|Yaş pasta
+💍👰🤵💃🎶|düğün|Mutlu gün
+👶🛏️🎶😴🤱|beşik|Ninni zamanı
+🌰🐿️🌳🥜🍂|sincap|Kışlık erzak
+🏜️🐫🚢☀️🌵|çöl gemisi/deve|Devenin lakabı
+👑🐝🏠🍯🥚|kraliçe arı/ana arı|Kovanın lideri
+🌳🌳🦁👑🗣️|ormanlar kralı/aslan|Kükreyen
+🕷️🕸️🪰🕯️😱|örümcek ağı|İpek gibi
+🧿👁️🔵🚪🙏|nazar boncuğu/nazar|Mavi boncuk
+☕🔮🫖👵💬|kahve falı/fal|Telveden gelecek
+🧵🪡👔📏✂️|terzi|Ölçü alır
+📬✉️🚶🎒🚲|postacı|Mektup getirir
+🚑🏥🚨💨🩺|ambulans|Siren sesi
+🎣🐟🛶🌅🕸️|balıkçı|Deniz emekçisi
+🎨🖌️🖼️👨‍🎨✨|ressam|Tuval ustası
+🏔️⛷️❄️🧤🧣|kayak|Kış sporu
+🌶️🔥👅🥵💧|acı biber|Ağzı yakar
+🧊☕🥤☀️😌|buzlu kahve|Yaz içeceği
+🐸👑💋🤴✨|kurbağa prens|Masal
+👸🍎😴7️⃣🧙‍♀️🪞|pamuk prenses|Zehirli elma masalı
+🔴🧥👧🐺🧺👵|kırmızı başlıklı kız|Büyükanneye giden yol
+👠🕛🎃👸🧹✨|külkedisi/sindirella|Gece yarısı masalı
+🌱🫘☁️🏰🪜👹|sihirli fasulye/jack ve fasulye sırığı|Gökyüzüne uzanan masal
+🐷🐷🐷🌾🪵🧱🐺|üç küçük domuz|Kurttan kaçış
+👦👧🍞🏠🍬🧙‍♀️|hansel ve gretel/hansel gretel|Ekmek kırıntıları
+🪔✨🧞‍♂️3️⃣🙏🕌|alaaddin'in sihirli lambası/alaaddin|Üç dilek
+🌧️➡️🌤️🌈😊|yağmurdan sonra gökkuşağı/gökkuşağı|Umut
+🐔🥚❓🤔🔁|tavuk mu yumurta mı/yumurta tavuk|Büyük soru
+🔑❤️🔓💞🥰|kalbin anahtarı|Romantik
+🗣️👂➡️👂➡️👂😂|kulaktan kulağa|Oyun adı
+🙈🙉🙊3️⃣🐒|üç maymun|Görmedim duymadım
+👀👀4️⃣⏳🚪|dört gözle/dört gözle beklemek|Deyim
+🤐🫘👄🗣️😮|baklayı ağzından çıkarmak/bakla|Deyim
+🍎➕🌳👉🧺👨‍🌾🍏|elma ağacı|Meyve bahçesinin gözdesi
+⚖️🏋️➕🐟👉🥫🥗🥪|ton balığı|Konserve klasiği
+🌊➕🐚👉👂🎶🏖️|deniz kabuğu|Kulağına tutunca dalga sesi
+🌊➕🌿👉🟢🐠🪸|deniz yosunu/yosun|Suyun altının yeşili
+🌊➕🐢👉🥚🏖️🌙|deniz kaplumbağası/caretta caretta/caretta|Kumsala yumurta bırakır
+🌊➕🦁👉🤹⚽🐟|deniz aslanı|Gösteri ustası
+🌊➕✈️👉🛬💦⛵|deniz uçağı|Suya inebilen uçak
+🌊➕🚌👉🌉⚓⏱️|deniz otobüsü|İstanbul'un hızlı ulaşımı
+🌊➕🔦👉🌙🚢🪨|deniz feneri/fener|Gemilere yol gösterir
+🦅➕👁️👉🔭✨🎯|kartal gözlü/kartal göz|Uzağı çok iyi gören
+🐜➕🍽️👉👅👃🌿|karıncayiyen/karınca yiyen|Uzun dilli hayvan
+🐎➕🏁👉🏆📣🎫|at yarışı|Hipodromda
+🌙➕🐟👉🫧⚪🌊|ay balığı|Dev ve yuvarlak bir balık
+🐍➕🐟👉🌊🗺️🔁|yılan balığı|Uzun göç yolculuğu
+🎈➕🐟👉😮⚠️🌊|balon balığı|Şişerek korunur
+🔨➕🐟👉🌊🦷👀|çekiç balığı|Kafası çekice benzer
+⛵➕🐟👉💨🏎️🌊|yelken balığı|En hızlı yüzen balıklardan
+🌹➕💧👉🍰🫙✨|gül suyu|Isparta'nın armağanı
+🌙➕🌰👉📺🛋️😋|ay çekirdeği/ayçekirdeği|Maç izlerken çitlenir
+🍉➕🌰👉⚫😋🧂|karpuz çekirdeği|Yazın kurutulur
+🎃➕🌰👉🧂🍿🤏|kabak çekirdeği|Kuruyemiş klasiği
+🍎➕🍬👉🎡👧🔴|elma şekeri|Panayırların tadı
+🧶➕🍬👉🎪🎡🩷|pamuk şeker/pamuk şekeri|Lunapark tatlısı
+🧊➕🩰👉❄️🏅🎶|buz pateni|Buz üstünde dans
+🌌💥🎊👀🥳🎶|havai fişek|Kutlamaların ışığı
+🔔➕🕰️👉🛏️🌅😫|çalar saat/alarm|Sabahın en sevilmeyen sesi
+💪➕🕰️👉👀🚶👔|kol saati|Bileğe takılır
+🏖️➕🕰️👉🔄⏱️📉|kum saati|Zamanı taneyle ölçer
+☀️➕🕰️👉🌑📐🏛️|güneş saati|Gölgeyle zaman
+☀️➕☂️👉🏖️🍹😌|güneş şemsiyesi|Plajın gölgesi
+☀️➕🧴👉🏖️🥵🩱|güneş kremi|Yanıktan korur
+☀️➕⚡👉🏠🔋🌱|güneş enerjisi|Temiz enerji
+❄️➕🧍👉🥕🎩🧣|kardan adam|Kışın bahçe misafiri
+❄️➕1️⃣👉🔬✨6️⃣|kar tanesi|Altı kollu kristal
+✏️➕📦👉🏫🖍️📏|kalem kutusu|Okul çantasından
+🖋️➕🐟👉💨⚫🌊|mürekkep balığı|Kaçarken mürekkep püskürtür
+⛰️➕🚲👉🌲🤸🪨|dağ bisikleti|Arazi sporu
+🚗➕🔑👉🅿️🚦🔒|araba anahtarı/anahtar|Kontağı açar
+🕊️➕⭕👉👽🌌🛰️|uçan daire|Uzaylıların aracı derler
+💻➕🐭👉👆🖥️🖇️|bilgisayar faresi/fare|Tıklamanın aracı
+🔋➕🔌👉📱⚡🔌|şarj aleti/şarj cihazı/şarj|Telefonun can yoldaşı
+🎶➕📦👉🩰✨🎠|müzik kutusu|Açınca melodi çalar
+🦒🐘🦓➕🌳👉🎟️👨‍👩‍👧|hayvanat bahçesi|Hafta sonu gezisi
+🐠🐟🫧🪟🏠🪴|akvaryum|Evdeki minik deniz
+🎡🎢🎠🍭🤩🎟️|lunapark|Eğlence merkezi
+🌲🌳🌿🦊🐻🍄|orman|Ağaçların evi
+☀️🐫🌵🥵💧❓|çöl|Kum denizi
+🍯➕🌙👉💑✈️🏖️|balayı/bal ayı|Evliliğin ilk tatili
+🥛➕🦷👉👶✨🧚|süt dişi|İlk dişler
+🧠➕🦷👉😖🪥🕒|akıl dişi|Geç çıkan diş
+👁️➕✏️👉💄🪞✨|göz kalemi|Makyaj çantasından
+🐭➕🕳️👉🧀😼🧱|fare deliği|Kedinin beklediği yer
+🥛🧄🌶️👵🤏🍽️|mantı|Kayseri'nin gururu
+🍚🐟🥢🇯🇵🍵|suşi/sushi|Japon mutfağı
+🐫🐫🐫🏜️🛤️📦|kervan|Çölde yolculuk
+💤➕🚶👉🌙😳🛏️|uyurgezer|Gece gezintisi
+🔑➕🔤👉🔍💻📄|anahtar kelime|Aramanın sırrı
+🐘➕🦷➕🗼👉🤓📚🪟|fildişi kule|Halktan uzak yaşamak
+🐍➕📖👉🔁😩⏳|yılan hikayesi|Bir türlü bitmeyen mesele
+🦁➕🍰👉👑😤⚖️|aslan payı|En büyük dilim
+🐦➕👀👉🗺️⬇️🏙️|kuş bakışı|Yukarıdan görünüm
+🐑➕👂👉🌿🥗😝|kuzukulağı/kuzu kulağı|Ekşi bir ot
+🐫➕🌵👉🌸🟣🐝|deve dikeni/devedikeni|Mor çiçekli bitki
+🐶➕🦷👉🧛😬🦴|köpek dişi|Sivri diş
+🐱➕👅👉🍪🍰☕|kedi dili/kedidili|Pasta yapımında kullanılan bisküvi
+🐐➕🛤️👉⛰️🚶🌿|keçi yolu/keçiyolu/patika|Daracık dağ yolu
+🌍➕🥜👉🐘🌱🧂|yer fıstığı/yerfıstığı|Toprağın altında büyür
+💧➕🫓👉🧀🔥👵|su böreği|Kat kat hamur
+🌙➕✋👉🌍🌑🔭|ay tutulması|Dünya'nın gölgesi Ay'da
+🌙➕💡👉🛏️😴📖|gece lambası|Başucunda yanar
+🧊➕🏒👉🥅⛸️🥶|buz hokeyi|Kış olimpiyatları
+💧➕⚽👉🏊🥅🧢|su topu|Havuzda takım sporu
+✋➕🛑👉🚗⛰️🅿️|el freni|Yokuşta hayat kurtarır
+✋➕🔦👉🌑🏕️🔋|el feneri|Kamp arkadaşı
+💨➕⚙️👉🌾🍞🏞️|yel değirmeni|Don Kişot'un düşmanı
+☕➕⚙️👉🌅😴➡️😃|kahve makinesi|Sabahların kurtarıcısı
+👕➕🌀👉🧼🫧🧦|çamaşır makinesi|Tek çorapları yutar
+🚶➕🪜👉🏬⬆️⬇️|yürüyen merdiven|Alışveriş merkezlerinde
+🏖️➕👜👉🥊💪😤|kum torbası|Boksörün rakibi
+🐘➕👃👉💦🥜🤏|fil hortumu/hortum|Hem burun hem el
+🐺❤️🌫️🌫️🐑😼|kurt dumanlı havayı sever/dumanlı hava|Atasözü
+🕯️💡↔️⬇️🌑❌|mum dibine ışık vermez/mum dibi|Atasözü
+🐟👆🤢👃😖|balık baştan kokar|Atasözü
+🐎🤚➡️🌉🌊✅😏|atı alan üsküdar'ı geçti/atı alan üsküdarı geçti|Atasözü
+🗣️🗣️🧀🚢⚓❌|lafla peynir gemisi yürümez/lafla peynir gemisi|Atasözü
+🍐⬇️🌳👨‍👦🪞|armut dalının dibine düşer|Atasözü
+🥛🔥👄➡️🥣💨😮|sütten ağzı yanan yoğurdu üfleyerek yer/sütten ağzı yanan|Atasözü
+🐓🗑️🎤👑😤|her horoz kendi çöplüğünde öter|Atasözü
+🌹❤️🌵🩹😌|gülü seven dikenine katlanır|Atasözü
+📦🌾⏳➡️✅💪|sakla samanı gelir zamanı|Atasözü
+🦶📏🛏️🛌⚖️|ayağını yorganına göre uzat|Atasözü
+⚪🪙➡️⬛📅🆘|ak akçe kara gün içindir/ak akçe|Atasözü
+☝️✋❓👏👏🔊|bir elin nesi var iki elin sesi var/iki elin sesi|Atasözü
+⚒️🔩🔁✨💎|işleyen demir ışıldar/işleyen demir pas tutmaz|Atasözü
+🪨🔄🔄🌿❌|yuvarlanan taş yosun tutmaz|Atasözü
+🍯✋👅😋🤫|bal tutan parmağını yalar|Atasözü
+🍇👀🍇🖤🔁|üzüm üzüme baka baka kararır|Atasözü
+🌊🏊😰➡️🐍🤗|denize düşen yılana sarılır|Atasözü
+🌱🤸➡️🌳💪❌|ağaç yaşken eğilir|Atasözü
+🤝❤️➡️🌊🫙🔁|iyilik yap denize at/iyilik yap|Atasözü
+🤥🕯️🌙⏱️💨|yalancının mumu yatsıya kadar yanar/yalancının mumu|Atasözü
+🐓🐓🐓🏘️🌅🐌|horozu çok olan köyde sabah geç olur|Atasözü
+🪰🤏➡️🍲🤢|sinek küçüktür ama mide bulandırır|Atasözü
+🥁📢↔️👂😌🏞️|davulun sesi uzaktan hoş gelir/davulun sesi|Atasözü
+🪣💧🚶⚙️❌|taşıma suyla değirmen dönmez|Atasözü
+☀️🏠➡️👨‍⚕️🚫💪|güneş giren eve doktor girmez|Atasözü
+🎣🐟💨➡️🐋📏😢|kaçan balık büyük olur|Atasözü
+🚪🙋🍽️🤷🥣|misafir umduğunu değil bulduğunu yer|Atasözü
+✋⬆️✋⬆️✋🏆|el elden üstündür|Atasözü
+🌬️🌱➡️⛈️🌾😨|rüzgar eken fırtına biçer|Atasözü
+🤝⬛📅➡️👀💙|dost kara günde belli olur|Atasözü
+😌🪨➡️🤕😵|ummadık taş baş yarar|Atasözü
+👃➡️🏠👀🙄🤐|burnunu sokmak/her şeye burnunu sokmak|Deyim
+👗🔔🔔🤩💃|etekleri zil çalmak|Deyim
+😡🏺🤬⬆️🔥|küplere binmek|Deyim
+👵👵☕🗣️🗣️⏰|çene çalmak|Deyim
+👂🚪🤫☕👀|kulak misafiri olmak/kulak misafiri|Deyim
+👁️🎨🖌️🎭✨|göz boyamak|Deyim
+🔥🤹😬⚠️|ateşle oynamak|Deyim
+🥊🧖🏳️😮‍💨|havlu atmak|Deyim
+💪👕⬆️🛠️🔥|kolları sıvamak|Deyim
+😁👄↔️👂👂|ağzı kulaklarına varmak|Deyim
+👗🔥😱🏃💨|etekleri tutuşmak|Deyim
+🌾⬇️💧🤫😏|saman altından su yürütmek|Deyim
+👞🏠⬆️😢🆕|pabucu dama atılmak/pabucunun dama atılması|Deyim
+🍚🪨🤏😩⏳|ayıkla pirincin taşını|Deyim
+🐟🧠3️⃣⏱️❓|balık hafızalı/balık hafızası|Deyim
+✋👂⏳🔜|eli kulağında|Deyim
+🐫👂🤏📏|devede kulak|Deyim
+🦟➡️🐫📈😱|pireyi deve yapmak|Deyim
+🐈‍⬛↔️👫💔|araya kara kedi girmek/kara kedi|Deyim
+🌉🕌🐈⛴️🌷|istanbul|İki kıtanın şehri
+🎈🎈🏜️🏠🪨⛰️|kapadokya|Peribacaları diyarı
+🏖️☀️🍊🏛️🌴|antalya|Turizmin başkenti
+🌧️🍵⛰️🌿🐝|rize|Çayın memleketi
+🥜🍰🌯🌶️🧑‍🍳|gaziantep/antep|Lezzet şehri
+🗼🥐🎨💑🥖|paris|Işıklar şehri
+🐪🔺🏜️🐊🛕|mısır|Piramitler ülkesi
+🍣🗻🌸🚄🏯|japonya|Güneşin doğduğu ülke
+⚽🌴💃☕🦜|brezilya|Samba ülkesi
+🌷🚲💧🧀🌬️|hollanda|Lale ve kanallar
+⛏️🏺🦴🗺️🔍|arkeolog|Geçmişi kazıyla arar
+🐶🐱💉🩺🏥|veteriner|Hayvan doktoru
+🔭🌌⭐📓🌙|astronom/gök bilimci|Gökyüzünün uzmanı
+🔍🕵️🧩👣🧠|dedektif|İpuçlarını birleştirir
+🎩🐇🃏✨👏|sihirbaz/illüzyonist|Şapkadan tavşan
+❄️🐦🤵🐟🧊|penguen|Smokinli kuş
+🇦🇺👶👜🤸🥊|kanguru|Kesesinde yavru taşır
+🦎🎨🔄👀🌿|bukalemun|Renk ustası
+🌙🙃🦷📡🏚️|yarasa|Baş aşağı uyur
+🩷🦵☝️🌊🦐|flamingo|Tek ayak üstünde`;
 
 /* Yalnızca anonim / çok eski halk ürünleri */
 const TURKU=`Üsküdar'a gider iken aldı da bir [yağmur]|Kâtibim · anonim İstanbul türküsü
@@ -1319,7 +2007,149 @@ Roma şehrinin içinde yer alan, dünyanın en küçük bağımsız ülkesi hang
 Marmara Denizi'ni Ege'ye bağlayan, destanlarıyla da ünlü boğazımız hangisidir?|çanakkale|Çanakkale Boğazı
 Kanımıza kırmızı rengini veren ve oksijen taşıyan proteinin adı nedir?|hemoglobin|Hemoglobin
 Gözümüzün mavi, yeşil ya da kahverengi görünen renkli bölümüne ne denir?|iris|İris
-Dağa tırmandıkça, yani yükseklere çıktıkça havanın sıcaklığı ne yapar?|azalır/düşer|Yükseldikçe hava soğur`;
+Dağa tırmandıkça, yani yükseklere çıktıkça havanın sıcaklığı ne yapar?|azalır/düşer|Yükseldikçe hava soğur
+Büyük Okyanus'un batısında yer alan, derinliği 10.900 metreyi aşan ve yeryüzünün en derin yeri sayılan çukurun adı nedir?|mariana çukuru/mariana|En derin kısmına Challenger Çukuru denir|🌊🕳️
+Asya ile Kuzey Amerika'yı birbirinden ayırıp Büyük Okyanus'u Kuzey Buz Denizi'ne bağlayan dar su yolunun adı nedir?|bering boğazı/bering|İki kıta arası yalnızca 80 km civarında|🧊🚢
+İspanya ile Fas arasında yer alan ve Akdeniz'i Atlas Okyanusu'na açan ünlü boğaz hangisidir?|cebelitarık boğazı/cebelitarık|Adı komutan Tarık bin Ziyad'dan gelir|🌊⛵
+Akdeniz ile Kızıldeniz'i birbirine bağlayıp 1869 yılında gemilere açılan ünlü yapay su yolu hangisidir?|süveyş kanalı/süveyş|Mısır'dadır|🚢🏜️
+Buzlarla kaplı büyük bir kısmıyla Danimarka Krallığı'na bağlı olan, yeryüzünün en büyük adası hangisidir?|grönland|Grönland|🏝️❄️
+MS 79 yılında püskürttüğü küllerle Pompeii kentini tamamen gömen, Napoli yakınındaki yanardağ hangisidir?|vezüv/vezüv yanardağı|Şehir küllerin altında yüzyıllarca korundu|🌋🏛️
+Hiçbir okyanusla bağlantısı olmadığı halde adında "deniz" geçen, dünyanın en büyük gölü hangisidir?|hazar denizi/hazar|Hazar Denizi aslında bir göldür|🌊❓
+Sibirya'da bulunan ve yeryüzünün donmamış tatlı yüzey suyunun yaklaşık beşte birini tutan en derin göl hangisidir?|baykal gölü/baykal|Derinliği 1.600 metreyi aşar|💧🥶
+Yağış çok az olduğu için yeryüzünün en büyük çölü sayılan, üstelik tamamı buzla kaplı kıta hangisidir?|antarktika|Antarktika bir soğuk çöldür|🐧🏜️
+Tanzanya'da ekvatora çok yakın olduğu halde tepesinde buzullar bulunan, Afrika'nın en yüksek dağı hangisidir?|kilimanjaro|Yaklaşık 5.895 metre|🏔️🦒
+Japonya'nın sembollerinden sayılan, koni biçimli ve çoğu zaman tepesi karlı ünlü yanardağın adı nedir?|fuji dağı/fuji|Fuji, Japonya'nın en yüksek dağı|🗻🌸
+İstanbul'un iki yakasını Boğaz'ın altından geçen tüp tünelle bağlayan demiryolu hattının adı nedir?|marmaray|29 Ekim 2013'te açıldı|🚇🌉
+Türkiye'nin en kuzey noktası olan İnceburun hangi Karadeniz ilimizin sınırları içinde yer alır?|sinop|Sinop'tadır|🧭🌲
+Peri bacaları, balon turları ve yeraltı şehirleriyle ünlü Kapadokya'nın merkezi sayılan ilimiz hangisidir?|nevşehir|Göreme ve Ürgüp buradadır|🎈🏜️
+Antik çağda "Trapezus" diye anılan, hamsisi ve Sümela'sıyla meşhur Karadeniz ilimiz hangisidir?|trabzon|Trabzon|🐟⛰️
+Binlerce kilometre uzanan dev mercan topluluğu Büyük Set Resifi hangi ülkenin kıyılarında yer alır?|avustralya|Dünyanın en büyük resif sistemi|🐠🪸
+Bayrağında akçaağaç yaprağı bulunan, yüzölçümü bakımından dünyanın ikinci büyük ülkesi hangisidir?|kanada|Kanada|🍁🗺️
+Bayrağı kare biçiminde olan iki ülkeden biri olan, Alpler'deki saatleri ve çikolatasıyla ünlü ülke hangisidir?|isviçre|Diğer kare bayraklı ülke Vatikan'dır|⌚🍫
+Dengede durmamızı ve hareketlerimizin uyumunu sağlayan, beynin arka alt kısmındaki bölümün adı nedir?|beyincik|Beyincik|🧠🤸
+Kalpten çıkan temiz kanı bütün vücuda dağıtan, insan vücudunun en büyük atardamarının adı nedir?|aort/aort damarı|Aort|❤️🩸
+Yaralandığımızda kanın pıhtılaşmasına yardım eden minik hücre parçalarının bilimsel adı nedir?|trombosit/kan pulcukları|Halk arasında kan pulcuğu da denir|🩸🩹
+Gözümüzün arka kısmında ışığa duyarlı hücreleri taşıyan ve görüntünün oluştuğu tabakaya ne denir?|retina/ağ tabaka|Retina|👁️📷
+Soluduğumuz oksijenin kana geçtiği, akciğerlerdeki üzüm salkımına benzeyen minik keseciklere ne denir?|alveol/alveoller/hava keseciği|Akciğerlerde yüz milyonlarcası vardır|🫁🍇
+Hücrede besinlerden enerji ürettiği için "hücrenin santrali" diye anılan organelin adı nedir?|mitokondri|Mitokondri|🔋🔬
+Periyodik tablonun ilk sırasında yer alan ve evrende en çok bulunan element hangisidir?|hidrojen|Simgesi H|⚗️🌌
+Aslında yalnızca karbon atomlarından oluştuğu halde bilinen en sert doğal maddelerden sayılan değerli taş hangisidir?|elmas|Kömürle aynı elementten: karbon|💎⚫
+Bir katının erimeden doğrudan gaz haline geçmesine, örneğin kuru buzun dumanlaşmasına ne ad verilir?|süblimleşme|Tersine kırağılaşma denir|🧊💨
+Güneş Sistemi'nin de içinde bulunduğu, geceleri soluk bir ışık şeridi gibi görünen galaksinin adı nedir?|samanyolu/samanyolu galaksisi|Samanyolu|🌌✨
+Görkemli halkalarıyla tanınan ve yoğunluğu sudan bile az olan dev gaz gezegeni hangisidir?|satürn|Satürn|🪐💍
+"Kızıl Gezegen" diye anılan ve Phobos ile Deimos adlı iki küçük uydusu bulunan gezegen hangisidir?|mars|Rengini demir oksitten alır|🔴🚀
+Yaklaşık 76 yılda bir Dünya'nın yakınından geçen en ünlü kuyruklu yıldızın adı nedir?|halley/halley kuyruklu yıldızı|En son 1986'da görüldü|☄️🔭
+Boynunda bizimkiyle aynı sayıda, yani yalnızca yedi omur bulunan en uzun boylu kara hayvanı hangisidir?|zürafa|İnsanda da boyunda 7 omur vardır|🦒📏
+Üç kalbi ve sekiz kolu olan, tehlike anında mürekkep püskürten akıllı deniz canlısı hangisidir?|ahtapot|Kanı mavi renklidir|🐙💙
+Gerçek anlamda uçabilen tek memeli olan ve karanlıkta sesin yankısıyla yolunu bulan hayvan hangisidir?|yarasa|Buna yankıyla yön bulma denir|🦇🌙
+Yaşadığı bilinen en iri hayvan olan, yalnızca dili bile tonlarca gelen deniz memelisi hangisidir?|mavi balina|Boyu 30 metreyi bulabilir|🐋🌊
+Bamsı Beyrek, Deli Dumrul ve Tepegöz gibi kahramanları anlatan Oğuz destan hikâyelerinin adı nedir?|dede korkut hikayeleri/dede korkut|Dede Korkut Kitabı|📖⚔️
+13. ve 14. yüzyıllarda sade Türkçe ilahileriyle sevgiyi ve hoşgörüyü anlatan halk şairimiz kimdir?|yunus emre/yunus|Yunus Emre|📜🕊️
+Konya'da yeşil kubbeli türbesi bulunan ve Mesnevi adlı eseriyle dünyada tanınan düşünür kimdir?|mevlana/mevlana celaleddin rumi/rumi|Mevlâna Celâleddîn-i Rûmî|🕌📚
+Geleneksel gölge oyunumuzda Karagöz'ün bilgili ve kibar konuşan arkadaşının adı nedir?|hacivat|Hacivat|🎭🕯️
+Âşıkların omzundan eksik olmayan, uzun saplı ve telli en bilinen halk çalgımız hangisidir?|bağlama/saz|Bağlama|🪕🎶
+Kıvamlı su üzerine boyalar serpilip desenin kâğıda alınmasıyla yapılan geleneksel sanatımız nedir?|ebru/ebru sanatı|UNESCO mirası listesindedir|🎨💧
+İstiklal Marşı'mızın bugün söylediğimiz bestesi hangi müzik insanımıza aittir?|osman zeki üngör/zeki üngör/üngör|Güfte Mehmet Âkif, beste Üngör|🇹🇷🎼
+"Türk Marşı" diye bilinen piyano bölümünü de besteleyen, Salzburg doğumlu dâhi besteci kimdir?|mozart/wolfgang amadeus mozart|Wolfgang Amadeus Mozart|🎹✨
+İşitme yetisini büyük ölçüde kaybetmesine rağmen Dokuzuncu Senfoni'yi besteleyen Alman besteci kimdir?|beethoven/ludwig van beethoven|Ludwig van Beethoven|🎼👂
+1895'te ilk toplu sinema gösterimini yaparak tarihe geçen Fransız kardeşlerin soyadı nedir?|lumiere|Auguste ve Louis Lumière|🎬🍿
+Yunan mitolojisine göre topuğu dışında yara almayan, Troya Savaşı'nın ünlü kahramanı kimdir?|aşil/akhilleus/achilles|"Aşil topuğu" deyimi buradan gelir|🛡️🦶
+Yunan mitolojisinde denizlere hükmeden ve elinde üç dişli mızrak taşıyan tanrının adı nedir?|poseidon|Poseidon|🔱🌊
+Her yıl Edirne'de düzenlenen, dünyanın en eski spor organizasyonlarından sayılan yağlı güreş şenliği hangisidir?|kırkpınar/kırkpınar güreşleri|600 yılı aşan bir gelenek|🤼🫒
+İnternet adreslerinin başında gördüğümüz "www" kısaltmasının açılımı nedir? Üç kelime yaz.|world wide web|Dünya çapında ağ demektir|🌐💻
+Hava basıncını ölçerek hava tahminlerinde kullanılan aletin adı nedir?|barometre|Barometre|🌦️📟
+Yer sarsıntılarını algılayıp kâğıt üzerine zikzaklar hâlinde çizen cihaza ne denir?|sismograf|Sismograf|🌍📈
+Kalbimizin ve akciğerlerimizin sesini dinlemek için doktorların boynundan eksik etmediği alet hangisidir?|stetoskop|Stetoskop|🩺❤️
+Dünyada en çok fındık üreten ve bu alanda açık ara önde olan ülke hangisidir?|türkiye|Ordu ve Giresun öne çıkar|🌰🌍
+Mısır unu, tereyağı ve uzayan peynirle yapılan, Karadeniz kahvaltısının yıldızı yemek hangisidir?|muhlama/mıhlama/kuymak|Yöreye göre kuymak da denir|🧈🧀
+Tersten okunduğunda da aynı kalan "kayak", "kapak", "ey edip adana'da pide ye" gibi ifadelere ne denir?|palindrom|Palindrom|🔁🔤
+Yazılışı ve okunuşu aynı olduğu halde anlamları farklı olan sözcüklere ne ad verilir?|sesteş/eş sesli/sesteş sözcük|Örnek: "yüz"|🔤👯
+Türk alfabesinde kaç harf bulunduğunu rakamla yazar mısınız?|29/yirmi dokuz|1928 Harf Devrimi'yle kabul edildi|🔤🇹🇷
+Mısır'ın can damarı sayılan ve güneyden kuzeye akarak Akdeniz'e dökülen ünlü Afrika nehri hangisidir?|nil/nil nehri|Yaklaşık 6.600 km uzunluğunda|🏜️🌊
+Peru ile Bolivya sınırında, ulaşıma açık göller arasında dünyanın en yükseklerinden biri olan göl hangisidir?|titicaca/titikaka/titicaca gölü|3.800 metreden yüksekte|🏔️⛵
+Dünyanın yüzölçümü en büyük ülkesi olan ve on bir saat dilimine yayılan devlet hangisidir?|rusya/rusya federasyonu|İki kıtaya yayılır|🗺️❄️
+Yeryüzünde nüfusu en kalabalık olan ve dünya insanlarının yarısından fazlasını barındıran kıta hangisidir?|asya|Çin ve Hindistan bu kıtada|🌏👥
+Norveç kıyılarında buzulların oyduğu, denizin karaya doğru uzanan dar ve derin kollarına ne ad verilir?|fiyort/fyord/fiyord|Buzul vadileri suyla dolmuş|🏔️🌊
+Büyük Okyanus kıyısında kurulu olan ve Peru'nun başkenti olan şehir hangisidir?|lima|Sisli sabahlarıyla ünlü|🇵🇪🌫️
+Piramitlerin hemen yanı başındaki, Afrika'nın en kalabalık şehirlerinden Mısır başkenti hangisidir?|kahire|Nil kıyısında kurulu|🇪🇬🕌
+Kazablanka daha çok bilinse de Fas'ın resmî başkenti olan Atlantik kıyısındaki şehir hangisidir?|rabat|Krallık sarayı burada|🇲🇦🏰
+Zürih ve Cenevre daha ünlü olsa da İsviçre federal meclisinin bulunduğu şehir hangisidir?|bern|Sembolü ayıdır|🇨🇭🐻
+En büyük şehri Auckland olmasına rağmen Yeni Zelanda'nın başkenti olan rüzgârlı şehir hangisidir?|wellington/vellington|Kuzey Ada'nın güney ucunda|🇳🇿💨
+Hem İran'a, hem Ermenistan'a, hem de Azerbaycan'ın Nahçıvan bölgesine komşu olan ilimiz hangisidir?|ığdır|Üç ülkeye sınırı olan tek ilimiz|🧭🇹🇷
+Çay bahçeleriyle ünlü, Türkiye'de yıl boyunca en çok yağış alan Karadeniz ilimiz hangisidir?|rize|Yağmuru hiç eksik olmaz|🌧️🍵
+Çanakkale'ye bağlı olup Türkiye'nin en büyük adası sayılan yer neresidir?|gökçeada/imroz|Ege'nin kuzeyinde|🏝️🌊
+Yüzölçümü bakımından en küçük ilimiz olan ve termal kaplıcalarıyla bilinen Marmara şehri hangisidir?|yalova|Atatürk'ün sevdiği şehirlerden|♨️🌲
+Kurutulmuş kayısı denince dünyada ilk akla gelen Doğu Anadolu ilimiz hangisidir?|malatya|Dünya kuru kayısı üretiminin merkezi|🍑☀️
+UNESCO listesindeki tarihî ahşap evleriyle ünlü Safranbolu hangi ilimize bağlıdır?|karabük|Osmanlı mimarisinin canlı müzesi|🏡🪵
+Taş işçiliği harikası Divriği Ulu Camii ve Darüşşifası hangi ilimizin sınırları içindedir?|sivas|13. yüzyılda yapıldı|🕌🪨
+Hititlerin başkenti Hattuşa'nın kalıntıları günümüzde hangi ilimizin sınırlarındadır?|çorum|Boğazkale ilçesinde|🏛️🦁
+Deniz seviyesinde su, Fahrenheit ölçeğinde kaç derecede donar? Rakamla yazın.|32/otuz iki|Celsius'ta 0 dereceye denktir|🧊🌡️
+Teorik olarak ulaşılabilecek en düşük sıcaklık olan mutlak sıfır, yaklaşık eksi kaç santigrat derecedir?|273/iki yüz yetmiş üç|Kelvin ölçeğinin başlangıcı|🥶🌡️
+Atomun çekirdeğinde bulunan ve elektrik yükü taşımayan parçacığın adı nedir?|nötron|Protonla birlikte çekirdeği oluşturur|⚛️⚪
+Atomun çekirdeğinde yer alan ve artı elektrik yükü taşıyan parçacığa ne ad verilir?|proton|Elementin kimliğini sayısı belirler|⚛️➕
+Atmosferin yaklaşık yüzde yetmiş sekizini oluşturan renksiz ve kokusuz gaz hangisidir?|azot/nitrojen|Simgesi N|🌬️🎈
+Nefes verirken dışarı saldığımız, bitkilerin ise besin yapmak için kullandığı gaz hangisidir?|karbondioksit/karbon dioksit|Simgesi CO2|🌿💨
+Canlıların kalıtım bilgisini taşıyan çift sarmal yapılı molekülün üç harfli kısaltması nedir?|dna|Deoksiribonükleik asit|🧬🔬
+Kan şekerini düzenleyen insülin hormonunu üreten organımız hangisidir?|pankreas|Midenin arkasında yer alır|🩺🧁
+Kandaki atık maddeleri süzerek idrar oluşturan, çift hâlde bulunan organımız hangisidir?|böbrek/böbrekler|Her gün yaklaşık 180 litre süzer|💧🩺
+Vücudumuzda trilyonlarcası bulunan, canlılığın en küçük yapı ve görev birimine ne denir?|hücre|İlk kez 1665'te adlandırıldı|🔬🦠
+İçindeki sıvı dolu yarım daire kanalları sayesinde dengemizi sağlayan yapı hangisidir?|iç kulak|Başınızı çevirince sıvı hareket eder|👂⚖️
+Güneş ışığı sayesinde derimizde üretilen, kemiklerin sağlamlığı için önemli vitamin hangisidir?|d vitamini/d|Güneşin vitamini|☀️🦴
+Turunçgillerde bolca bulunan ve eksikliğinde iskorbüt hastalığı görülen vitamin hangisidir?|c vitamini/c|Denizcilerin kurtarıcısı|🍊💪
+Işığın boşlukta bir yılda kat ettiği mesafeye verilen uzunluk birimi nedir?|ışık yılı|Yaklaşık 9,5 trilyon kilometre|🌌✨
+Güneş Sistemi'nde Güneş'e en yakın ve en küçük gezegen hangisidir?|merkür|Bir yılı 88 gün sürer|☿️🔥
+Halk arasında "Çoban Yıldızı" diye anılan ve Güneş'e en yakın ikinci gezegen hangisidir?|venüs|En sıcak gezegen|🌟🪐
+Neredeyse yan yatmış şekilde dönen mavi-yeşil buz devi gezegen hangisidir?|uranüs|1781'de keşfedildi|🔭🧊
+Güneş'e en uzak gezegen olan ve rengini metan gazından alan mavi dev hangisidir?|neptün|Bir turu 165 yıl sürer|🔵🪐
+Ay'ın, Güneş ile Dünya arasına girip Güneş'i geçici olarak örtmesine ne ad verilir?|güneş tutulması|Çıplak gözle bakılmamalı|🌑☀️
+Karada yaşayan en iri hayvan olan, kulakları yaşadığı kıtanın haritasını andıran canlı hangisidir?|afrika fili/fil/afrika savan fili|Ağırlığı 6 tonu bulabilir|🐘🌍
+Kuzey Kutbu'nda yaşayan, beyaz görünen postunun altında derisi siyah olan yırtıcı hangisidir?|kutup ayısı|Usta bir yüzücüdür|🐻‍❄️❄️
+Dişisinin yumurtalarını kesesine bıraktığı, yavruları erkeğin taşıdığı deniz canlısı hangisidir?|denizatı/deniz atı|Erkek doğum yapar|🌊🐴
+Uçamayan ama saatte 70 kilometreye yakın koşabilen dünyanın en büyük kuşu hangisidir?|devekuşu/deve kuşu|Yumurtası da rekor boyutta|🐦🏃💨🥚
+Havada asılı kalabilen ve geriye doğru da uçabilen, dünyanın en küçük kuş grubuna ne denir?|sinek kuşu/kolibri|Kanatlarını saniyede onlarca kez çırpar|🐦🌺
+Kuyruğunu yelpaze gibi açıp göz desenli tüylerini sergileyen gösterişli kuş hangisidir?|tavus kuşu/tavus|Gösteri yapan erkeğidir|🦚✨
+Koalaların neredeyse tek besini olan yapraklar hangi ağaca aittir?|okaliptüs|Avustralya'ya özgü|🐨🌿
+Dev pandaların beslenmesinin büyük bölümünü oluşturan hızlı büyüyen bitki hangisidir?|bambu|Günde onlarca kilo yerler|🐼🎋
+"Sinekli Bakkal" romanıyla tanınan ve Kurtuluş Savaşı'nda cephede de bulunan yazar kimdir?|halide edib adıvar/halide edip adıvar/halide edip/halide edib/adıvar|"Ateşten Gömlek"in de yazarı|📖✍️
+"Kürk Mantolu Madonna" ve "Kuyucaklı Yusuf" romanlarının yazarı kimdir?|sabahattin ali/sabahattin|1907-1948 yılları arasında yaşadı|📚🧥
+"Mai ve Siyah" ile "Aşk-ı Memnu" romanlarını yazan Servet-i Fünun döneminin ustası kimdir?|halit ziya uşaklıgil/halit ziya/uşaklıgil|Türk romanının ustalarından|🖋️📘
+Batı özentisini alaya alan "Araba Sevdası" romanının Tanzimat dönemindeki yazarı kimdir?|recaizade mahmut ekrem/recaizade|Ana karakteri Bihruz Bey|🐎📜
+"Saatleri Ayarlama Enstitüsü" ve "Huzur" romanlarının yazarı kimdir?|ahmet hamdi tanpınar/tanpınar/ahmet hamdi|Aynı zamanda şairdir|🕰️📚
+Selim Işık'ın hikâyesini anlatan "Tutunamayanlar" romanının yazarı kimdir?|oğuz atay/atay|Modern Türk romanının dönüm noktası|📖🌀
+"Küçük Prens" kitabını yazan Fransız yazar ve pilotun soyadı nedir?|saint-exupéry/saint exupery/exupery/antoine de saint exupery|Kitabın çizimleri de onun|👑🌹
+Liliputlar ülkesine giden kahramanıyla ünlü "Gulliver'in Gezileri" kitabının yazarı kimdir?|jonathan swift/swift|İrlanda doğumlu|⛵👣
+Issız bir adada yıllarca yaşayan denizciyi anlatan "Robinson Crusoe"nun yazarı kimdir?|daniel defoe/defoe|1719'da yayımlandı|🏝️📖
+Korsan haritasıyla başlayan "Define Adası" romanının İskoç yazarı kimdir?|stevenson/robert louis stevenson|Uzun John Silver'ın yaratıcısı|🏴‍☠️🗺️
+"Seksen Günde Devr-i Âlem" ve "Denizler Altında Yirmi Bin Fersah"ın yazarı kimdir?|jules verne/verne/jül vern|Bilim kurgunun öncüsü|🎈🌍
+Davut heykelini yontan ve Sistine Şapeli'nin tavanını resimleyen Rönesans ustası kimdir?|michelangelo/mikelanj|Floransalı sanatçı|🗿🎨
+İspanya İç Savaşı'nda bombalanan bir kasabayı anlatan "Guernica" tablosunun ressamı kimdir?|picasso/pablo picasso|Kübizmin öncüsü|🎨🕊️
+Eriyen saatlerin resmedildiği "Belleğin Azmi" tablosunun sivri bıyıklı ressamı kimdir?|salvador dali/dali|Sürrealizmin yıldızı|🫠🕰️
+Ünlü "Çığlık" tablosunu yapan Norveçli ressamın soyadı nedir?|munch/edvard munch|Dışavurumculuğun simgesi|😱🎨
+Mevlevi ayinlerinde sesi özel bir yer tutan, kamıştan yapılan üflemeli çalgı hangisidir?|ney|Mesnevi onun şikâyetiyle başlar|🎋🎶
+Bir futbolcunun tek maçta üç gol atmasına verilen İngilizce kökenli isim nedir?|hat-trick/hat trick/hattrick/het trik|Kriketten futbola geçti|⚽3️⃣
+Londra'da çim kortta oynanan ve tenisin en eski turnuvası sayılan organizasyon hangisidir?|wimbledon|1877'den beri düzenleniyor|🎾🍓
+Voleybolda bir takım sahada aynı anda kaç oyuncuyla mücadele eder?|6/altı|Sayı kazanan takım döner|🏐👥
+Satrançta yalnızca çapraz hareket edebilen taşın adı nedir?|fil|Hep aynı renkte kalır|♝♟️
+Satrançta "L" şeklinde hareket eden ve diğer taşların üzerinden atlayabilen taş hangisidir?|at|Başlangıçta iki tanedir|♞🐎
+Resmî maraton yarışının uzunluğu yaklaşık kaç kilometredir? Tam sayı yazın.|42/kırk iki|Tam mesafe 42,195 km|🏃🏅
+Bilgisayarın hesaplamalarını yapan ve "beyni" sayılan parçaya ne ad verilir?|işlemci/cpu|Merkezî işlem birimi|💻🧠
+Japon mutfağında sirkeli pirinçle çoğu zaman çiğ balığın birleştiği yemek hangisidir?|suşi/sushi|Yosuna sarılan çeşidi ünlü|🍣🥢
+Gramı altınla yarışan, mor bir çiğdemin tepeciklerinden elle toplanan baharat hangisidir?|safran|Safranbolu adını ondan alır|🌷💛
+Meksika mutfağında tortillanın katlanıp içi doldurularak yenen yemek hangisidir?|taco/tako|Mısır unlu olanı yaygın|🌮🇲🇽
+Binlerce yıllık mezarlarda bozulmadan bulunabilen, arıların ürettiği besin hangisidir?|bal|Az su içerdiği için bozulmaz|🍯🐝
+Cümlede bir işi, oluşu ya da hareketi anlatan sözcük türüne ne ad verilir?|fiil/eylem|Mastar eki -mek, -mak|🏃📝
+Anlamca birbirinin karşıtı olan sözcüklere ne ad verilir?|zıt anlamlı/karşıt anlamlı/zıt anlam/karşıt anlam|Sıcak - soğuk gibi|↔️📝
+Yazılışları farklı ama anlamları aynı ya da yakın olan sözcüklere ne ad verilir?|eş anlamlı/eşanlamlı/eş anlam|Siyah - kara gibi|🟰📝
+Türk alfabesindeki 29 harften kaç tanesi ünlü harftir?|8/sekiz|a, e, ı, i, o, ö, u, ü|🔤🗣️
+Geleneksel gölge oyunumuzda Hacivat'ın laf cambazlığını hep yanlış anlayan dostu kimdir?|karagöz|Perde arkasından oynatılır|🎭💡
+Nasreddin Hoca'nın türbesinin bulunduğu Konya'nın şirin ilçesi hangisidir?|akşehir|Her yaz şenlik düzenlenir|🫏😄
+Üzerinde yaşadığımız, Dünya'nın en dıştaki ince katmanına ne ad verilir?|yer kabuğu/yerkabuğu|Altında manto bulunur|🌍🪨
+Yerin derinliklerindeki kızgın ve erimiş kayaya ne ad verilir?|magma|Yüzeye çıkınca lav olur|🌋🔥
+Deniz tabanındaki depremlerin yol açabildiği dev dalgalara Japonca kökenli ne ad verilir?|tsunami|"Liman dalgası" demektir|🌊⚠️
+Rüzgârın taşıdığı kumların birikmesiyle oluşan tepeciklere ne ad verilir?|kumul/kum tepesi|Çöllerde yer değiştirirler|🏜️💨
+Akarsuların denize döküldüğü yerde taşıdığı toprakla oluşturduğu üçgen biçimli ovaya ne denir?|delta|Çukurova buna örnektir|🌾🌊
+Mağara tavanından aşağıya doğru uzayan kireç sütunlarına ne ad verilir?|sarkıt|Damla damla büyürler|🦇💧
+Mağara tabanından yukarıya doğru yükselen kireç oluşumlarına ne ad verilir?|dikit|Sarkıtla birleşince sütun olur|🕯️🪨`;
 
 /* şarkı & müzik: soru | cevap | bilgi | emoji (isteğe bağlı) — şarkı sözü yok */
 const SARKI=`Öpücük sesiyle dünyada ünlenen “Şımarık” şarkısını hangi pop yıldızı söylüyor?|tarkan|Tarkan
@@ -1350,7 +2180,417 @@ Dünyayı kasıp kavuran “Despacito”yu Daddy Yankee ile söyleyen sanatçı 
 Şarkı adını tamamla: MFÖ'den “Ele Güne _____”|karşı|Ele Güne Karşı
 Bu emojiler Tarkan'ın hangi şarkısı?|kuzu kuzu|Kuzu Kuzu|🐑🐑
 Bu emojiler Barış Manço'nun hangi şarkısı?|dağlar dağlar|Dağlar Dağlar|⛰️⛰️
-Bu emojiler Barış Manço'nun hangi şarkısı?|gülpembe|Gülpembe|🌹🩷`;
+Bu emojiler Barış Manço'nun hangi şarkısı?|gülpembe|Gülpembe|🌹🩷
+“Kuzu Kuzu” ve “Dudu” şarkılarıyla listeleri sallayan megastar lakaplı popçumuz kimdir?|tarkan|Tarkan|🎤⭐
+“Firuze” ve “Gülümse” şarkılarını yorumlayan, pek çok hit şarkının da söz yazarı olan sanatçımız kimdir?|sezen aksu/aksu/sezen|Sezen Aksu|🐦🎼
+Çocuklara da sevdirdiği “Dönence” ve “Halil İbrahim Sofrası” gibi eserlerin sahibi uzun saçlı efsane kimdir?|barış manço/manço/barış|Barış Manço|🎸🌍
+“Uzun İnce Bir Yoldayım” diye bilinen türküyü dünyaya armağan eden Sivaslı halk ozanı kimdir?|aşık veysel/veysel|Âşık Veysel Şatıroğlu|🪕🛤️
+“Bozkırın Tezenesi” diye anılan, Kırşehirli büyük bağlama ustası ve türkü derleyicisi kimdir?|neşet ertaş/ertaş/neşet|Neşet Ertaş|🪕🌾
+“Sanat Güneşi” unvanıyla anılan, sahne kıyafetleriyle de unutulmayan klasik müzik yorumcumuz kimdir?|zeki müren/müren|Zeki Müren|☀️🎙️
+“Aldırma Gönül” yorumuyla tanınan, Anadolu rock ve halk müziğinin güçlü sesi kimdir?|edip akbayram/akbayram|Edip Akbayram|🎤🌊
+“Yaz Gazeteci Yaz” şarkısıyla bilinen, halk müziğinin güçlü kadın sesi kimdir?|selda bağcan/selda/bağcan|Selda Bağcan|🗞️🎤
+“Yemin Ettim” ve “Odalarda Işıksızım” şarkılarıyla hatırlanan romantik popun usta ismi kimdir?|kayahan|Kayahan|🕯️🎶
+1980'de “Petrol” adlı şarkıyla Eurovision sahnesine çıkan süperstarımız kimdir?|ajda pekkan/ajda/pekkan|Ajda Pekkan|🛢️✨
+2010 Eurovision'da “We Could Be the Same” ile ikinci olan Türk rock grubu hangisidir?|manga/maNga|maNga|🥈🎸
+2008 Eurovision'da “Deli” adlı şarkıyla yarışan alternatif rock grubumuz hangisidir?|mor ve ötesi|Mor ve Ötesi|💜🎸
+1997'de “Dinle” adlı şarkıyla Eurovision'da üçüncü olan kadın pop sanatçımız kimdir?|şebnem paker/paker|Şebnem Paker|🎧🥉
+“Sil Baştan” şarkısıyla da bilinen, güçlü sesli kadın rock sanatçımız kimdir?|şebnem ferah/ferah|Şebnem Ferah|🎸🔥
+“Delikanlım” şarkısıyla büyük bir çıkış yapan, İzmir doğumlu kadın popçumuz kimdir?|yıldız tilbe/tilbe|Yıldız Tilbe|🌟🎤
+“Karabiberim” şarkısıyla adını duyuran, çok sayıda hit besteleyen popçumuz kimdir?|serdar ortaç/ortaç/serdar|Serdar Ortaç|🌶️🎶
+“Araba” şarkısıyla 90’ların pop patlamasında parlayan hareketli popçumuz kimdir?|mustafa sandal/sandal|Mustafa Sandal|🚗🎶
+“Medcezir” albümüyle hatırlanan, güçlü sesiyle tanınan pop sanatçımız kimdir?|levent yüksel/yüksel|Levent Yüksel|🌊🎙️
+“Yağmurun Elleri” gibi şarkılarıyla tanınan, şiirli sözlere önem veren köklü müzik grubumuz hangisidir?|yeni türkü|Yeni Türkü|🌧️🤲
+“Dancing Queen” şarkısıyla dünyayı dans ettiren İsveçli dörtlünün adı nedir?|abba|ABBA|💃🪩
+“Yesterday” ve “Let It Be” şarkılarının sahibi Liverpool'lu efsane dörtlü hangisidir?|beatles/the beatles|The Beatles|🪲🎸
+“Hello” ve “Rolling in the Deep” şarkılarıyla rekorlar kıran İngiliz kadın sanatçı kimdir?|adele|Adele|🎹💔
+“Shape of You” ve “Perfect” şarkılarının kızıl saçlı İngiliz şarkıcısı kimdir?|ed sheeran/sheeran|Ed Sheeran|🎸🧡
+“Gangnam Style” dansıyla internette rekor kıran Güney Koreli sanatçının sahne adı nedir?|psy|PSY|🕺🐎
+Titanic filminin ünlü şarkısı “My Heart Will Go On”u söyleyen Kanadalı sanatçı kimdir?|celine dion/dion|Céline Dion|🚢❤️
+“The Bodyguard” filminde “I Will Always Love You” yorumuyla devleşen sanatçı kimdir?|whitney houston/houston|Whitney Houston|🎤👑
+“Rock'n Roll'un Kralı” diye anılan, kalça hareketleriyle ünlü Amerikalı şarkıcı kimdir?|elvis presley/elvis|Elvis Presley|👑🎸
+Reggae müziğini dünyaya sevdiren Jamaikalı efsane sanatçı kimdir?|bob marley/marley|Bob Marley|🇯🇲🎶
+“We Will Rock You” ve “We Are the Champions” marşlarının grubu hangisidir?|queen|Queen|👑🤘
+Siyah ve beyaz tuşların toplamı: standart bir piyanoda kaç tuş bulunur?|88/seksen sekiz|52 beyaz, 36 siyah|🎹🔢
+Klasik bir akustik gitarda genellikle kaç tel bulunur? Rakamla yazın.|6/altı|Altı telli|🎸🔢
+Yaylı sazların en küçüğü sayılan, omuza dayanarak çalınan dört telli çalgı hangisidir?|keman|Keman|🎻✨
+Halk oyunlarında davulla birlikte çalınan, üflemeli ve gür sesli geleneksel çalgı hangisidir?|zurna|Davul-zurna ikilisi|🥁📯
+Bu emojiler Barış Manço'nun hangi sevilen şarkısını anlatıyor?|domates biber patlıcan|Domates Biber Patlıcan|🍅🌶️🍆
+Bu emojiler Barış Manço'nun hangi sevilen şarkısını anlatıyor?|nane limon kabuğu|Nane Limon Kabuğu|🌿🍋
+Bu emojiler Barış Manço'nun hangi sevilen şarkısını anlatıyor?|arkadaşım eşek|Arkadaşım Eşek|🤝🫏
+Bu emojiler MFÖ'nün İstanbul konulu hangi şarkısını anlatıyor?|bu sabah yağmur var istanbulda/bu sabah yağmur var|Bu Sabah Yağmur Var İstanbul'da|☔🌅🌉
+Bu emojiler Cem Karaca'nın hangi meşhur şarkısını anlatıyor?|tamirci çırağı|Tamirci Çırağı|🔧👦
+Bu emojiler Cem Karaca'nın hangi duygusal şarkısını anlatıyor?|resimdeki gözyaşları|Resimdeki Gözyaşları|🖼️😢
+Bu emojiler Ajda Pekkan'ın Eurovision şarkısını anlatıyor. Adı nedir?|petrol|Petrol, 1980|🛢️🎤
+Bu emojiler Barış Manço'nun hangi şarkısını anlatıyor?|kol düğmeleri|Eski bir hatıranın parçası|💪👔🔘🔘💔
+Bu emojiler Barış Manço'nun hangi esprili şarkısını anlatıyor?|lahburger|Lahmacun ile burger kapışması|🥙🆚🍔😋
+Bu emojiler Barış Manço'nun hangi şarkısını anlatıyor?|sarı çizmeli mehmet ağa/sarı çizmeli|Meşhur bir ağa|🟡👢👢👨‍🌾💰
+Bu emojiler Cem Karaca'nın hangi şarkısını anlatıyor?|ıslak ıslak|Anadolu rock klasiği|🌧️💧💧😢🧥
+Bu emojiler Cem Karaca'nın Nâzım Hikmet şiirinden şarkısı hangisi?|ceviz ağacı|Konuşan bir ağaç|🌰🌳🏞️👮
+Bu emojiler Sezen Aksu'nun hangi şarkısını anlatıyor?|küçüğüm|Minik Serçe'den|🤏👧🧸🌙
+Bu emojiler Sezen Aksu'nun hangi şarkısını anlatıyor?|tükeneceğiz|Gidişat iyi değil|🔋📉⏳😔
+Bu emojiler MFÖ'nün hangi şarkısını anlatıyor?|güllerin içinden|Romantik bir klasik|🌹🌹🚶🌹🎶
+Bu emojiler MFÖ'nün hangi şarkısını anlatıyor?|yalnızlık ömür boyu/yalnızlık ömür|Tek başına bir ömür|🧍🌧️⏳♾️
+Bu emojiler Kayahan'ın Eurovision şarkısını anlatıyor. Adı nedir?|gözlerinin hapsindeyim|1990 Zagreb|👀🔒⛓️❤️
+Bu emojiler maNga'nın hangi şarkısını anlatıyor?|bir kadın çizeceksin|Kalem elinde|1️⃣👩✏️🖼️
+Bu emojiler Yeni Türkü'nün hangi şarkısını anlatıyor?|aşk yeniden|Kalp bir daha çarpar|💘🔁🌅
+Bu emojiler Mustafa Sandal'ın hangi şarkısını anlatıyor?|aya benzer|Güzelliği göklerden|🌙🟰👸✨
+Bu emojiler Nil Karaibrahimgil'in hangi şarkısını anlatıyor?|pırlanta|Parıl parıl|💎✨💍👰
+Bu emojiler Erkin Koray'ın hangi şarkısını anlatıyor?|çöpçüler|Sabahın emekçileri|🧹🗑️🚛🌅
+Bu emojiler Tarkan'ın hangi hareketli şarkısını anlatıyor?|şıkıdım|Gerdan kıra kıra|💃🕺🎶✨
+Bu emojiler The Beatles'ın hangi şarkısını anlatıyor?|yellow submarine/sarı denizaltı|Denizin altında şenlik|🟡🚢🌊🐠
+Bu emojiler Prince'in hangi şarkısını anlatıyor?|purple rain/mor yağmur|Film müziği de oldu|🟣🌧️☂️🎸
+Bu emojiler Rihanna'nın hangi şarkısını anlatıyor?|umbrella/şemsiye|Yağmurda beraberlik|☂️🌧️👭🎶
+Bu emojiler Katy Perry'nin hangi şarkısını anlatıyor?|firework/havai fişek|Gökyüzünde parla|🎆🎇✨🙌
+Bu emojiler Survivor grubunun Rocky filmiyle ünlenen hangi şarkısını anlatıyor?|eye of the tiger/kaplanın gözü|Antrenman müziği|👁️🐯🥊💪
+Bu emojiler Eagles'ın hangi şarkısını anlatıyor?|hotel california|Çöl yolunda bir konaklama|🏨🌴🌙🚗
+Bu emojiler The Rolling Stones'un hangi şarkısını anlatıyor?|paint it black/siyaha boya|Her şey tek renk olsun|🎨🖌️⬛🚪
+Orkestradaki yaylı çalgıların en büyük ve en pes sesli üyesi hangisidir?|kontrbas/kontrabas|Ayakta çalınır|🎻🐘
+Kemandan biraz büyük olan ve orkestrada orta sesleri veren yaylı çalgı hangisidir?|viyola|Kemanın ağabeyi|🎻🎼
+Sandalyede otururken dizlerin arasına alınıp yayla çalınan koyu sesli çalgı hangisidir?|viyolonsel/çello/cello|Pablo Casals'ın çalgısı|🎻🪑
+Çekiçlerin tellere vurmasıyla ses veren ve 1700 dolaylarında İtalya'da icat edilen çalgı hangisidir?|piyano|Cristofori'nin buluşu|🎹🔨🇮🇹
+Karadeniz'de horon havalarında yayla çalınan küçük, üç telli çalgı hangisidir?|kemençe/karadeniz kemençesi|Horonun sesi|🎻🌊💃
+Hayvan derisinden tulumu olan ve Karadeniz yaylalarında çalınan üflemeli çalgı hangisidir?|tulum|İskoç gaydasının akrabası|🐐🌬️🏔️
+İskoçya denince akla gelen, hava torbalı ve borulu çalgı hangisidir?|gayda|Etekli müzisyenlerin eşlikçisi|🏔️🎶💂
+Dede Korkut'un çalıp boy boyladığı anlatılan, bağlamanın atası sayılan çalgı hangisidir?|kopuz|Orta Asya'dan gelen ses|🏕️🪕🐎
+Perdesiz sapı ve armut biçimli gövdesiyle mızrapla çalınan Türk müziği çalgısı hangisidir?|ud|Lavtanın atası|🪕🍐
+Dizlerin üstüne konup parmaklara takılan mızraplarla çalınan yamuk biçimli çalgı hangisidir?|kanun|Onlarca teli vardır|🎶📐
+Koltuk altına alınıp iki elle vurulan, kadeh biçimli vurmalı çalgı hangisidir?|darbuka|Oyun havalarının ritmi|🥁💃
+Osmanlı'da orduyu coşturan davullu, zurnalı askerî müzik topluluğuna ne ad verilir?|mehter/mehterhane/mehter takımı|Dünyanın en eski askerî bandolarından|🥁🎺⚔️
+Hiçbir çalgı olmadan, yalnızca insan sesiyle yapılan müziğe ne ad verilir?|a capella/akapella|İtalyanca "şapel usulü"|🗣️🎤🚫🎸
+Türk müziğinde bir tam sesin dokuz parçaya bölünmesiyle elde edilen küçük aralığa ne denir?|koma|Makam müziğinin inceliği|🎼➗9️⃣
+Portenin başında sıkça görülen sol anahtarının, pes sesler için kullanılan kardeşi hangisidir?|fa anahtarı/fa|Basçıların dostu|🎼🔑
+Orkestrayı elindeki ince çubukla yöneten kişiye ne ad verilir?|orkestra şefi/şef/maestro|Sırtı seyirciye dönüktür|🪄🎻🎺`;
+/* uzun ve zor sorular: soru | cevap/diğer yazımlar | cevaptan sonraki bilgi | emoji */
+const ZORSORU=`Bir çiftlikte yalnızca tavuklar ve inekler var. Toplam 10 baş ve 28 ayak sayıldığına göre çiftlikte kaç inek vardır?|4/dört|4 inek = 16 ayak, 6 tavuk = 12 ayak|🐔🐄
+Bir top ile bir raket birlikte 110 lira. Raket toptan tam 100 lira pahalı olduğuna göre top kaç liradır?|5/beş|Top 5 lira, raket 105 lira|🎾🤔
+Göldeki nilüferler her gün iki katına çıkıp gölü 48 günde kaplıyor. Gölün yarısı kaçıncı günde kaplanmış olur?|47/kırk yedi|Son gün yarıdan tama çıkar|🪷📈
+5 makine 5 dakikada 5 parça üretiyorsa, 100 makine 100 parçayı kaç dakikada üretir?|5/beş|Her makine 1 parçayı 5 dakikada yapar|⚙️⏱️
+Bir koşu yarışında ikinci sıradaki koşucuyu geçtiniz. Şimdi kaçıncı sıradasınız?|ikinci/2|Geçtiğiniz kişinin yerini alırsınız|🏃🥈
+Bir odanın dört köşesinde birer kedi oturuyor ve her kedi karşısında üç kedi görüyor. Odada kaç kedi var?|4/dört|Her kedi diğer üçünü görür|🐈🐈
+Saat 3'te 3 kez çalarken 4 saniye süren bir duvar saati, 6'da 6 kez çalarken kaç saniye sürer?|10/on|Vuruşlar arasında 2 saniye var|🕰️🔔
+Bir merdivenin tam ortasındaki basamaktasınız. 3 çıkıp 5 inip 8 çıkınca en tepeye varıyorsunuz. Kaç basamak var?|13/on üç|Ortanın 6 üstü tepe: 6+1+6|🪜🧮
+Karanlık bir çekmecede 10 siyah, 10 beyaz çorap karışık. Bir çift garantilemek için en az kaç tane çekmelisiniz?|3/üç|Üçüncü çorap mutlaka eşleşir|🧦🌑
+1'den 100'e kadar bütün sayıları yazarsanız "9" rakamını kaç kez yazmış olursunuz?|20/yirmi|Birler basamağında 10, onlarda 10|✍️9️⃣
+1'den 100'e kadar olan bütün sayıları toplarsanız hangi sayıyı bulursunuz? Gauss çocukken çözmüş!|5050|50 çift × 101 = 5050|➕🧠
+İki baba ve iki oğul balığa çıkıp üç balık tutuyor ve herkes birer balık alıyor. Teknede kaç kişi var?|3/üç|Dede, baba ve oğul|🎣👨‍👦
+Bir çiftçinin 17 koyunu vardı, 9 tanesi hariç hepsi satıldı. Ağılda kaç koyun kaldı?|9/dokuz|Soruyu dikkatli okumak gerek|🐑🌾
+Bazı aylar 30, bazıları 31 gün çeker. Peki bir yılda kaç ayda 28 gün bulunur?|12/on iki|Her ayda en az 28 gün var|📅🤯
+Elinizde tek bir kibrit var; karanlık odada bir mum, bir gaz lambası ve bir soba duruyor. İlk neyi yakarsınız?|kibrit/kibriti|Önce kibriti yakmak gerekir|🔥🕯️
+Bir salyangoz 10 metrelik kuyunun dibinde; gündüz 3 metre tırmanıp gece 2 metre kayıyor. Kaçıncı gün dışarı çıkar?|8/sekiz|7 gün sonunda 7 metrede, 8. gün çıkar|🐌🕳️
+Babamın oğlu ama benim kardeşim değil. Fotoğraftaki bu kişi kimdir?|ben/kendim|Babanızın diğer oğlu yoksa sizsiniz|🖼️🙋
+Annenizin erkek kardeşinin çocuğu size akrabalık bakımından ne olur?|kuzen/dayı oğlu/dayı kızı/dayı çocuğu|Dayı çocuğu, yani kuzen|👨‍👩‍👧‍👦🧬
+Dünden önceki günün ertesi günü cuma ise bugün günlerden hangisidir?|cumartesi|Evvelsi günün ertesi dündür|📆🔄
+Yarından sonraki gün pazartesi olacağına göre dün günlerden neydi?|cuma|Bugün cumartesi|📆⏪
+Bir babanın beş kızı var ve her kızın bir erkek kardeşi var. Babanın toplam kaç çocuğu vardır?|6/altı|Tek erkek kardeş hepsine yeter|👧👧👦
+Ne kadar çok atarsan arkanda o kadar çoğunu bırakırsın. Bu nedir?|adım/ayak izi/adımlar|Yürüdükçe iz bırakırsın|👣🤔
+Adını söylediğin anda onu bozmuş olursun. Bu nedir?|sessizlik|Konuşunca sessizlik biter|🤫💬
+Sana aittir ama başkaları onu senden çok daha fazla kullanır. Bu nedir?|isim/ad/adın/ismin|İsmin hep başkalarının dilinde|📛🗣️
+Hep yukarı çıkar ama hiçbir zaman aşağı inmez, her doğum gününde artar. Bu nedir?|yaş|Yaşımız yalnızca artar|🎂⬆️
+Kolları var eli yok, yakası var boynu kendisinin değil, sabah seni sarar. Bu nedir?|gömlek/tişört|Gömlek|👔🧵
+İçinde şehirleri, nehirleri ve dağları olan ama tek bir evi, damla suyu bulunmayan şey nedir?|harita|Kâğıt üzerinde koca dünya|🗺️🤏
+Vermeden tutamazsın, verdikten sonra da mutlaka tutman beklenir. Bu nedir?|söz|Söz vermek ve tutmak|🤝💬
+Her yanı delik deşik olduğu halde suyu içinde tutabilen şey nedir?|sünger|Gözenekleri suyu hapseder|🧽💧
+Gözlerin kapalıyken görürsün, açtığın anda çoğunu unutursun. Bu nedir?|rüya/düş|Rüyalar çabuk unutulur|😴🌠
+Periyodik tabloda simgesi "K" olan ve muzla sık anılan element hangisidir?|potasyum|Latince adı Kalium|🍌⚗️
+Simgesi "Na" olan, sofra tuzunun içinde klorla birlikte bulunan element hangisidir?|sodyum|Tuz: sodyum klorür|🧂⚗️
+Simgesi "Ag" olan ve Latince adı "argentum" olan parlak değerli metal hangisidir?|gümüş|Gümüş|🥈✨
+Güney Amerika'nın batı kıyısı boyunca uzanan, karada dünyanın en uzun sıradağlarının adı nedir?|and dağları/andlar/and|Yaklaşık 7.000 kilometre|🏔️🦙
+Dünya Güneş'in çevresini yaklaşık 365 gün 6 saatte dolandığı için dört yılda bir takvime eklenen güne ne denir?|artık gün/29 şubat/artık yıl|29 Şubat|📅➕
+Güneş'ten çıkan ışık Dünya'mıza yaklaşık kaç dakikada ulaşır? Rakamla yazın.|8/sekiz|Yaklaşık 8 dakika 20 saniye|☀️🚀
+İnsan vücudunun en küçük kemikleri olan çekiç, örs ve üzengi hangi organımızın içindedir?|kulak/orta kulak|Orta kulaktaki üç minik kemik|👂🦴
+Uzay boşluğunda hava olmadığı için yayılamayan, bu yüzden duyulamayan şey nedir?|ses|Sesin yayılması için ortam gerekir|🔇🌌
+Bir üçgenin iki açısı 35 ve 65 derece olduğuna göre üçüncü açısı kaç derecedir?|80/seksen|İç açılar toplamı 180|📐🔺
+Yarıçapı 7 olan bir dairenin çevresi, pi sayısını 22/7 alırsak kaç eder?|44/kırk dört|2 × 22/7 × 7 = 44|⭕📏
+3'e bölününce 2, 5'e bölününce 3 kalanını veren ve 20'den küçük olan sayı kaçtır?|8/sekiz|8 ÷ 3 kalan 2, 8 ÷ 5 kalan 3|🔢🔍
+1, 1, 2, 3, 5, 8, 13, 21 diye ilerleyen Fibonacci dizisinde sıradaki sayı hangisidir?|34/otuz dört|Her sayı önceki ikisinin toplamı|🌀🐚
+2, 6, 12, 20, 30 diye giden sayı dizisinde sıradaki sayı kaç olmalıdır?|42/kırk iki|Farklar 4, 6, 8, 10, 12|📊🧠
+Duvar saati tam 3'ü gösterirken akrep ile yelkovan arasındaki açı kaç derecedir?|90/doksan|Dik açı|🕒📐
+Yarısının yarısı 25 olan sayının iki katı kaçtır? Dikkat, acele etme!|200/iki yüz|Sayı 100, iki katı 200|➗✖️
+Romalılardan kalma "MCMXCIX" rakamı hangi yılı gösterir?|1999|M=1000, CM=900, XC=90, IX=9|🏛️🔢
+Roma rakamıyla "XLIV" şeklinde yazılan sayı kaçtır?|44/kırk dört|XL=40, IV=4|🏛️✖️
+Bilgisayarların ikilik sisteminde "1010" yazılan sayı onluk sistemde kaça eşittir?|10/on|8 + 0 + 2 + 0|💻0️⃣
+Saatte 90 kilometre hızla giden bir araç 40 dakikada kaç kilometre yol alır?|60/altmış|40 dakika, saatin üçte ikisi|🚗💨
+Otobüste 12 yolcu var. İlk durakta 5'i inip 8 kişi biniyor, sonra 9 kişi inip 4 kişi biniyor. Kaç yolcu kaldı?|10/on|12-5+8-9+4 = 10|🚌🔢
+Kare bir masanın bir köşesini düz bir testere darbesiyle keserseniz masanın kaç köşesi olur?|5/beş|Bir köşe gider, iki yeni köşe çıkar|🪚🟫
+"Evvelsi gün 10 yaşındaydım ama gelecek yıl 13 olacağım" diyen birinin doğum günü hangi aydadır?|aralık/31 aralık|31 Aralık doğumlu, 1 Ocak günü konuşuyor|🎂📅
+Türkiye'de öğle vakti güneşe sırtınızı dönerseniz sağ tarafınız hangi yönü gösterir?|doğu|Sırtınız güneyde, yüzünüz kuzeye bakar|🧭☀️
+Bir günde yelkovan akrebin üzerinden toplam kaç kez geçer? İyi düşün!|22/yirmi iki|12 saatte 11 kez üst üste gelirler|🕰️🤯
+Dicle ile Fırat arasında kalan ve adı "iki nehir arası" anlamına gelen tarihî bölgeye ne denir?|mezopotamya|Yazının doğduğu topraklar|🌊🏺
+Modern Olimpiyat Oyunları'nı 1896'da yeniden başlatan Fransız baronun soyadı nedir?|coubertin/kubertin|Pierre de Coubertin|🏅🇫🇷
+"Güneşin doğduğu ülke" diye anılan ülkenin kendi dilindeki adı nedir?|nippon/nihon|Japonlar ülkelerine böyle der|🗾🌅
+Sıradan bir A4 kâğıdını ikiye, tekrar ikiye, bir kez daha ikiye katlayıp açarsanız kaç bölme görürsünüz?|8/sekiz|Her katlamada bölme sayısı ikiye katlanır|📄✂️
+Bir satranç tahtasında yalnızca beyaz kareleri sayarsanız kaç tane kare bulursunuz?|32/otuz iki|64 karenin yarısı beyaz|♟️⬜
+Bir düzine yumurtanın yarısının yarısı kadar yumurta kırılırsa geriye kaç sağlam yumurta kalır?|9/dokuz|12'nin yarısının yarısı 3|🥚💥
+Odanın dışında 3 anahtar, içeride 3 lamba var. Isıyı da kullanırsanız hangisi hangisini yakıyor bulmak için içeri en az kaç kez girersiniz?|1/bir|Biri açık, biri kapalı ama sıcak, biri soğuk|💡🔥
+Baştan sona da sondan başa da okunduğunda aynı kalan "kayak", "kütük" gibi kelimelere ne ad verilir?|palindrom/palindrome|Tersten okununca değişmez|🔁🔤
+Bir havuzu bir musluk 6 saatte, diğeri 3 saatte dolduruyor. İkisi birlikte açılırsa havuz kaç saatte dolar?|2/iki|Saatte altıda bir + üçte bir = yarısı|🚰🏊
+Bir kitabın sayfaları 1'den başlayarak numaralanırken toplam 192 rakam basılmış. Kitap kaç sayfadır?|100/yüz|9 + 180 + 3 = 192 rakam|📖🔢
+30 kişilik sınıfta 18 kişi futbol, 15 kişi basketbol oynuyor; 5 kişi ikisini de oynamıyor. İkisini birden oynayan kaç kişi?|8/sekiz|18 + 15 - 25 = 8|⚽🏀
+Sepetteki elmalar ikişer, üçer ve beşer sayıldığında hep 1 elma artıyor. Sepette birden fazla elma varsa en az kaç elmadır?|31/otuz bir|2, 3 ve 5'in ortak katı 30, artı 1|🍎🧺
+Kardeşim benden 4 yaş küçük. 6 yıl sonra yaşlarımızın toplamı 40 olacaksa ben şu an kaç yaşındayım?|16/on altı|16 + 12 + 6 + 6 = 40|🎂🧮
+Bir baba oğlunun 3 katı yaşında; 10 yıl sonra 2 katı olacak. Oğul şu anda kaç yaşındadır?|10/on|Baba 30, 10 yıl sonra 40 ve 20|👨‍👦⏳
+100 liralık bir ürüne önce yüzde 20 zam, ardından yüzde 20 indirim yapılırsa yeni fiyatı kaç lira olur?|96/doksan altı|120'nin yüzde 20'si 24 liradır|🏷️📉
+8 takımın katıldığı ve yenilenin elendiği bir turnuvada şampiyon belli olana kadar kaç maç oynanır?|7/yedi|Her maçta bir takım elenir|🏆⚽
+10 kişilik bir toplantıda herkes birbiriyle birer kez tokalaşırsa toplam kaç tokalaşma olur?|45/kırk beş|10 × 9 / 2 = 45|🤝🔢
+Bir sayının 3 katının 4 fazlası 40 ediyorsa bu sayının karesi kaçtır?|144/yüz kırk dört|Sayı 12, karesi 144|🧮✨
+Ağzı vardır yemek yemez, yatağı vardır hiç uyumaz, sürekli koşar ama ayağı yoktur. Bu nedir?|nehir/ırmak/akarsu|Nehrin ağzı ve yatağı|🏞️💧
+İsveç'teki hangi küçük köy, itriyum ve terbiyum gibi dört ayrı elemente adını vermiştir?|ytterby/yterbi|İtterbiyum ve erbiyum da oradan|⛏️🧪
+Oda sıcaklığında sıvı hâlde bulunan tek ametal element hangisidir?|brom|Kızıl kahverengidir|🧪🟤
+Periyodik tabloda simgesi "W" olan ve metaller içinde en yüksek erime noktasına sahip element hangisidir?|tungsten/volfram/wolfram|Ampul tellerinde kullanılırdı|💡🔥
+Bir parçacığın konumu ile momentumunun aynı anda kesin bilinemeyeceğini söyleyen ilke kimin adıyla anılır?|heisenberg/werner heisenberg|Belirsizlik ilkesi|⚛️❓
+Işığın dalga gibi davrandığını çift yarık deneyiyle gösteren İngiliz bilginin soyadı nedir?|young/thomas young|Hiyeroglif çalışmaları da var|💡〰️
+Dünyanın çevresini gölge boylarını karşılaştırarak hesaplayan İskenderiyeli antik bilgin kimdir?|eratosthenes/eratosten|Kütüphane müdürüydü|🌍📏
+Işığın hızının sınırlı olduğunu Jüpiter'in uydusunu gözleyerek gösteren Danimarkalı astronom kimdir?|romer/rømer/ole romer/ole rømer|1676 yılında|🔭💡
+Gezegenlerin Güneş çevresinde elips yörüngelerde döndüğünü ortaya koyan Alman astronom kimdir?|kepler/johannes kepler|Üç yasasıyla ünlü|🪐📐
+Fransız bilgin Champollion 1822'de hangi yazının sırrını çözmüştür?|hiyeroglif/hiyeroglifler/mısır hiyeroglifleri|Reşid Taşı yardımıyla|🔺🪨
+Kadeş Antlaşması'nda Hititlerin karşısındaki taraf olan ünlü Mısır firavunu kimdir?|2. ramses/ikinci ramses/ramses|Bilinen en eski yazılı barışlardan|📜🤝
+İlk madeni parayı bastığı kabul edilen Lidyalıların başkenti neresidir?|sardes/sart/sard|Manisa sınırlarında|🪙🏛️
+Antik Dünyanın Yedi Harikası'ndan Rodos Heykeli hangi güneş tanrısını temsil ediyordu?|helios|Limanın girişinde durduğu anlatılır|☀️🗿
+Orhun Yazıtları'nın alfabesini 1893'te çözen Danimarkalı dil bilimci kimdir?|thomsen/vilhelm thomsen|İlk çözdüğü kelimelerden biri "Tengri"|📜🔍
+İstanbul'un fethinden sonra şehrin ilk kadısı olarak atanan âlim kimdir?|hızır bey|Fatih döneminin âlimlerinden|⚖️🕌
+1730'da Lale Devri'ni sona erdiren İstanbul isyanının elebaşı kimdir?|patrona halil|Eski bir levent ve hamam tellağı|🌷🔥
+Osmanlı'nın ilk resmî gazetesi Takvim-i Vekayi hangi padişah döneminde yayımlandı?|2. mahmud/ikinci mahmud/ii. mahmud/2. mahmut/mahmud|1831 yılında|📰👑
+Dünyada iki ülke, denize ulaşmak için en az iki sınır geçmek zorundadır. Biri Lihtenştayn, diğeri hangisi?|özbekistan|Orta Asya'da|🗺️🚫
+Kızıldeniz'i Aden Körfezi'ne bağlayan, Arapça adı "gözyaşı kapısı" olan boğaz hangisidir?|babülmendep/bab el mendeb/babülmendeb/babul mendep|Afrika ile Yemen arasında|🚢😢
+Everest Dağı'na Nepal'de verilen yerel ad nedir?|sagarmatha/sagarmata|Tibet'te ise Çomolungma denir|🏔️🇳🇵
+Dünyanın bilinen en derin noktası sayılan, Mariana Çukuru'ndaki yerin adı nedir?|challenger/challenger deep/challenger çukuru|Yaklaşık 11 kilometre derinde|🌊⬇️
+Sahra'dan bile geniş olan ve yağış azlığı yüzünden dünyanın en büyük çölü sayılan yer neresidir?|antarktika|Kum yerine buz var|🧊🏜️
+Orkestra akort yaparken "la" sesini geleneksel olarak hangi nefesli çalgı verir?|obua|Sesi net ve sabittir|🎼🎵
+Müzikte standart "la" notasının frekansı kaç Hertz'dir? Rakamla yazın.|440|Diyapazonlar buna ayarlanır|🎵📻
+Işık renklerinde kırmızı ve maviyle birlikte üçüncü ana renk hangisidir?|yeşil|Ekranlar bu üçlüyle çalışır|🔴🔵❓
+Tarihin ilk bilgisayar programcısı sayılan İngiliz matematikçi kadın kimdir?|ada lovelace/lovelace/ada|Şair Byron'ın kızı|👩‍💻📜
+World Wide Web'i 1989'da tasarlayan İngiliz bilgisayar bilimci kimdir?|tim berners-lee/tim berners lee/berners lee|CERN'de çalışıyordu|🌐🖥️
+Canlılara iki kelimelik Latince ad verme sistemini yerleştiren İsveçli bilim insanı kimdir?|linnaeus/linne/carl linnaeus/carl von linne/linneus|Homo sapiens adını da o verdi|🌿🏷️
+Cebir bilimine adını veren kitabı yazan ve "algoritma" sözcüğüne kaynak olan bilgin kimdir?|harezmi/el harezmi|9. yüzyılda Bağdat'ta çalıştı|➗📘
+Semerkant'ta rasathane kurup yıldız kataloğu hazırlatan Timurlu hükümdar kimdir?|uluğ bey/ulug bey|Ali Kuşçu'nun hocası|🔭⭐
+İbn-i Sina'nın Avrupa'da yüzyıllarca okutulan ünlü tıp kitabının kısa adı nedir?|el-kanun/kanun/el kanun fit tıb/el-kanun fit-tıb|Beş ciltlik dev eser|📚⚕️
+Fibonacci dizisi 1, 1, 2, 3, 5, 8 diye gider. Bu dizinin on ikinci sayısı kaçtır?|144|Her sayı öncekilerin toplamı|🐇🔢
+Düzgün bir altıgenin iç açılarının toplamı kaç derecedir?|720/yedi yüz yirmi|(n-2) çarpı 180|⬡📐
+Kendisi dışındaki bölenlerinin toplamı kendisine eşit olan en küçük "mükemmel sayı" kaçtır?|6/altı|1 + 2 + 3|✨🔢
+Uzayda yalnızca kaç çeşit düzgün çokyüzlü (Platon cismi) vardır?|5/beş|Küp de bunlardan biri|🎲📐
+İkilik sayı sisteminde yazılmış 1101, onluk sistemde hangi sayıya denktir?|13/on üç|8 + 4 + 0 + 1|0️⃣1️⃣
+Romen rakamıyla yazılan MCMXXIII hangi yıldır?|1923|Cumhuriyet'in ilan yılı|🏛️🔢
+Eski saat kulelerindeki harflerle CDXLIV diye gösterilen sayı kaçtır?|444|Aynı rakam üç kez|🏛️🔤
+Gregoryen takvimde 100'e bölünen bir yılın artık yıl sayılması için kaça da bölünmesi gerekir?|400/dört yüz|1900 artık değil, 2000 artıktı|📅🔢
+Kulağımızdaki, vücudun en küçük kemiği sayılan kemikçiğin adı nedir?|üzengi/üzengi kemiği/stapes|Ata binerken de adaşı kullanılır|👂🦴
+İnsan vücudundaki en uzun ve en kalın sinir hangisidir?|siyatik/siyatik sinir/siyatik siniri|Belden ayağa uzanır|🦵⚡
+Bir ahtapotun toplam kaç kalbi vardır?|3/üç|İkisi solungaçlara çalışır|🐙💓
+Uyurken bile bir gözü açık kalabilen ve beyninin yarısıyla uyuyan deniz memelisi hangisidir?|yunus/yunus balığı/yunuslar|Nefes almayı unutmamalı|🐬😉
+Parmak izleri insanınkine şaşırtıcı derecede benzeyen keseli hayvan hangisidir?|koala|Okaliptüs tutkunu|🐨🖐️
+Ördek gibi gagası olan ve yumurtlayarak çoğalan, Avustralya'nın ilginç memelisi hangisidir?|ornitorenk/platypus|Suda avlanır|🦆🥚🇦🇺
+Güneş Sistemi'nde kendi etrafında bir dönüşü, Güneş etrafındaki bir turundan uzun süren gezegen hangisidir?|venüs|Bir günü bir yılından uzun|🪐🔄
+ABD'nin Oregon eyaletinde kilometrekarelerce alana yayılan dev organizma ne tür bir canlıdır?|mantar/mantar türü|Büyük kısmı toprağın altında|🌲🤫
+Türk alfabesinde bulunup İngiliz alfabesinde olmayan küçük harflerin sayısı kaçtır?|6/altı|ç, ğ, ı, ö, ş, ü|🔤🇬🇧
+Japonya'da baharda açan ve adına şenlikler düzenlenen kiraz çiçeğine ne ad verilir?|sakura|Hanami zamanı seyredilir|🌸🇯🇵
+Dede Korkut hikâyelerinde Basat'ın alt ettiği tek gözlü devin adı nedir?|tepegöz|Oğuzların korkulu rüyası|👁️👹
+Periyodik tabloda simgesi "Sn" olan ve bronzun yapımında bakıra katılan metal hangisidir?|kalay|Teneke kaplamada da kullanılır|🥫⚙️
+Simgesi "Sb" olan ve eski çağlarda göz sürmesi yapımında kullanılan element hangisidir?|antimon/antimuan|Yarı metaldir|👁️🖤`;
+/* söz dağarcığı: kelime | kısa bulmaca ipucu | uzun tanım | emoji */
+const UZUN=`gözlemevi|Yıldızların izlendiği yer|Dev teleskoplarıyla gece gökyüzünü inceleyen bilim insanlarının çalıştığı kubbeli yapı|🔭
+gökdelen|Göğe uzanan yüksek bina|Onlarca katıyla şehrin siluetini değiştiren, asansörsüz yaşanmayan dev bina|🏙️
+mürekkep|Dolma kalemin can suyu|Eskiden divit batırılarak kullanılan, kâğıda iz bırakan renkli sıvı|🖋️
+pergel|Daire çizme aleti|Bir bacağı sabit dururken öbürüyle kusursuz daireler çizilen okul aracı|📐
+mikroskop|Küçükleri büyüten alet|Gözle göremediğimiz hücreleri ve mikropları görmemizi sağlayan bilim aracı|🔬
+termometre|Sıcaklığı ölçer|Havanın ya da vücudun kaç derece olduğunu gösteren ölçüm aleti|🌡️
+labirent|Çıkışı zor yollar|Birbirine benzeyen koridorlarında insanın yolunu kolayca kaybettiği karışık yapı|🌀
+kütüphane|Kitap hazinesi|Raflar dolusu kitabın okunabildiği, sessizliğin kural sayıldığı yer|📚
+hazine|Gömülü servet|Korsan haritalarında çarpı ile gösterilen, altın ve mücevher dolu sandık|💰
+gezgin|Dünyayı dolaşan kişi|Sırt çantasıyla ülke ülke dolaşıp gördüklerini anlatmayı seven insan|🎒
+buzul|Yürüyen buz kütlesi|Dağların ya da kutupların üzerinde yavaş yavaş kayan devasa buz kütlesi|🧊
+şelale|Yüksekten dökülen su|Nehrin yüksek bir kayalıktan gürültüyle aşağı döküldüğü doğa harikası|💦
+okyanus|Uçsuz bucaksız su|Kıtaları birbirinden ayıran, denizlerden çok daha büyük tuzlu su kütlesi|🌊
+pelikan|Torba gagalı kuş|Gagasının altındaki torbayla balık avlayan iri su kuşu|🐦
+flamingo|Pembe uzun bacaklı|Tek ayak üstünde uyuyabilen, rengini yediklerinden alan zarif kuş|🦩
+kanguru|Keseli zıplayan|Yavrusunu karnındaki kesede taşıyan, Avustralya'nın zıplayan simgesi|🦘
+bukalemun|Renk değiştiren|Bulunduğu ortama göre rengini değiştirebilen, gözleri ayrı ayrı dönen sürüngen|🦎
+kertenkele|Kuyruğunu bırakır|Tehlikede kuyruğunu bırakıp kaçabilen, güneşlenmeyi seven küçük sürüngen|🦎
+gergedan|Burnu boynuzlu dev|Kalın derisi ve burnundaki boynuzuyla tanınan iri Afrika ve Asya hayvanı|🦏
+denizanası|Jöle gibi yüzer|Beyni olmayan, jöle gibi gövdesiyle akıntıda süzülen, dokununca yakabilen canlı|🪼
+çekirge|Zıplayan böcek|Uzun arka bacaklarıyla boyundan çok uzağa sıçrayabilen tarla böceği|🦗
+yelken|Rüzgarı tutan bez|Rüzgarın gücünü yakalayıp tekneyi motorsuz hareket ettiren geniş kumaş|⛵
+çapa|Gemiyi yerinde tutar|Denizin dibine bırakılarak gemiyi sabit tutan ağır demir|⚓
+paraşüt|Yavaş inişi sağlar|Uçaktan atlayanların yavaşça yere inmesini sağlayan dev kumaş kubbe|🪂
+helikopter|Pervaneli hava aracı|Tepesindeki pervaneyle dikey havalanıp havada asılı kalabilen araç|🚁
+denizaltı|Su altında giden araç|Periskopuyla yüzeyi gözleyip suyun altında sessizce yol alan araç|🤿
+astronot|Uzay yolcusu|Yerçekimsiz ortamda süzülerek özel kıyafetle uzayda çalışan insan|🧑‍🚀
+gezegen|Yıldız etrafında döner|Kendi ışığı olmayan, bir yıldızın çevresinde düzenli dönen gök cismi|🪐
+göktaşı|Uzaydan düşen taş|Uzaydan atmosfere girip yanarak yeryüzüne ulaşabilen kaya parçası|☄️
+senfoni|Büyük orkestra eseri|Bütün orkestranın çaldığı, genellikle birkaç bölümden oluşan büyük müzik eseri|🎼
+orkestra|Çalgılar topluluğu|Şefin değneğiyle onlarca çalgının uyum içinde seslendiği büyük topluluk|🎻
+tiyatro|Sahne sanatı|Oyuncuların seyircinin gözü önünde canlı canlı oynadığı sahne sanatı|🎭
+efsane|Dilden dile hikaye|Gerçekle hayalin karıştığı, kuşaktan kuşağa anlatılan olağanüstü hikâye|🐉
+sözlük|Kelimelerin evi|Kelimeleri alfabe sırasıyla dizip anlamlarını açıklayan kalın kitap|📖
+çadır|Kamp evi|Doğada kazıklarla kurulup içinde uyunan, sökülünce çantaya sığan küçük ev|⛺
+sarnıç|Su deposu|Yağmur suyunu biriktirmek için yapılan, İstanbul'da ünlü örnekleri olan yapı|🏛️
+minare|Cami kulesi|Camilerin yanında göğe yükselen, içinde sarmal merdiveni olan ince kule|🕌
+kubbe|Yarım küre çatı|Cami ve sarayların üstünü örten, yarım küre biçimindeki görkemli örtü|🏛️
+hamam|Buharlı yıkanma yeri|Göbek taşında keselenip yıkanılan, buharıyla ünlü geleneksel yıkanma yeri|🧖
+lokum|Pudralı tatlı|Pudra şekerine bulanmış, yumuşak ve küp küp kesilen meşhur Türk tatlısı|🍬
+baklava|Kat kat şerbetli|İncecik yufkaların arasına fıstık konup şerbetlenen klasik tatlı|🍯
+künefe|Peynirli kadayıf|Tel kadayıfın arasında uzayan peyniriyle sıcak sunulan Hatay lezzeti|🧀
+menemen|Domatesli yumurta|Domates, biber ve yumurtanın tavada buluştuğu, soğanı tartışma konusu yemek|🍳
+pekmez|Üzümden koyu şurup|Üzüm suyunun kaynatılıp koyulaştırılmasıyla yapılan tatlı şurup|🍇
+safran|Çok pahalı baharat|Bir çiçeğin tellerinden tek tek toplanan, altınla yarışan değerli baharat|🌼
+tarçın|Kokulu ağaç kabuğu|Ağaç kabuğundan elde edilip salebin ve sütlacın üstüne serpilen baharat|🤎
+ahududu|Tüylü kırmızı meyve|Böğürtlenin kırmızı kardeşi sayılan, ekşimsi tatlıların süsü olan meyve|🍓
+böğürtlen|Dikenli mor meyve|Dikenli çalılarda yetişen, toplarken elleri mora boyayan yaz meyvesi|🫐
+avokado|Kremsi yeşil meyve|İri çekirdekli, kremsi; ekmeğe sürülüp salataya doğranan tropik meyve|🥑
+sonbahar|Yaprak dökümü mevsimi|Yaprakların sarardığı, okulların açıldığı, havanın serinlediği mevsim|🍂
+kasırga|Dev dönen fırtına|Okyanus üzerinde dönerek büyüyen ve kıyıları altüst edebilen fırtına|🌀
+kardelen|Karı delen çiçek|Kar daha erimeden başını toprağın üstüne çıkaran narin beyaz çiçek|❄️
+papatya|Seviyor sevmiyor|Yaprakları tek tek koparılarak sevilip sevilmediği sorulan beyaz çiçek|🌼
+orkide|Nazlı saksı çiçeği|Bakımı dikkat isteyen, aylarca açık kalabilen zarif ve nazlı çiçek|🌸
+kaktüs|Dikenli çöl bitkisi|Aylarca susuz kalabilen, yapraklarını dikene çevirmiş çöl bitkisi|🌵
+sarmaşık|Tırmanan bitki|Duvarlara ve ağaçlara sarılarak yukarı doğru tırmanan yeşil bitki|🌿
+çınar|Asırlık ulu ağaç|Yüzyıllarca yaşayabilen, geniş yapraklarıyla meydanlara gölge veren ağaç|🌳
+sincap|Fındık saklayan|Kabarık kuyruğuyla daldan dala atlayan, kışlık fındığını saklayan hayvan|🐿️
+kirpi|Dikenli top|Tehlikeyi sezince top gibi yuvarlanıp dikenlerini çıkaran küçük hayvan|🦔
+köstebek|Toprak kazıcı|Gözleri pek iyi görmeyen, toprağın altında tüneller kazan küçük hayvan|🕳️
+leylek|Bacaya yuva yapar|Bacalara kocaman yuva kuran, uzun gagalı ve uzun bacaklı göçmen kuş|🦢
+kırlangıç|Çatal kuyruklu kuş|Baharda gelip saçak altlarına çamurdan yuva yapan çatal kuyruklu kuş|🐦
+güvercin|Posta kuşu|Eskiden mektup taşımasıyla ünlü, barışın simgesi sayılan kuş|🕊️
+papağan|Konuşan kuş|Duyduğu kelimeleri tekrar edebilen rengârenk tüylü kuş|🦜
+sağduyu|Doğruyu sezme gücü|Karmaşık durumlarda bile akla uygun kararı verebilme yetisi|🧠
+özveri|Fedakârlık|Karşılık beklemeden başkası için kendi rahatından vazgeçme erdemi|💝
+cesaret|Yüreklilik|Korktuğu halde geri adım atmayıp tehlikenin karşısında durabilme|🦁
+merak|Öğrenme isteği|İnsanı bilmediğini araştırmaya iten, bilimin de başlangıcı olan duygu|🔍
+sabır|Bekleyebilme gücü|Acele etmeden, sızlanmadan doğru zamanı bekleyebilme erdemi|⏳
+iyimser|Hep olumlu bakan|Bardağın dolu tarafını gören, her işte güzel bir yan bulan kişi|😊
+karamsar|Hep olumsuz bakan|En güzel günde bile kötü bir ihtimal arayan, umudu az kişi|🌧️
+cömertlik|Eli açıklık|Elindekini seve seve paylaşma, misafire en iyisini sunma huyu|🎁
+alışkanlık|Tekrarla gelen huy|Sık sık yapa yapa artık düşünmeden yapılan davranış|🔁
+yolculuk|Bir yerden bir yere|Bavul hazırlanıp yola çıkılan, sonunda başka bir şehre varılan süreç|🧳
+merhamet|Acıyıp yardım etme|Zorda olanın halini görüp yüreği sızlayarak yardım etme duygusu|❤️
+hayal|Zihindeki düş|Gözlerin açıkken bile zihinde kurulan, henüz gerçek olmayan resim|💭
+zekâ|Kavrama yetisi|Yeni durumları hızla kavrayıp sorunlara çözüm üretebilme gücü|🧩
+gelenek|Kuşaktan kuşağa|Atalardan torunlara aktarılan, toplumun yaşattığı alışkanlık ve törenler|🏮
+kutlama|Sevinçli etkinlik|Özel günlerde pasta, müzik ve iyi dileklerle yapılan neşeli buluşma|🎉
+rüzgargülü|Rüzgarla döner|Sapındaki renkli kanatları en ufak esintide fır fır dönen oyuncak|🎡
+uçurtma|İple göğe çıkar|Çıta ve kâğıttan yapılıp rüzgârla göğe salınan, ipi elde tutulan oyuncak|🪁
+salıncak|İki ipli eğlence|İki ipe asılı tahtaya oturulup ileri geri sallanılan park eğlencesi|🛝
+bisiklet|İki tekerli araç|Motoru olmayan, pedal çevirdikçe ilerleyen iki tekerli ulaşım aracı|🚲
+pencere|Evin dışa açılan gözü|Odaya ışık ve hava girmesini sağlayan, camlı ve açılıp kapanan bölüm|🪟
+merdiven|Basamaklı yükseliş|Kat kat basamaklarıyla insanı yukarı çıkarıp aşağı indiren yapı|🪜
+pusula|Yön bulma aracı|İbresi hep kuzeyi gösterdiği için denizcilerin ve dağcıların yolunu bulmasını sağlar|🧭
+dürbün|Uzağı yakınlaştırır|İki gözle bakılır, kuş gözlemcileri uzaktaki canlıları onunla yakından izler|🔭
+kronometre|Süre tutar|Koşucuların derecesini saniyenin yüzde birine kadar ölçebilen saat|⏱️
+teleferik|Havada kabin|İki tepe arasında çelik halata asılı ilerleyerek manzara sunar|🚡
+tramvay|Raylı şehir aracı|Caddeye döşenmiş raylarda ilerler, İstiklal'de nostaljik olanı meşhurdur|🚋
+vapur|Deniz yolcusu|İstanbul'da iki yaka arasında martılar eşliğinde çay keyfi yaptırır|⛴️
+karavan|Tekerlekli ev|İçinde yatağı ve mutfağı olan, tatilciyi istediği yere götüren araç|🚐
+ambulans|Acil yardım aracı|Siren çalarak ilerler, yol vermek hayat kurtarabilir|🚑
+asfalt|Siyah yol kaplaması|Sıcak havada yumuşayan, yolları düzgün yapan koyu karışım|🛣️
+kaldırım|Yaya yolu|Caddenin kenarında yükseltilmiş, yürüyenlerin güvenle ilerlediği şerit|🚶
+rasathane|Gökyüzü gözlem evi|Dev teleskoplarla yıldızların ve gezegenlerin incelendiği bina|🔭
+planetaryum|Yapay gökyüzü|Kubbeli salonun tavanında yıldızları ve gezegenleri izleten yer|🌌
+akvaryum|Cam balık evi|Rengârenk balıkların camın ardında yüzdüğü su dolu küçük dünya|🐠
+seramik|Pişmiş toprak işi|Çamurun şekillendirilip fırınlanmasıyla yapılan kap ve süs sanatı|🏺
+mozaik|Taş parçalı resim|Renkli küçük taşların yan yana dizilmesiyle oluşturulan sanat eseri|🧩
+heykel|Üç boyutlu sanat|Taşa, ahşaba ya da metale biçim verilerek yapılan sanat eseri|🗿
+kaligrafi|Güzel yazı sanatı|Harfleri özel uçlu kalemlerle estetik biçimde yazma ustalığı|✒️
+opera|Şarkılı sahne oyunu|Bütün sözlerin orkestra eşliğinde şarkı olarak söylendiği gösteri|🎼
+bale|Parmak ucunda dans|Sözsüz olarak hikâyeyi zarif hareketlerle anlatan sahne sanatı|🩰
+sirk|Gösteri çadırı|Akrobatların, palyaçoların ve cambazların hünerlerini sergilediği yer|🎪
+lunapark|Eğlence parkı|Dönme dolap, hız treni ve atlıkarıncanın bir arada olduğu yer|🎡
+pazaryeri|Tezgâhlar meydanı|Haftanın belli gününde taze sebze meyvenin satıldığı kalabalık alan|🧺
+bakkal|Mahalle dükkânı|Ekmek ve süt aldığımız, veresiye defteriyle anılan küçük işletme|🏪
+fırın|Ekmek yeri|Sabahın erken saatinde mis gibi kokusuyla mahalleyi uyandıran dükkân|🥖
+kuaför|Saç ustası|Kesim, boya ve fön için koltuğuna oturduğumuz meslek sahibi|💇
+marangoz|Ahşap ustası|Testere ve rendeyle tahtadan masa, dolap yapan zanaatkâr|🪚
+demirci|Örs ve çekiç ustası|Ateşte kızdırdığı metali döverek alet yapan eski zanaatkâr|⚒️
+terzi|Dikiş ustası|Kumaşı ölçüye göre kesip iğne iplikle giysiye dönüştürür|🧵
+kuyumcu|Altın ustası|Yüzük, bilezik ve kolye satan, ince işçilik yapan esnaf|💍
+arkeolog|Geçmişi kazan|Toprağın altındaki eski uygarlıkların izlerini fırçayla gün yüzüne çıkarır|🏺
+mimar|Yapı tasarlayan|Binaların planını çizen, hem sağlamlığı hem güzelliği düşünen meslek|📐
+mühendis|Teknik tasarımcı|Matematik ve bilimle köprüden telefona pek çok şeyi tasarlar|⚙️
+dalgıç|Su altı çalışanı|Sırtındaki tüple derinlerde nefes alarak inceleme yapan kişi|🤿
+itfaiyeci|Yangın savaşçısı|Alevlerin arasına girip insanları ve kedileri kurtaran kahraman|🚒
+postacı|Mektup taşıyan|Kapı kapı dolaşıp zarfları ve kolileri sahibine ulaştırır|📮
+tercüman|Dil köprüsü|Farklı dilleri konuşan insanların birbirini anlamasını sağlar|🗣️
+gazeteci|Haber peşinde|Olayları araştırıp doğrulayarak kamuoyuna duyuran meslek sahibi|📰
+fotoğrafçı|An yakalayan|Deklanşöre basarak bir anı yıllarca saklanacak kareye dönüştürür|📷
+veteriner|Hayvan hekimi|Konuşamayan hastalarının derdini anlayıp onları iyileştirir|🐾
+eczacı|İlaç uzmanı|Reçetedeki ilacı hazırlayıp nasıl kullanılacağını anlatan sağlık çalışanı|💊
+hemşire|Sağlık meleği|Hastaların bakımını üstlenen, hekimlerle omuz omuza çalışan meslek|🩺
+pilot|Gökyüzü kaptanı|Kokpitte onlarca düğmeye hükmederek yolcuları bulutların üstünden taşır|✈️
+kaptan|Geminin amiri|Köprü üstünden dümeni ve mürettebatı yönetip gemiyi limana ulaştırır|⚓
+çoban|Sürü bekçisi|Kavalı ve sadık köpeğiyle koyunlarını yaylada otlatır|🐑
+arıcı|Bal üreticisi|Koruyucu elbisesi ve körüğüyle kovanlardan petek toplar|🐝
+balıkçı|Ağ atan|Sabah ayazında tekneyle açılıp ağlarını denizin bereketiyle doldurur|🎣
+bahçıvan|Bitki bakıcısı|Fidanları diker, budar ve sular; parklara renk katar|🌷
+aşçı|Mutfak ustası|Beyaz şapkasıyla tencerelerin başında lezzetler yaratır|👨‍🍳
+garson|Servis yapan|Lokantada siparişi alıp tepsiyle masalara ulaştırır|🍽️
+kasiyer|Ödeme alan|Alışverişin sonunda ürünleri okutup para üstünü verir|🧾
+karanfil|Kokulu çiçek|Hem bayramlarda elden ele gezer hem baharat olarak çayı süsler|🌺
+menekşe|Mor küçük çiçek|Saksıda pencere önlerini süsleyen, narin yapraklı mor çiçek|💜
+zambak|Zarif çiçek|Uzun sapı ve huni biçimli çiçeğiyle saflığın simgesi sayılır|⚜️
+manolya|İri beyaz çiçek|Parlak yapraklı ağacında kocaman ve mis kokulu çiçekler açar|🌸
+ıhlamur|Kokulu ağaç|Yaz başında açan çiçekleri kış akşamlarının şifalı çayı olur|🌳
+eğreltiotu|Gölge bitkisi|Çiçek açmadan sporlarla çoğalan, tüy gibi yapraklı orman bitkisi|🌿
+yosun|Nemli yeşillik|Taşların ve ağaç gövdelerinin kuzey yüzlerini yeşil halı gibi kaplar|🪨
+kavak|Uzun ince ağaç|Dere boylarında göğe yükselen, yaprakları rüzgârda hışırdayan ağaç|🌲
+söğüt|Sarkık dallı ağaç|Su kenarında dalları yere sarkan, gölgesiyle meşhur ağaç|🌳
+zeytin|Akdeniz ağacının meyvesi|Kahvaltı sofrasının vazgeçilmezi, yağı yemeklere lezzet katar|🫒
+fındık|Karadeniz kuruyemişi|Giresun ve Ordu bahçelerinde yetişir, çikolataya çok yakışır|🌰
+incir|Tatlı yaz meyvesi|Aydın'ın kurutulmuşu dünyaca ünlüdür, içi minik çekirdeklidir|🟣
+kızılcık|Ekşi kırmızı meyve|Şerbeti ve reçeli meşhur, çekirdeği sert, tadı mayhoş|🔴
+muşmula|Güz meyvesi|Ancak yumuşayınca yenen, kahverengi ve beş yıldız ağızlı meyve|🍂
+enginar|Kalkan yapraklı sebze|Ortasındaki göbeği zeytinyağlı yapılır, Ege sofralarının gözdesi|🌱
+bamya|Minik yeşil sebze|Sivri uçlu, salyalanmasın diye limonla pişirilen yaz sebzesi|🥒
+kereviz|Kokulu kök sebze|Portakal suyuyla zeytinyağlısı yapılan kış sebzesi|🥬
+semizotu|Sulu yapraklı ot|Yoğurtlu salatasıyla yaz sofralarını ferahlatan küçük yapraklı bitki|🥗
+nane|Ferah koku|Cacığa, çaya ve sakıza tazelik veren küçük yapraklı bitki|🌿
+kekik|Dağ baharatı|Et yemeklerine ve zeytinyağlı kahvaltıya mis gibi koku verir|🌿
+tarhana|Kış çorbası|Yoğurt, un ve sebzelerin güneşte kurutulmasıyla yapılan geleneksel çorbalık|🥣
+güllaç|Ramazan tatlısı|Sütle ıslatılan ince yapraklar arasına ceviz ve nar süslenir|🥛
+gözleme|Sacda hamur|İnce yufkanın içine peynir ya da patates konup sacda pişirilir|🫓
+sucuk|Baharatlı et|Sarımsaklı ve kimyonlu, sabah yumurtasının en iyi arkadaşı|🌭
+dondurma|Soğuk tatlı|Maraş'ta bıçakla kesilecek kadar sert olanıyla ünlüdür|🍦
+ayran|Yoğurt içeceği|Yoğurdun su ve tuzla çırpılmasıyla yapılan serinletici içecek|🥛
+şalgam|Ekşi mor içecek|Adana kebabının yanında acılısı da acısızı da sevilir|🟪
+salep|Kış içeceği|Üzerine tarçın serpilen, sıcacık ve kıvamlı sütlü içecek|☕
+gökkuşağı|Yedi renkli yay|Yağmurdan sonra güneş ışığının damlalarda kırılmasıyla oluşur|🌈
+şimşek|Gökte çakan ışık|Bulutlar arasındaki elektrik boşalmasıyla gökyüzünü aydınlatır|⚡
+çığ|Kar akıntısı|Yamaçtaki kar kütlesinin büyük bir gürültüyle aşağı kaymasıdır|🏔️
+kırağı|Beyaz sabah örtüsü|Soğuk gecelerde otların ve camların üstünde donan ince buz|❄️
+mağara|Kayadaki oyuk|Sarkıt ve dikitlerle süslü, yarasaların uyuduğu karanlık yer|🦇
+yanardağ|Ateş püskürten dağ|Kraterinden lav ve kül saçan, etrafına verimli toprak bırakan dağ|🌋
+vaha|Çölde yeşil|Kumların ortasında su kaynağı ve hurma ağaçlarıyla hayat bulan yer|🌴
+bataklık|Çamurlu sulak alan|Sazlıkların ve kurbağaların bol olduğu, ayağı içine çeken zemin|🐸
+körfez|Karaya sokulan deniz|İzmir'in kıyısında olduğu gibi denizin karaya girintisi|🌊
+yarımada|Üç yanı su|Bir tarafından karaya bağlı, diğer yanları denizle çevrili toprak parçası|🗺️
+takımada|Ada topluluğu|Birbirine yakın birçok adanın denizde bir arada bulunması|🏝️
+ekvator|Orta çizgi|Dünya'yı kuzey ve güney yarım küre olarak ikiye ayıran hayalî daire|🌍
+meridyen|Dikey hayalî çizgi|Kutuptan kutba uzanır ve saat farklarının belirlenmesinde kullanılır|🕐
+atmosfer|Hava küresi|Gezegenimizi saran, bizi zararlı ışınlardan koruyan gaz tabakası|🌫️
+asteroit|Uzay kayası|Çoğu Mars ile Jüpiter arasındaki kuşakta dolanan küçük gök cismi|☄️
+galaksi|Yıldız şehri|Milyarlarca yıldızın kütle çekimiyle bir arada döndüğü dev sistem|🌌
+teleskop|Yıldız gözü|Uzak gök cisimlerinin ışığını toplayıp onları yakınlaştıran alet|🔭
+robot|Makine yardımcı|Programlandığı işi yorulmadan yapan, kimi insana benzeyen makine|🤖
+internet|Dünya ağı|Milyarlarca cihazı birbirine bağlayıp bilgiyi saniyeler içinde taşır|🌐
+şifre|Gizli anahtar|Hesabımızı koruyan, kimseyle paylaşmamamız gereken harf ve rakamlar|🔐
+pil|Cep enerjisi|Kumandayı ve oyuncakları çalıştıran, bitince değiştirilen küçük güç kaynağı|🔋
+mıknatıs|Demir çeken|İki kutbu olan, ataçları ve çivileri kendine yapıştıran cisim|🧲
+büyüteç|İri gösteren cam|Dedektiflerin ipucu ararken elinden düşürmediği mercek|🔍
+makas|Kesici ikili|İki bıçağın bir vidada buluşmasıyla kumaş ve kâğıt keser|✂️
+merdane|Hamur açan|Yufkayı incecik açmak için kullanılan silindir biçimli tahta|🪵
+havan|Ezme kabı|Sarımsak ve baharatların tokmakla dövüldüğü derin kap|🧄
+cezve|Kahve pişirici|Uzun saplı küçük kapta Türk kahvesi köpük köpük kaynar|☕
+semaver|Çay kazanı|Kömür ateşiyle suyu sürekli kaynatan, piknik sofralarının gözdesi|🫖
+kandil|Eski aydınlatma|Fitili yağda yanan, elektrikten önce geceleri aydınlatan küçük lamba|🪔
+beşik|Bebek yatağı|Sallandıkça ninni eşliğinde uyutan ahşap yatak|👶
+heybe|Omuz torbası|Atın ya da insanın iki yanına sarkan dokuma çift gözlü çanta|🎒
+semer|Yük eyeri|Eşeğin sırtına konup yük taşımayı kolaylaştıran ağaç ve keçe düzenek|🫏
+kağnı|Öküz arabası|Kurtuluş Savaşı'nda cephane taşıyan, gıcırdayan tahta tekerlekli araç|🐂
+kilim|Dokuma yaygı|Geometrik motiflerle dokunan, Anadolu evlerini süsleyen havsız yaygı|🧶
+yelkovan|Saatin uzun kolu|Dakikaları gösterirken bir saatte tam tur atar|🕰️
+takvim|Gün sayacı|Ayları, haftaları ve bayramları gösteren yaprak yaprak kayıt|📅
+anıt|Hatıra yapısı|Önemli bir olayı ya da kişiyi unutturmamak için dikilen görkemli eser|🏛️
+kervansaray|Yolcu konağı|İpek Yolu'nda tüccarların ve develerinin geceyi geçirdiği taş yapı|🐫
+bedesten|Kapalı çarşı çekirdeği|Osmanlı'da değerli malların saklanıp satıldığı kubbeli taş çarşı|🏛️
+külliye|Yapılar topluluğu|Cami, medrese, imaret ve hamamın bir arada bulunduğu yapı grubu|🕌
+abaküs|Boncuklu hesap aleti|Tellere dizili boncukları kaydırarak toplama yapmayı öğreten eski araç|🧮
+meteor|Halk arasında kayan yıldız|Atmosfere girince sürtünmeyle yanıp gökte parlak bir çizgi bırakan taş|🌠`;
 const circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
 const D={
 elma:['M50 32C35 20 14 30 18 55C22 82 40 92 50 82C60 92 78 82 82 55C86 30 65 20 50 32','M50 32Q48 18 58 10','M54 20Q68 10 76 18Q66 28 54 20'],
@@ -1466,7 +2706,117 @@ göz:['M6 52Q50 12 94 52Q50 90 6 52Z',circ(50,52,16),circ(50,52,6),'M50 22V8M28 
 diş:['M30 14Q40 8 50 16Q60 8 70 14Q84 22 78 44Q72 58 70 76Q66 96 60 78Q56 58 50 58Q44 58 40 78Q34 96 30 76Q28 58 22 44Q16 22 30 14Z','M32 24q6-6 12-2'],
 semaver:['M34 36H66L70 70H30Z','M40 36V26H60V36','M42 16q-4-6 4-12M56 16q-4-6 4-12','M32 46Q14 42 18 62Q24 70 31 62','M68 48h18v8M86 56v6','M38 70L32 88H68L62 70','M24 92H76'],
 'uğur böceği':[circ(50,56,32),'M50 24V88',circ(50,17,11),circ(36,44,6),circ(64,44,6),circ(34,68,6),circ(66,68,6),'M42 8L34 2M58 8l8-6'],
+'kum saati':['M28 10H72','M28 90H72','M32 10C32 32 46 42 46 50C46 58 32 68 32 90','M68 10C68 32 54 42 54 50C54 58 68 68 68 90','M39 30H61L50 45Z','M50 50V72','M36 88Q50 66 64 88'],
+helikopter:['M28 56C28 42 42 38 58 38C74 38 84 48 84 58C84 68 74 72 58 72C40 72 28 68 28 56Z','M60 44C72 44 78 50 79 56H60Z','M29 52L6 44V52L30 63','M6 34V54','M56 38V26','M18 24H94','M42 72V83M68 72V83','M30 83H80Q87 83 88 76'],
+'denizaltı':['M14 60C14 48 28 44 50 44C74 44 90 50 90 60C90 70 74 76 50 76C28 76 14 72 14 60Z','M40 44V30H62V44',circ(34,60,6),circ(52,60,6),circ(70,60,6),'M52 30V16H64','M14 60L4 50V70Z','M82 32a3 3 0 1 0 1 0M91 22a4 4 0 1 0 1 0','M4 90q8 -8 16 0t16 0t16 0t16 0t16 0t16 0'],
+'zürafa':['M16 56C16 46 28 44 42 46C50 47 56 50 58 58C58 68 48 70 36 70C22 70 16 66 16 56Z','M46 46L62 16','M58 56L72 22','M62 16C64 8 74 8 79 13L92 22C92 29 84 32 72 22','M67 10V2M74 10L77 3',circ(73,15,1.8),'M22 68V95M32 70V95M44 70V95M53 66V95','M16 52Q6 60 9 76',circ(28,56,4)+circ(42,61,3.5)+circ(56,37,3)+circ(52,49,2.5)],
+deve:['M16 56C16 48 22 46 26 46C28 30 40 30 44 46C47 46 49 46 51 46C54 30 66 30 70 46','M70 46C76 46 78 40 78 30C78 20 84 18 90 20L97 27C97 33 92 35 88 33C88 46 84 58 72 62','M72 62C60 70 50 66 46 68C36 70 20 70 16 56',circ(88,25,1.6),'M81 22L78 14L86 19','M24 66L22 92M34 68L36 92M60 66L58 92M70 63L72 92','M16 54L9 70'],
+aslan:['M50 5L61 15L75 11L77 26L91 31L84 44L95 56L82 63L84 79L69 78L63 93L50 85L37 93L31 78L16 79L18 63L5 56L16 44L9 31L23 26L25 11L39 15Z',circ(50,50,25),circ(31,29,6)+circ(69,29,6),circ(41,43,3)+circ(59,43,3),'M44 54H56L50 61Z','M50 61V65Q45 72 39 66M50 65Q55 72 61 66','M34 58L18 54M34 63L19 66M66 58L82 54M66 63L81 66'],
+timsah:['M3 72C12 62 20 52 34 50C44 42 58 44 66 50L72 45Q79 40 81 50L96 53Q101 58 96 61L72 63','M96 61L74 71L62 66','M3 72C20 71 38 70 62 66','M73 63l3 5l3 -5l3 5l3 -5l3 5l3 -5','M28 53l4 -7l4 4l5 -7l4 6l5 -6l4 6',circ(76,49,2.4),'M26 69L21 83H30M52 69L50 83H59'],
+salyangoz:['M6 84H76C88 84 92 72 90 58','M6 84C16 74 26 76 34 78','M54 76C36 76 24 64 24 50C24 34 36 24 50 24C66 24 76 36 76 50C76 62 66 70 54 70C42 70 34 60 34 50C34 40 42 34 50 34C60 34 66 42 66 50C66 58 60 60 54 60C48 60 44 55 44 50C44 45 48 43 52 44','M90 58C92 46 84 42 79 49C74 58 76 68 68 75','M81 46L76 29M88 47L93 29',circ(76,26,3)+circ(93,26,3),'M4 92H96'],
+ahtapot:['M28 52C22 28 34 10 50 10C66 10 78 28 72 52',circ(41,34,4)+circ(59,34,4),'M43 45Q50 52 57 45','M28 52C22 62 8 56 8 70M72 52C78 62 92 56 92 70','M35 55C32 70 18 72 20 88M65 55C68 70 82 72 80 88','M44 57C44 74 32 80 38 93M56 57C56 74 68 80 62 93',circ(14,62,1.5)+circ(86,62,1.5)+circ(25,75,1.5)+circ(75,75,1.5)],
+'yengeç':['M24 62C24 48 36 42 50 42C64 42 76 48 76 62C76 72 64 76 50 76C36 76 24 72 24 62Z','M42 42V30M58 42V30',circ(42,26,4)+circ(58,26,4),'M26 54C16 50 10 42 14 32','M14 32C3 28 5 12 19 12L17 24L26 15C32 24 26 33 14 32Z','M74 54C84 50 90 42 86 32','M86 32C97 28 95 12 81 12L83 24L74 15C68 24 74 33 86 32Z','M28 70L14 76L10 87M36 75L28 83L27 92M72 70L86 76L90 87M64 75L72 83L73 92','M42 61Q50 67 58 61'],
+'kurbağa':['M22 58C12 54 14 34 28 34C30 20 46 20 47 37H53C54 20 70 20 72 34C86 34 88 54 78 58',circ(37,32,4)+circ(63,32,4),'M27 50Q50 66 73 50','M29 59C20 70 22 86 36 88H64C78 86 80 70 71 59','M29 70C14 64 6 80 14 90H30','M71 70C86 64 94 80 86 90H70','M40 88V94H32M60 88V94H68'],
+yunus:['M8 62C16 36 42 26 66 32C74 34 78 38 82 40L96 43C97 47 92 50 84 49L74 50C66 64 46 70 26 62','M26 62L18 78L14 65L2 66L8 62','M40 30Q44 12 62 12Q54 20 56 30','M54 63Q56 76 44 80Q49 72 44 66',circ(70,42,2.4),'M96 46Q86 47 76 45','M4 90q8 -8 16 0t16 0t16 0t16 0t16 0t16 0'],
+balina:['M10 58C10 40 28 32 48 32C68 32 78 44 80 58C84 54 86 48 86 42C78 42 74 36 76 30C82 30 86 34 88 38C90 34 94 30 99 31C100 37 96 42 92 43C94 66 74 78 48 78C24 78 10 70 10 58Z','M11 60Q28 68 46 60',circ(26,50,3),'M36 30V14','M36 16C32 6 22 6 18 12M36 16C40 6 50 6 54 12','M18 68Q42 78 72 68','M4 90q8 -8 16 0t16 0t16 0t16 0t16 0t16 0'],
+kirpi:['M18 72L7 62L19 59L11 45L27 47L24 30L39 39L43 22L53 37L64 25L65 42L79 36L73 52','M73 52C82 56 90 62 94 70C88 76 80 75 72 76','M18 72C30 80 56 82 72 76',circ(94,70,3),circ(78,62,2.2),'M32 78V86H40M60 79V86H68','M4 90H96'],
+panda:[circ(50,53,33),circ(22,24,11),circ(78,24,11),'M41 42C33 41 27 50 28 57C30 64 40 62 43 54C45 47 45 43 41 42Z','M59 42C67 41 73 50 72 57C70 64 60 62 57 54C55 47 55 43 59 42Z',circ(37,52,3)+circ(63,52,3),'M44 65H56L50 70Z','M50 70V73Q45 79 39 74M50 73Q55 79 61 74'],
+maymun:[circ(50,52,31),circ(15,50,12)+circ(85,50,12),circ(15,50,5)+circ(85,50,5),'M50 38C42 27 27 33 31 47C23 56 27 78 50 78C73 78 77 56 69 47C73 33 58 27 50 38Z',circ(41,46,3.2)+circ(59,46,3.2),circ(46,59,1.5)+circ(54,59,1.5),'M37 66Q50 76 63 66','M44 22Q50 8 58 14'],
+tilki:['M50 90L13 47L17 9L38 30Q50 26 62 30L83 9L87 47Z','M21 18L23 36L33 30M79 18L77 36L67 30','M13 47Q36 54 50 90Q64 54 87 47','M31 46L43 52M69 46L57 52',circ(37,55,2.4)+circ(63,55,2.4),circ(50,84,4.5),'M38 74L22 72M39 79L24 82M62 74L78 72M61 79L76 82'],
+'paraşüt':['M8 46C8 22 28 6 50 6C72 6 92 22 92 46','M8 46q10.5 -11 21 0q10.5 -11 21 0q10.5 -11 21 0q10.5 -11 21 0','M50 6C36 16 30 30 29 46M50 6C64 16 70 30 71 46','M8 46L46 72M29 46L48 72M71 46L52 72M92 46L54 72',circ(50,75,4.5),'M50 80V90M50 83L42 74M50 83L58 74','M50 90L44 97M50 90L56 97'],
+'hava balonu':['M50 5C30 5 16 19 16 36C16 52 32 62 40 70H60C68 62 84 52 84 36C84 19 70 5 50 5Z','M50 5C38 16 34 28 36 42C38 54 44 62 46 70','M50 5C62 16 66 28 64 42C62 54 56 62 54 70','M17 32H83','M42 70L43 82M58 70L57 82','M39 82H61L57 95H43Z','M6 78q4 -8 11 -3q7 -5 10 3Z','M74 82q4 -8 11 -3q7 -5 10 3Z'],
+'traktör':[circ(29,71,20),circ(29,71,7),circ(79,79,12)+circ(79,79,3),'M20 52V20H54V52','M27 27H47V45H27Z','M54 46H88Q93 46 93 52V66','M49 71H67','M70 46V26H77V46',circ(78,17,4)+circ(87,10,5.5),'M4 93H96'],
+ambulans:['M6 30H62V74H6Z','M62 40H79L94 57V74H62','M67 45H77L86 57H67Z','M28 40H40V48H48V60H40V68H28V60H20V48H28Z',circ(24,77,8),circ(77,77,8),'M34 30V22H46V30','M40 17V9M31 20L26 14M49 20L54 14'],
+motosiklet:[circ(20,70,16)+circ(20,70,4),circ(80,70,16)+circ(80,70,4),'M20 70L36 50H62L72 58L54 72H32','M80 70L64 34','M54 33L70 32','M24 44Q36 38 50 49','M48 50Q56 36 68 47','M52 72H14',circ(73,40,5)],
+'kaktüs':['M42 88V22C42 8 58 8 58 22V88','M42 58H32C22 58 21 50 21 44V37C21 28 33 28 33 37V46H42','M58 50H67V31C67 22 79 22 79 31V50C79 60 72 62 58 62','M31 88H69L64 98H36Z','M28 88H72','M50 24v-3M47 36l-3 -2M53 46l3 -2M47 66l-3 -2M53 74l3 -2M26 40l-3 -2M73 34l3 -2',circ(50,9,3)+'M50 2V5M43 5L46 7M57 5L54 7'],
+palmiye:['M43 92C46 72 48 52 52 34','M54 92C57 72 57 52 58 36','M45 80H55M46 68H56M48 57H57M50 45H58','M55 34C44 17 26 16 12 29C28 25 43 28 55 34Z','M55 34C39 31 24 39 20 55C32 42 44 37 55 34Z','M55 34C60 15 77 7 90 14C75 16 64 23 55 34Z','M55 34C71 27 87 34 93 49C80 39 68 35 55 34Z',circ(50,41,4)+circ(61,41,4),'M18 96Q50 84 82 96'],
+volkan:['M5 90L36 37H64L95 90Z','M36 37Q43 45 50 40Q57 45 64 37','M45 42C45 54 36 60 40 76','M56 43C58 54 68 58 63 70',circ(50,27,8),circ(38,18,6),circ(63,13,9),circ(22,24,2)+circ(78,30,2)+circ(84,14,1.5)],
+'gökkuşağı':['M6 80A44 44 0 0 1 94 80','M15 80A35 35 0 0 1 85 80','M24 80A26 26 0 0 1 76 80','M33 80A17 17 0 0 1 67 80','M2 90C-2 80 11 76 15 82C19 74 33 77 31 85C37 86 36 94 29 94H6Z','M69 90C65 80 78 76 82 82C86 74 100 77 98 85C104 86 103 94 96 94H73Z',circ(50,20,8),'M50 4V8M34 12l3 3M66 12l-3 3M32 22h5M68 22h-5'],
+terazi:['M50 18V86','M30 92H70L62 84H38Z','M14 27H86',circ(50,13,5),'M16 27L5 57H27Z','M5 57Q16 70 27 57','M84 27L73 57H95Z','M73 57Q84 70 95 57'],
+hediye:['M18 45H82V91H18Z','M13 32H87V45H13Z','M44 32V91M56 32V91','M50 32C42 8 18 14 28 27C34 34 44 32 50 32','M50 32C58 8 82 14 72 27C66 34 56 32 50 32','M10 16l6 6M90 16l-6 6M50 6v7'],
+'yüzük':[circ(50,64,27),circ(50,64,21),'M35 28L43 17H57L65 28L50 40Z','M35 28H65','M43 17L46 28L50 40L54 28L57 17','M74 18L82 10M76 30H86M25 18L19 11','M13 40l3 5l5 3l-5 3l-3 5l-3 -5l-5 -3l5 -3Z'],
+kupa:['M28 12H72V32C72 49 62 59 50 59C38 59 28 49 28 32Z','M28 18H16C13 33 22 43 33 43','M72 18H84C87 33 78 43 67 43','M45 59V73H55V59','M33 73H67V83H33Z','M26 83H74V93H26Z','M50 21L53 29H61L55 34L57 42L50 37L43 42L45 34L39 29H47Z'],
+'çaydanlık':['M22 58H70V84C70 90 64 93 58 93H34C28 93 22 90 22 84Z','M29 35H63V58H29Z','M35 35Q46 23 57 35',circ(46,25,3.2),'M70 68L87 50L93 55L70 82','M22 63C7 62 7 83 22 83','M29 39C17 38 17 52 29 52','M88 44c-6 -6 4 -9 0 -17M97 46c-4 -6 4 -9 1 -15'],
+'ütü':['M10 74C10 56 34 46 62 46H76C86 46 90 58 90 74Z','M7 74H92V83H7Z','M36 46C36 28 46 20 62 20C78 20 84 32 82 48','M46 46C46 36 52 30 62 30C70 30 74 36 73 46',circ(60,62,6),'M20 91v6M40 91v6M60 91v6M80 91v6','M90 70C100 70 96 90 104 92'],
+'süpürge':['M80 6L45 57','M87 11L52 62','M36 52L60 70','M32 58L55 76','M32 58C22 64 12 76 7 86M55 76C54 86 56 92 60 98','M7 86Q30 108 60 98','M38 66L22 90M43 70L32 94M48 74L44 98M52 76L54 96'],
+teleskop:['M12 47L69 21L79 43L22 69Z','M12 47L3 51L11 72L22 69','M69 21L83 15L94 40L79 43',circ(46,53,6),'M46 59L28 95M46 59V95M46 59L64 95','M26 41L36 63','M86 62l2 7l7 2l-7 2l-2 7l-2 -7l-7 -2l7 -2Z','M20 12l2 5l5 2l-5 2l-2 5l-2 -5l-5 -2l5 -2Z'],
+'dünya':[circ(50,44,32),'M50 12C33 24 33 64 50 76M50 12C67 24 67 64 50 76','M18 44H82','M23 27H77M23 61H77','M76 12C97 30 96 66 70 82','M54 82V90','M32 93H76L70 87H38Z'],
+lale:['M29 18C27 44 37 57 50 57C63 57 73 44 71 18L60 32L50 11L40 32Z','M40 32C38 42 42 52 50 57','M60 32C62 42 58 52 50 57','M50 57V95','M50 85C32 83 22 68 21 50C37 58 47 70 50 85','M50 77C64 75 76 64 79 50C66 57 54 65 50 77','M28 95H72'],
+keman:['M50 40C37 40 32 49 36 57C39 62 37 66 33 69C25 78 34 94 50 94C66 94 75 78 67 69C63 66 61 62 64 57C68 49 63 40 50 40Z','M46 40V13H54V40',circ(50,8,5)+'M42 16H46M54 20H58M42 26H46M54 30H58','M41 62c5 5 -1 10 4 15M59 62c-5 5 1 10 -4 15','M42 72H58','M48 13V81M52 13V81','M44 81H56L52 92H48Z','M81 8L88 92M75 10L83 92M75 10L81 8M83 92L88 92'],
+'dönme dolap':[circ(50,42,32),circ(50,42,4),'M50 10V74M18 42H82M27 19L73 65M73 19L27 65',circ(50,10,5)+circ(50,74,5),circ(18,42,5)+circ(82,42,5),circ(27,19,5)+circ(73,65,5),circ(73,19,5)+circ(27,65,5),'M50 46L30 95M50 46L70 95M22 95H78'],
+olta:['M6 91L70 12',circ(24,73,6),'M24 73L33 81','M70 12C84 26 85 40 85 56','M85 56V66C85 75 74 75 74 66','M46 84C55 73 72 73 80 84C72 95 55 95 46 84ZM80 84L93 75V93Z',circ(56,82,2.2),'M2 66q7 -6 14 0t14 0t14 0'],
+'çapa':[circ(50,13,8),'M50 21V89','M31 33H69','M15 59C17 78 33 89 50 89C67 89 83 78 85 59','M6 68L15 57L25 67','M75 67L85 57L94 68','M57 12C78 12 74 34 62 42C52 50 58 62 66 60'],
+'dümen':[circ(50,50,31),circ(50,50,22),circ(50,50,7),'M50 6V43M50 57V94','M6 50H43M57 50H94','M19 19L45 45M55 55L81 81','M81 19L55 45M45 55L19 81',circ(50,4,3)+circ(50,96,3)+circ(4,50,3)+circ(96,50,3)+circ(17,17,3)+circ(83,83,3)+circ(83,17,3)+circ(17,83,3)],
+deniz:['M2 40q8 -10 16 0t16 0t16 0t16 0t16 0t16 0','M2 56q8 -10 16 0t16 0t16 0t16 0t16 0t16 0','M2 72q8 -10 16 0t16 0t16 0t16 0t16 0t16 0','M2 88q8 -10 16 0t16 0t16 0t16 0t16 0t16 0','M10 18q5 -7 10 0q5 -7 10 0M62 14q5 -7 10 0q5 -7 10 0'],
+kurt:['M10 78C6 64 18 58 26 66C32 72 36 74 42 66C48 56 58 58 60 68C62 76 70 76 72 66L74 46',circ(78,32,15),'M24 66Q22 74 28 78M42 66Q38 74 44 80M60 68Q56 76 62 82',circ(73,29,3)+circ(84,29,3),'M72 38Q78 44 85 38','M72 19L66 6M84 19L90 6',circ(66,5,2.4)+circ(90,5,2.4),'M4 88H96'],
+damla:['M50 10C38 32 24 48 24 64C24 80 36 90 50 90C64 90 76 80 76 64C76 48 62 32 50 10Z','M36 64C36 74 42 80 50 80','M84 26C80 33 76 37 76 42C76 47 80 50 84 50C88 50 92 47 92 42C92 37 88 33 84 26Z','M16 24C13 29 10 32 10 36C10 40 13 42 16 42C19 42 22 40 22 36C22 32 19 29 16 24Z'],
+kule:['M34 94V38H66V94','M30 38V24H38V30H46V24H54V30H62V24H70V38Z','M50 24V8L68 13L50 18','M43 94V76C43 66 57 66 57 76V94','M44 50H56V62H44Z','M34 46H42M58 46H66M34 72H42M58 72H66','M16 94H84'],
+'ateş':['M50 6C54 26 76 36 76 62C76 80 64 92 50 92C36 92 24 80 24 62C24 50 30 42 36 36C36 46 40 50 46 50C40 36 42 20 50 6Z','M50 48C58 60 64 66 64 76C64 86 58 92 50 92C42 92 36 86 36 76C36 68 44 60 50 48Z','M20 96L44 90M80 96L56 90'],
+'böcek':[circ(50,66,20),circ(50,36,12),'M50 46V86','M44 26L34 10M56 26L66 10',circ(45,34,2.4)+circ(55,34,2.4),'M32 58L16 50M30 68L12 70M34 80L22 92M68 58L84 50M70 68L88 70M66 80L78 92','M40 50C18 24 6 46 30 58M60 50C82 24 94 46 70 58'],
+'çay':['M33 22C33 40 42 46 40 56C38 66 34 70 37 78H63C66 70 62 66 60 56C58 46 67 40 67 22','M33 22Q50 29 67 22','M33 22Q50 15 67 22','M37 36Q50 42 63 36','M18 82H82C76 92 62 94 50 94C38 94 24 92 18 82Z','M44 12c-5 -5 3 -7 0 -12M56 12c-4 -5 4 -7 1 -12'],
+cami:['M24 94V58H76V94','M24 58C24 40 36 34 50 28C64 34 76 40 76 58','M50 28V18','M53 6a6 6 0 1 0 0 11a8 8 0 0 1 0-11Z','M6 94V30L11 14L16 30V94','M84 94V30L89 14L94 30V94','M3 44H19','M81 44H97','M42 94V80C42 68 58 68 58 80V94','M30 74v-5a4 4 0 0 1 8 0v5zM62 74v-5a4 4 0 0 1 8 0v5z','M0 94H100'],
+simit:[circ(50,50,42),circ(50,50,17),'M34 20l4 3M62 18l3 4','M76 36l6 2M78 58l5-1','M68 74l-3 5M50 82l-5 1','M28 70l2 5M18 50l5-2','M24 30l4 3M46 24l1 5','M66 48l5 0M38 70l4-3M34 40l2 4'],
+cezve:['M28 36H72','M32 36C36 44 34 50 30 58C24 70 26 84 38 92H62C74 84 76 70 70 58C66 50 64 44 68 36','M69 41L96 16L101 22L71 49','M32 36C22 36 20 30 28 30H68','M40 23C36 17 44 13 40 6','M54 23C50 17 58 13 54 6','M29 68Q50 76 71 68','M40 82h20'],
+'nazar boncuğu':[circ(50,59,36),circ(50,59,25),circ(50,59,15),circ(50,59,6),'M44 23C36 6 64 6 56 23','M50 9V0'],
+'bağlama':['M45 48C28 52 20 64 24 78C28 90 40 96 50 96C60 96 72 90 76 78C80 64 72 52 55 48','M45 49V14H55V49','M45 14L42 2H58L55 14','M43 6H35M57 6H65M45 20H37M55 20H63','M48 14V82M52 14V82',circ(50,68,7),'M40 82H60','M31 66C28 72 30 80 36 86'],
+at:['M28 52C36 44 52 46 62 46L74 18L84 22L96 38L90 44L80 36L76 56C76 66 68 70 60 70H40C28 70 24 60 28 52Z','M34 68L30 94M44 70L46 94M62 70L60 94M70 66L76 94','M28 52C14 50 8 66 12 82M28 58C20 60 17 70 19 80','M74 18L64 24L69 29L61 36L67 39L59 47','M76 19L78 6L84 21',circ(83,28,2.2),'M91 40l3 1','M4 96H96'],
+inek:['M30 44C32 40 36 38 42 38H76C86 38 90 44 90 54C90 66 84 70 76 70H40C32 70 30 62 30 52','M10 28H28C32 36 32 46 28 52C24 58 14 58 10 52C6 46 6 36 10 28Z','M11 28C8 24 6 20 7 14M27 28C30 24 32 20 31 14','M8 32L0 34L7 40M30 32L38 34L31 40','M10 48C14 44 24 44 28 48',circ(14,38,1.8)+circ(24,38,1.8)+circ(15,51,1.2)+circ(23,51,1.2),'M40 70V94M50 70V94M72 70V94M82 68V94','M50 40q10 6 4 16q-10 3-14-6q0-10 10-10ZM72 52q9-1 9 9q-5 6-11 1q-4-8 2-10Z','M58 70q0 10 8 10q8 0 8-10','M90 48C98 54 98 64 94 76l-5 5l8 1'],
+horoz:['M40 40C38 28 46 20 56 22C66 24 68 34 64 42C74 44 80 40 84 32C92 48 86 70 66 75C48 79 32 70 34 55C35 48 38 45 40 40Z','M45 24C42 14 50 12 52 19C51 9 60 9 60 19C64 12 71 17 65 26','M40 33L27 37L40 42','M41 43C35 49 39 57 45 51',circ(52,32,2.4),'M84 32C94 16 82 8 75 16M84 42C99 34 100 16 91 11M85 52C104 52 106 32 97 24','M48 75V92M62 76V92','M40 95L48 92L55 95M55 95L62 92L70 95','M50 52C58 49 72 52 74 61C66 67 54 63 50 52Z'],
+akrep:['M38 62C38 52 62 52 62 62C62 76 56 84 50 84C44 84 38 76 38 62Z',circ(50,48,9),'M43 43C32 38 26 32 27 23M57 43C68 38 74 32 73 23','M27 23C14 21 13 6 23 3C23 12 29 13 34 6C37 15 33 22 27 23Z','M73 23C86 21 87 6 77 3C77 12 71 13 66 6C63 15 67 22 73 23Z','M39 60L22 52L16 56M38 68L20 68L14 73M40 76L27 84L24 90','M61 60L78 52L84 56M62 68L80 68L86 73M60 76L73 84L76 90','M50 84C50 97 68 99 78 92C90 82 86 66 74 68','M74 68l-9 2l5-9z','M43 63h14M44 73h12'],
+'denizanası':['M14 46C14 22 30 6 50 6C70 6 86 22 86 46C80 40 74 50 68 46C62 40 56 50 50 46C44 40 38 50 32 46C26 40 20 50 14 46Z','M26 51c-8 10 8 13 0 23s6 13 0 21','M40 51c-6 10 8 13 0 23s6 13 0 21','M60 51c6 10-8 13 0 23s-6 13 0 21','M74 51c8 10-8 13 0 23s-6 13 0 21',circ(40,27,3)+circ(60,27,3),'M44 35q6 5 12 0'],
+'deniz kabuğu':['M50 86L10 48C6 30 20 22 28 26C30 14 42 9 50 16C58 9 70 14 72 26C80 22 94 30 90 48Z','M50 86L29 28','M50 86V18','M50 86L71 28','M50 86L16 40M50 86L84 40','M39 76L34 94H66L61 76','M2 96q8-6 16 0M82 96q8-6 16 0'],
+'uçan daire':['M4 54C4 44 26 38 50 38C74 38 96 44 96 54C96 64 74 69 50 69C26 69 4 64 4 54Z','M30 40C30 22 38 15 50 15C62 15 70 22 70 40','M50 15V8',circ(50,5,3),circ(22,54,3.5)+circ(50,58,3.5)+circ(78,54,3.5),'M36 69L22 96M64 69L78 96','M32 80h36M27 89h46','M8 12l2 6l6 2l-6 2l-2 6l-2-6l-6-2l6-2zM90 18l2 4l4 2l-4 2l-2 4l-2-4l-4-2l4-2z'],
+astronot:[circ(50,26,22),'M36 24C36 13 64 13 64 24C64 39 36 39 36 24Z','M36 46C30 52 30 62 32 72V92H46V76H54V92H68V72C70 62 70 52 64 46','M31 54L12 64L17 74L32 68','M69 54L88 42L82 33L69 45','M40 54h20v13H40z',circ(45,60,2)+circ(55,60,2),'M29 96h17M54 96h17','M86 6l2 6l6 2l-6 2l-2 6l-2-6l-6-2l6-2z'],
+'palyaço':[circ(50,58,25),'M32 40L50 3L68 40Q50 30 32 40Z',circ(50,3,4)+circ(50,22,3),'M27 46C10 38 6 58 20 61C8 70 16 85 29 75','M73 46C90 38 94 58 80 61C92 70 84 85 71 75','M40 49v7M60 49v7','M35 46q5-6 10-1M55 45q5-5 10 1',circ(50,61,6),'M36 69C41 82 59 82 64 69Q50 74 36 69Z','M28 90L50 83L72 90L66 99H34Z'],
+yarasa:['M40 38C40 26 60 26 60 38C64 48 61 62 50 72C39 62 36 48 40 38Z','M42 30L38 13L49 27M58 30L62 13L51 27','M40 40C30 24 14 22 2 30C10 35 12 43 10 51C18 45 26 49 27 57C33 51 41 53 45 63','M60 40C70 24 86 22 98 30C90 35 88 43 90 51C82 45 74 49 73 57C67 51 59 53 55 63',circ(45,38,2.3)+circ(55,38,2.3),'M45 46l2 4l3-4l3 4l2-4','M46 70l-3 9M54 70l3 9','M82 66a12 12 0 1 0 8 19a15 15 0 0 1-8-19Z'],
+hamburger:['M14 44C14 20 32 12 50 12C68 12 86 20 86 44Z','M12 52q6 8 12 0t12 0t12 0t12 0t12 0t12 0','M14 62H86V72H14Z','M20 72L36 82L46 72','M14 78H86C86 89 80 92 72 92H28C20 92 14 89 14 78Z','M34 24l3 3M50 19l4 2M64 27l3-2M43 33l4 1M60 36l2 3M26 34l3-2','M8 98H92'],
+'döner':['M50 1V92','M24 16C36 9 64 9 76 16L63 78C54 82 46 82 37 78Z','M27 29q23 9 46 0','M30 43q20 9 40 0','M32 56q18 8 36 0','M35 67q15 7 30 0','M24 92H76V98H24Z','M90 18V82M96 18V82M87 26h12M87 44h12M87 62h12M87 76h12','M2 28L18 56L12 60L1 36Z'],
+'kız kulesi':['M36 74V46H64V74','M40 46V30H60V46','M40 30C40 22 50 20 50 12C50 20 60 22 60 30Z','M50 12V1L63 5L50 9','M44 34h12v8H44zM41 54h7v10h-7zM52 54h7v10h-7z','M14 82C24 72 36 74 36 74H64C64 74 76 72 86 82Z','M2 88q8-7 16 0t16 0t16 0t16 0t16 0t16 0','M2 98q8-7 16 0t16 0t16 0t16 0t16 0t16 0'],
+'çilek':['M50 96C30 88 12 62 14 44C16 29 33 26 50 33C67 26 84 29 86 44C88 62 70 88 50 96Z','M50 33C42 19 28 20 21 29C32 27 41 30 50 33C59 30 68 27 79 29C72 20 58 19 50 33Z','M50 30Q47 16 58 7','M34 46v4M50 45v4M66 46v4','M27 59v4M42 59v4M58 59v4M73 59v4','M35 73v4M50 72v4M65 73v4','M44 84v4M57 84v4'],
+'kayık':['M4 62H96L80 82H20Z','M12 70H88','M42 62L19 30','M19 30C11 24 15 15 22 19L26 29Z','M58 62L82 31','M82 31C90 25 86 16 79 20L75 30Z','M2 88q8-7 16 0t16 0t16 0t16 0t16 0t16 0','M50 62V30L68 37L50 44'],
+piyano:['M6 40H94V82H6Z','M6 50H94','M19 50V82M31 50V82M44 50V82M56 50V82M69 50V82M81 50V82','M16 50v19h7V50M28 50v19h7V50M52 50v19h7V50M65 50v19h7V50M77 50v19h7V50','M12 82V97M88 82V97','M30 8v18M30 26a5 4 0 1 1-1-3M30 8l10 4v6','M62 14v16M62 30a5 4 0 1 1-1-3M78 10v16M78 26a5 4 0 1 1-1-3M62 14L78 10'],
+'şeker':[circ(50,50,21),'M29 50L9 32C3 42 3 58 9 68Z','M71 50L91 32C97 42 97 58 91 68Z','M41 31C52 42 52 58 41 69','M55 30C66 42 66 58 55 70','M10 42l14 8l-14 8','M90 42l-14 8l14 8'],
+buz:['M18 36L54 24L86 40L50 53Z','M18 36V72L50 92V53','M50 92L86 76V40','M26 47v19M34 52v8','M60 48l18-7','M8 92q6-6 12 0M78 92q6-6 12 0','M82 6v16M74 14h16M76 8l12 12M88 8L76 20']
 };
+/* iki resim, tek cevap: cevap:[resim1, resim2, tanım] */
+const CIZ2={
+'güneş gözlüğü':['güneş','gözlük','Gözleri parlak ışıktan korur'],'ayçiçeği':['ay','çiçek','Yüzünü hep ışığa dönen sarı bitki'],
+'kılıç balığı':['kılıç','balık','Uzun ve sivri burunlu deniz canlısı'],'balon balığı':['balon','balık','Korkunca şişen zehirli balık'],
+'köpek balığı':['köpek','balık','Denizlerin keskin dişli avcısı'],'yılan balığı':['yılan','balık','Binlerce kilometre göç eden kaygan balık'],
+'uçak gemisi':['uçak','gemi','Denizde yüzen havaalanı'],'dağ bisikleti':['dağ','bisiklet','Engebeli arazide sürülür'],
+'deniz yıldızı':['deniz','yıldız','Kopan kolunu yenileyebilen canlı'],'deniz feneri':['deniz','fener','Gemilere gece yol gösterir'],
+'deniz kaplumbağası':['deniz','kaplumbağa','Yumurtasını kumsala bırakır'],'güneş saati':['güneş','saat','Gölgeyle zamanı gösterir'],
+'güneş şemsiyesi':['güneş','şemsiye','Plajda gölge yapar'],'masa lambası':['masa','ampul','Ders çalışırken yakılır'],
+'çay kaşığı':['çay','kaşık','Şekeri karıştırmaya yarar'],'kartopu':['kar','top','Kışın elden ele uçar'],
+'gözyaşı':['göz','damla','Üzülünce de sevinince de akar'],'kitap kurdu':['kitap','kurt','Elinden kitap düşmeyen kişi'],
+'elma kurdu':['elma','kurt','Meyvenin içindeki davetsiz misafir'],'ateş böceği':['ateş','böcek','Geceleri yanıp sönen minik ışık'],
+'ay yıldız':['ay','yıldız','Bayrağımızın süsü'],'saat kulesi':['saat','kule','İzmir’in simgelerinden biri'],
+'diş fırçası':['diş','fırça','Sabah akşam kullanılır'],'kapı zili':['kapı','zil','Misafir gelince çalar'],
+'ay balığı':['ay','balık','Yusyuvarlak, dev bir deniz balığı'],'masa saati':['masa','saat','Çalışma köşesinde vakti gösterir'],
+'çay saati':['çay','saat','Demlik hazır, bisküviler tabakta'],'ev anahtarı':['ev','anahtar','Kapıdan içeri girmenin şartı'],
+'araba anahtarı':['araba','anahtar','Kontağı çevirmeden yol alınmaz'],'balık ekmek':['balık','ekmek','Eminönü denince akla gelen lezzet'],
+'robot süpürge':['robot','süpürge','Evi kendi kendine gezen temizlikçi'],'hayalet gemi':['hayalet','gemi','Mürettebatsız dolaşan efsane tekne'],
+'deniz aslanı':['deniz','aslan','Burnunda top çeviren deniz memelisi'],'deniz otobüsü':['deniz','otobüs','İki yaka arasında hızlı ulaşım'],
+'deniz uçağı':['deniz','uçak','Suya inip kalkabilen taşıt'],'deniz yılanı':['deniz','yılan','Suda kıvrılarak yüzen sürüngen'],
+'ateş topu':['ateş','top','Gökten yuvarlanan kızgın küre'],'göz kalemi':['göz','kalem','Makyaj çantasının ince ustası'],
+'fil dişi':['fil','diş','Bir zamanlar piyano tuşları bundan yapılırdı'],'devekuşu':['deve','kuş','Uçamayan ama çok hızlı koşan kuş'],
+'yelken balığı':['yelkenli','balık','Sırt yüzgeci yelken gibi yükselen balık'],'çekiç balığı':['çekiç','balık','Kafasının şekli alete benzeyen avcı'],
+'taç yaprak':['taç','yaprak','Çiçeğin renkli süsü'],'köpek dişi':['köpek','diş','Sivri uçlu ön dişimiz'],
+'dağ evi':['dağ','ev','Karlı yamaçtaki sıcak sığınak'],'kedi gözü':['kedi','göz','Yolda gece parlayan yansıtıcı'],
+'balık gözü':['balık','göz','Geniş açılı kamera merceğinin adı'],'kuş üzümü':['kuş','üzüm','Pilava tat veren minik kuru tane'],
+'elma ağacı':['elma','ağaç','Meyve bahçesinin gözdesi'],'limon ağacı':['limon','ağaç','Akdeniz bahçelerinin ekşi meyvelisi'],
+'kiraz ağacı':['kiraz','ağaç','Japonya’da baharı müjdeler'],'bisiklet zili':['bisiklet','zil','Yayaları uyaran küçük çıngırak'],
+'deniz atı':['deniz','at','Yavrularını erkeğinin taşıdığı canlı'],'at arabası':['at','araba','Eski zamanların taşıtı'],
+'elma şekeri':['elma','şeker','Panayırda çubukta parlayan kırmızı tatlı'],'horoz şekeri':['horoz','şeker','Eski bayramların renkli tatlısı'],
+'buz dağı':['buz','dağ','Görünmeyen kısmı görünenden büyüktür']};
+/* tek resimde kabul edilen diğer cevaplar */
+const CIZALT={fener:['deniz feneri'],kurt:['solucan','kurtçuk','tırtıl'],'çay':['çay bardağı','bardak'],'hava balonu':['sıcak hava balonu','balon'],
+  damla:['su damlası','su'],'ateş':['alev'],deniz:['dalga'],'dünya':['küre'],'palmiye':['palmiye ağacı'],keman:['viyolin'],
+  'kupa':['ödül kupası'],hediye:['hediye kutusu','hediye paketi'],'dümen':['gemi dümeni'],'olta':['balık oltası','balık tutma'],
+  cami:['camii','mescit'],simit:['gevrek','halka','donut'],cezve:['kahve cezvesi'],'nazar boncuğu':['nazar','boncuk'],'bağlama':['saz'],
+  at:['beygir'],inek:['öküz'],'denizanası':['deniz anası'],'deniz kabuğu':['kabuk','midye'],'uçan daire':['ufo'],astronot:['uzay adamı','kozmonot'],
+  'palyaço':['soytarı'],hamburger:['burger'],'döner':['döner kebap','kebap'],'kayık':['sandal','tekne','bot'],'şeker':['bonbon','şekerleme'],buz:['buz küpü']};
+
 /* ---- küfür filtresi: yalnızca ekranda gösterilenleri süzer, oyun kurallarını değiştirmez ---- */
 // kelimenin tamamı bunlardan biriyse
 const KUF_TAM=new Set(('am aq amk amq awk oç sg pic piç pust puşt sik siki sike sikm '+
@@ -1496,7 +2846,7 @@ function bad(s){
   });
 }
 // küfürlü isim yerine "İzleyici" yazılır, fotoğrafı da gösterilmez
-const clean=u=>bad(u.name)?{...u,name:'İzleyici',pic:undefined}:u;
+const clean=u=>bad(u.name)?{...u,name:'İzleyici',pic:undefined,thumb:undefined}:u;
 const $=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ka_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ka_'+k,JSON.stringify(v))}catch{}}};
 const cfg=Object.assign({user:'happyreelsi',key:'',time:60,sound:true,safe:true,words:'',goal:100,ban:''},store.get('cfg',{}));
@@ -1505,13 +2855,16 @@ let scores=store.get('scores',{}), used=new Set(store.get('used',[]));
 const rnd=n=>Math.random()*n|0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fold=s=>s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'}[c])).replace(/[^a-z0-9 ]/g,' ').trim();
+/* süslü yazı tipleri, ayrık (birleşik işaretli) Türkçe harfler ve İ/I tek biçime iner */
+const fold=s=>String(s??'').normalize('NFKD').toLocaleLowerCase('tr').replace(/\p{M}/gu,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim();
 const key=s=>fold(s).replace(/ +/g,'');
 const up=s=>s.toLocaleUpperCase('tr');
 const lines=s=>s.split('\n').filter(l=>l.trim());
 
 function words(){let cat='Genel';const out=[];
   for(const l of lines(KELIME)){if(l[0]==='#'){cat=l.slice(1);continue}const[w,c,e]=l.split('|');out.push({w,c,e,cat})}
+  const have=new Map(out.map(x=>[x.w,x]));
+  for(const l of lines(UZUN)){const[w,c,long,e]=l.split('|'),x=have.get(w);if(x)x.long=long;else out.push({w,c,long,e,cat:'Söz dağarcığı'})}
   for(const l of cfg.words.split('\n')){const a=l.split('|').map(x=>x.trim());if(a[0]&&a[1]&&/^[\p{L}\d ]{2,14}$/u.test(a[0]))out.push({w:a[0].toLocaleLowerCase('tr'),c:a[1],e:a[2]||'',cat:'Özel'})}
   return out}
 let WORDS=words();
@@ -1522,40 +2875,53 @@ function pick(pool,id){let l=pool.filter(x=>!used.has(id(x)));if(!l.length){pool
 /* ---- soru tipleri ---- */
 const first=w=>`İlk harf: ${up(w[0])}`, last=w=>`Son harf: ${up(w[w.length-1])}`;
 const bracket=l=>{const m=l.match(/\[(.+?)\]/);return{w:m[1].toLocaleLowerCase('tr'),blank:l.replace(m[0],'_____'),full:l.replace(m[0],m[1])}};
+/* soru | cevap/diğer yazımlar | bilgi | emoji. Emoji cevabı ele verebildiği için hediyeyle açılır */
+function soru(tag,tema,line){const[q,a,f,e]=line.split('|'),al=a.split('/'),w=al[0],num=/^\d+$/.test(w),shown=q.startsWith('Bu emojiler');
+  return{tag,tema,q,w,alt:al,e,long:true,emoji:shown?e:null,
+    extras:[!shown&&e&&'Emoji: '+e,num?(w.length>1?'İlk rakam: '+w[0]:'Tek basamaklı bir sayı'):first(w),!num&&last(w)],reveal:f}}
 const Q={
-  kelime(){const own=WORDS.filter(x=>x.cat==='Özel'),x=pick(own.length&&Math.random()<.35?own:WORDS,y=>'k:'+y.w);
-    return{tag:'🎯 '+x.cat,q:x.c,w:x.w,extras:[first(x.w),x.e&&'Emoji: '+x.e,last(x.w)]}},
-  zor(){const[w,c]=pick(lines(ZOR),y=>'z:'+y).split('|');return{tag:'🔥 Söz hazinesi',q:c,w,extras:[first(w),last(w)],reveal:`${up(w)}: ${c}`}},
-  atasozu(){const[l,m]=pick(lines(ATASOZU),y=>'a:'+y).split('|'),b=bracket(l);return{tag:'📜 Atasözünü tamamla',q:b.blank,w:b.w,extras:['Anlamı: '+m,first(b.w),last(b.w)],reveal:`“${b.full}.” ${m}.`}},
-  deyim(){const[m,d]=pick(lines(DEYIM),y=>'d:'+y).split('|'),b=bracket(d);return{tag:'💬 Deyimi tamamla',q:b.blank,sub:'Anlamı: '+m,w:b.w,extras:[first(b.w),last(b.w)],reveal:`“${b.full}”: ${m}.`}},
-  bilmece(){const[q,a]=pick(lines(BILMECE),y=>'b:'+y).split('|'),al=a.split('/');return{tag:'🧠 Bil bakalım',q,w:al[0],alt:al,extras:[first(al[0]),last(al[0])]}},
-  tarih(){const[q,a,f]=pick(lines(TARIH),y=>'t:'+y).split('|'),al=a.split('/'),w=al[0];return{tag:'🏛️ Kısa tarih',q,w,alt:al,extras:[/^\d+$/.test(w)?'İlk iki rakam: '+w.slice(0,2):first(w),last(w)],reveal:f}},
-  emoji(){const[e,w]=pick(lines(EMOJI),y=>'e:'+y).split('|');return{tag:'😜 Emojiden kelime',q:'Bu emojiler hangi kelime?',w,emoji:e,extras:[first(w),last(w)]}},
-  genel(){const[q,a,f]=pick(lines(GENEL),y=>'n:'+y).split('|'),al=a.split('/'),w=al[0];return{tag:'🌍 Genel kültür',q,w,alt:al,long:true,extras:[/^\d+$/.test(w)?'İlk rakam: '+w[0]:first(w),last(w)],reveal:f}},
-  muzik(){if(Math.random()<.25)return Q.turku();const[q,a,f,e]=pick(lines(SARKI),y=>'s:'+y).split('|'),al=a.split('/'),w=al[0];return{tag:'🎵 Şarkı & müzik',q,w,alt:al,emoji:e,long:true,extras:[first(w),last(w)],reveal:f}},
-  turku(){const[l,s]=pick(lines(TURKU),y=>'u:'+y).split('|'),b=bracket(l);return{tag:'🎶 Dizeyi tamamla',q:b.blank,w:b.w,extras:[s,first(b.w)],reveal:`“${b.full}” (${s})`}},
-  anagram(){const x=pick(WORDS.filter(y=>y.w.length>3&&y.w.length<10&&!y.w.includes(' ')),y=>'g:'+y.w);return{tag:'🔀 Karışık harf · '+x.cat,q:'Harfleri diz, kelimeyi yaz!',w:x.w,scramble:true,extras:['Tanım: '+x.c,first(x.w)]}},
-  cizim(){const w=pick(Object.keys(D),y=>'c:'+y),x=WORDS.find(v=>v.w===w);return{tag:'🎨 Çiz ve bil',q:'Ne çiziyorum?',w,draw:true,extras:['Konu: '+(x?x.cat:'Sürpriz'),x&&'Tanım: '+x.c,first(w)]}},
+  kelime(kisa){const own=WORDS.filter(x=>x.cat==='Özel'),uzun=WORDS.filter(x=>x.long),
+      x=pick(own.length&&Math.random()<.35?own:!kisa&&Math.random()<.7?uzun:WORDS,y=>'k:'+y.w),q=!kisa&&x.long||x.c;
+    return{tag:'🎯 '+x.cat,tema:'📚✍️',q,w:x.w,e:x.e,long:q.length>50,extras:[x.e&&'Emoji: '+x.e,first(x.w),q!==x.c&&'Kısaca: '+x.c,last(x.w)]}},
+  zor(){if(Math.random()<.75){const r=soru('🔥 Zor soru','🔥🧠',pick(lines(ZORSORU),y=>'zs:'+y));return r}
+    const[w,c]=pick(lines(ZOR),y=>'z:'+y).split('|');return{tag:'🔥 Söz hazinesi',tema:'🔥📖',q:`“${c}” anlamına gelen ${[...w].length} harfli kelime hangisidir?`,w,extras:[first(w),last(w)],reveal:`${up(w)}: ${c}`}},
+  atasozu(){const[l,m]=pick(lines(ATASOZU),y=>'a:'+y).split('|'),b=bracket(l);return{tag:'📜 Atasözünü tamamla',tema:'📜👴',q:b.blank,w:b.w,extras:['Anlamı: '+m,first(b.w),last(b.w)],reveal:`“${b.full}.” ${m}.`}},
+  deyim(){const[m,d]=pick(lines(DEYIM),y=>'d:'+y).split('|'),b=bracket(d);return{tag:'💬 Deyimi tamamla',tema:'💬🗣️',q:b.blank,sub:'Anlamı: '+m,w:b.w,extras:[first(b.w),last(b.w)],reveal:`“${b.full}”: ${m}.`}},
+  bilmece(){const[q,a]=pick(lines(BILMECE),y=>'b:'+y).split('|'),al=a.split('/');return{tag:'🧠 Bil bakalım',tema:'🧩❓',q,w:al[0],alt:al,long:q.length>60,extras:[first(al[0]),last(al[0])]}},
+  tarih(){const r=soru('🏛️ Tarih','🏛️📜',pick(lines(TARIH).filter(l=>l.indexOf('|')>=55),y=>'t:'+y));if(/^\d{4}$/.test(r.w))r.extras=[r.e&&'Emoji: '+r.e,'İlk iki rakam: '+r.w.slice(0,2),'Son rakam: '+r.w.slice(-1)];return r},
+  emoji(){const[e,a,f]=pick(lines(EMOJI),y=>'e:'+y).split('|'),al=a.split('/'),w=al[0];
+    return{tag:'😜 Emoji bilmece',q:w.includes(' ')?`Bu emojiler neyi anlatıyor? (${w.split(' ').length} kelime)`:'Bu emojiler neyi anlatıyor?',w,alt:al,emoji:e,extras:[first(w),f&&'Konu: '+f,last(w)],reveal:f}},
+  genel(){return soru('🌍 Genel kültür','🌍🤓',pick(lines(GENEL),y=>'n:'+y))},
+  muzik(){if(Math.random()<.2)return Q.turku();return soru('🎵 Şarkı & müzik','🎵🎤',pick(lines(SARKI),y=>'s:'+y))},
+  turku(){const[l,s]=pick(lines(TURKU),y=>'u:'+y).split('|'),b=bracket(l);return{tag:'🎶 Dizeyi tamamla',tema:'🎶🪕',q:b.blank,w:b.w,extras:[s,first(b.w)],reveal:`“${b.full}” (${s})`}},
+  anagram(){const x=pick(WORDS.filter(y=>y.w.length>=5&&y.w.length<=10&&!y.w.includes(' ')),y=>'g:'+y.w),harf=w=>[...w].sort().join(''),h=harf(x.w);
+    return{tag:'🔀 Karışık harf · '+x.cat,q:`Harfleri sıraya diz, ${[...x.w].length} harfli kelimeyi yaz! 🧩`,w:x.w,alt:[x.w,...WORDS.filter(y=>y.w!==x.w&&harf(y.w)===h).map(y=>y.w)],scramble:true,extras:['Tanım: '+x.c,first(x.w),last(x.w)],reveal:x.long}},
+  cizim(){
+    if(Math.random()<.45){const w=pick(Object.keys(CIZ2),y=>'c2:'+y),def=CIZ2[w][2],parca=w.split(' ').length;
+      return{tag:'🎨 Çiz ve bil · 2 resim = 1 cevap',q:'İki resmi birleştir: ne anlatıyorum? 🤔',w,draw:true,long:true,
+        extras:['Tanım: '+def,parca>1?`Cevap ${parca} kelime`:'Cevap tek kelime',first(w),last(w)],reveal:`${up(CIZ2[w][0])} + ${up(CIZ2[w][1])} = ${up(w)}. ${def}.`}}
+    const w=pick(Object.keys(D).filter(k=>D[k].length>=5),y=>'c:'+y),x=WORDS.find(v=>v.w===w);
+    return{tag:'🎨 Çiz ve bil',q:'Ne çiziyorum?',w,alt:[w,...(CIZALT[w]||[])],draw:true,extras:['Konu: '+(x?x.cat:'Sürpriz'),x&&'Tanım: '+x.c,first(w),last(w)]}},
 };
 
 /* ---- bölümler: ikon, ad, açıklama, puan, kat, tema ---- */
 const MODES={
   kelime:['🎯','KELİME TURU','Tanımdan kelimeyi bul!',100,1,''],
-  emoji:['😜','EMOJİ BİLMECE','İki emoji, tek kelime!',140,1,'emoji'],
+  emoji:['😜','EMOJİ BİLMECE','Emojiler neyi anlatıyor?',140,1,'emoji'],
   atasozu:['📜','ATASÖZÜ','Eksik kelimeyi yaz!',130,1,'altin'],
   deyim:['💬','DEYİM','Deyimi tamamla!',130,1,'anagram'],
   bilmece:['🧠','BİLMECE','Bil bakalım ne?',150,1,'anagram'],
   tarih:['🏛️','TARİH SORUSU','Kısa cevabı yaz!',150,1,'altin'],
-  cizim:['🎨','ÇİZ VE BİL','Çizim bitmeden bil!',150,1,'cizim'],
+  cizim:['🎨','ÇİZ VE BİL','Hediye at, yeni çizgi gelsin!',150,1,'cizim'],
   anagram:['🔀','KARIŞIK HARF','Harfleri sıraya diz!',140,1,'anagram'],
   genel:['🌍','GENEL KÜLTÜR','Soruyu oku, cevabı yaz!',150,1],
   muzik:['🎵','ŞARKI & MÜZİK','Şarkıyı, sanatçıyı bil!',130,1],
-  zor:['🔥','ZOR TUR','Söz ustalarına · 2 KAT puan',150,2,'hiz'],
+  zor:['🔥','ZOR TUR','Kafa yorucu sorular · 2 KAT puan',150,2,'hiz'],
   hiz:['⚡','HIZ TURU','25 saniye · 2 KAT puan',100,2,'hiz'],
-  bulmaca:['📰','KARE BULMACA','Kelimeyi bul, yoruma yaz!',0,1,'cizim'],
+  bulmaca:['📰','ÇENGEL BULMACA','8 kelime · yoruma yaz!',0,1,'cizim'],
   avi:['🔍','KELİME AVI','Gizli kelimeleri bul, yaz!',0,1,'emoji'],
   altin:['👑','ALTIN TUR','Puanlar 3 KAT!',100,3,'altin'],
-  hazine:['💎','HAZİNE BULMACASI','Hediye hedefi doldu · 5 KAT!',0,5,'altin'],
+  hazine:['💎','HAZİNE BULMACASI','10 kelime · hediye hedefi doldu · 5 KAT!',0,5,'altin'],
 };
 /* bütün bölümler karışık gelir: torbadan çek, bitince yeniden karıştır */
 const BAG=['kelime','kelime','genel','genel','genel','muzik','muzik','emoji','atasozu','deyim','bilmece','tarih','cizim','cizim','anagram','zor','hiz','bulmaca','avi','altin'];
@@ -1572,7 +2938,7 @@ let ac;
 function beep(notes,type='triangle',vol=.14){if(!cfg.sound||!ac)return;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}
 const ding=()=>beep([880,1175],'sine');
 const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;
-function size(){cv.width=innerWidth*2;cv.height=innerHeight*2;cx.setTransform(2,0,0,2,0,0)}size();
+function size(){const d=Math.min(3,devicePixelRatio||2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}size();
 function burst(n=90,ch){for(let i=0;i<n&&P.length<400;i++)P.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.42,vx:(Math.random()-.5)*13,vy:-Math.random()*13-2,l:90+Math.random()*40,r:Math.random()*6,h:Math.random()*360,ch});if(!raf)tick()}
 function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.vx*=.98;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);if(p.ch){cx.font='24px system-ui';cx.fillText(p.ch,0,0)}else{cx.fillStyle=`hsl(${p.h} 95% 62%)`;cx.fillRect(-4,-6,8,12)}cx.restore()}raf=P.length?requestAnimationFrame(tick):0}
 function toast(t){const d=document.createElement('div');d.className='tm';d.textContent=t;const box=$('#toast');box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),3000)}
@@ -1584,13 +2950,16 @@ function hideWin(){clearTimeout(winT);$('#win').classList.remove('show')}
 function showWin(u,title,line,pts,extra=[]){
   hideWin();
   const a=$('#win .wa');a.textContent=initial(u.name);
-  if(u.pic){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();i.src=u.pic;a.append(i)}
+  if(u.pic)a.append(photo(u));
   $('#win .wn').textContent=u.name;$('#win .wt').textContent=title;$('#win .ww').textContent=line;$('#win .wp').textContent=`+${pts} puan`;
   $('#win .wx').textContent=[...extra,`Toplam ${(scores[u.id]?.p||0).toLocaleString('tr')} puan`].join(' · ');
   winT=setTimeout(()=>{$('#win').classList.add('show');winT=setTimeout(hideWin,3000)},450);
 }
 
-function avatar(u){const fb=()=>{const s=document.createElement('div');s.className='av';s.textContent=initial(u.name);return s};if(!u.pic)return fb();const i=new Image();i.onerror=()=>i.replaceWith(fb());i.src=u.pic;return i}
+/* büyük fotoğraf açılmazsa küçük boyu dene */
+function photo(u){const i=new Image();let second=false;i.alt='';i.referrerPolicy='no-referrer';
+  i.onerror=()=>{if(!second&&u.thumb&&u.thumb!==u.pic){second=true;i.src=u.thumb}else i.remove()};i.src=u.pic;return i}
+function avatar(u){const fb=()=>{const s=document.createElement('div');s.className='av';s.textContent=initial(u.name);return s};if(!u.pic)return fb();const i=new Image();i.referrerPolicy='no-referrer';i.onerror=()=>i.replaceWith(fb());i.src=u.thumb||u.pic;return i}
 function row(u,text){const d=document.createElement('div');d.className='row';const s=document.createElement('span');s.textContent=text;d.append(avatar(u),s);return d}
 
 /* ---- durum ---- */
@@ -1599,7 +2968,7 @@ const medal=i=>['🥇','🥈','🥉'][i]||(i+1)+'.';
 function board(){const f=Object.values(fans);
   if(boardView&&f.length){$('#lh').textContent='💝 DESTEKÇİLER';$('#top').replaceChildren(...f.sort((a,b)=>b.c-a.c).slice(0,6).map(clean).map((u,i)=>row(u,`${medal(i)} ${u.name} · ${u.c} jeton`)))}
   else{$('#lh').textContent='🏆 LİDERLER';$('#top').replaceChildren(...Object.entries(scores).sort((a,b)=>b[1].p-a[1].p).slice(0,6).map(([id,s])=>[id,clean(s)]).map(([id,u],i)=>row(u,`${medal(i)} ${vip[id]>0?'⭐':''}${u.name} · ${u.p}`)))}}
-function addScore(u,p){const s=scores[u.id]??={name:u.name,p:0};s.name=u.name;s.pic=u.pic;s.p+=p;store.set('scores',scores);board()}
+function addScore(u,p){const s=scores[u.id]??={name:u.name,p:0};s.name=u.name;s.pic=u.pic;s.thumb=u.thumb;s.p+=p;store.set('scores',scores);board()}
 function award(u,base){let p=base;const notes=[];if(boosted.has(u.id)){p*=3;notes.push('🃏x3')}if(vip[u.id]>0){p=Math.round(p*1.5);notes.push('⭐VIP')}addScore(u,p);return{p,notes}}
 function meters(){const g=Math.max(10,+cfg.goal||100);$('#lk').textContent=likes;$('#lbar').style.width=(likes%300)/3+'%';$('#gk').textContent=pot+'/'+g;$('#gbar').style.width=Math.min(100,pot/g*100)+'%'}
 
@@ -1631,35 +3000,54 @@ async function nextRound(){
   const sp=$('#splash');sp.innerHTML=`<div class="box"><div class="i">${M[0]}</div><h1>${M[1]}</h1><p>${M[2]}</p></div>`;sp.className='show '+fx;beep(...JINGLE[fx]);
   await sleep(big?2300:1250);if(G.n!==id||!G.run)return;
   theme(mode);setup(mode);sp.className='';wipeOut();
+  G.play=true; // soru göründüğü anda cevaplar sayılır
   await sleep(big?500:250);if(G.n!==id||!G.run)return;
-  G.play=true;queue.splice(0).forEach(f=>f());
+  queue.splice(0).forEach(f=>f());
 }
 function setup(mode){
   const M=MODES[mode],type=mode==='bulmaca'||mode==='hazine'?'cross':mode==='avi'?'search':'word';
-  const dur=mode==='hiz'?25:mode==='hazine'?160:type==='cross'?130:type==='search'?110:Math.max(20,+cfg.time||60);
-  Object.assign(G,{type,dur,end:Date.now()+dur*1000,step:0,shown:[],extraI:0,drawN:0,drawDone:0,drawing:false,R:null,tick:0});
-  for(const s of['#emo','#draw','#puz','#tiles','#clue','#hint'])$(s).innerHTML='';
+  const dur=mode==='hiz'?25:mode==='hazine'?210:type==='cross'?180:type==='search'?130:Math.max(20,+cfg.time||60);
+  Object.assign(G,{type,dur,end:Date.now()+dur*1000,step:0,shown:[],extraI:0,drawN:0,drawDone:0,drawing:false,R:null,tick:0,grace:false,bonus:0,odul:0});
+  for(const s of['#emo','#draw','#puz','#tiles','#clue','#hint'])$(s).innerHTML='';$('#emo').style.cssText='';
   document.body.classList.toggle('big',type!=='word');
   $('#mname').textContent=`${M[0]} ${M[1]} · ${G.round}. tur`;
   if(type==='word')setupWord(mode);
-  else if(type==='cross'){G.X=genCross(mode==='hazine'?7:5);$('#tag').textContent=mode==='hazine'?'💎 HAZİNE BULMACASI · 5 KAT':'📰 GÜNÜN BULMACASI';$('#hint').className='off';renderCross()}
+  else if(type==='cross'){G.X=genCross(mode==='hazine'?10:8);$('#tag').textContent=mode==='hazine'?'💎 HAZİNE BULMACASI · 5 KAT':'📰 ÇENGEL BULMACA';$('#hint').className='off';renderCross()}
   else{G.S=genSearch();$('#tag').textContent=`🔍 Kelime Avı · Konu: ${G.S.name}`;$('#clue').textContent=`Gizli ${G.S.list.length} kelimeyi bul!`;$('#clue').style.fontSize='15px';$('#hint').className='off';renderSearch()}
+  giftCards();
 }
-function setClue(t,sub){const c=$('#clue');c.textContent=t;c.style.fontSize=t.length>75?'17px':t.length>40?'19px':'22px';if(sub){const s=document.createElement('div');s.className='sub';s.textContent=sub;c.append(s)}}
+function setClue(t,sub){const c=$('#clue');c.textContent=t;c.style.fontSize=t.length>130?'16.5px':t.length>75?'18px':t.length>40?'20px':'23px';if(sub){const s=document.createElement('div');s.className='sub';s.textContent=sub;c.append(s)}}
 function setupWord(mode){
-  const src=mode==='hiz'?['kelime','deyim','atasozu','emoji']:mode==='altin'?['kelime','atasozu','bilmece','tarih','emoji','genel','muzik']:[mode];
-  const R=Q[src[rnd(src.length)]]();
+  const src=mode==='hiz'?['kelime','deyim','atasozu','emoji']:mode==='altin'?['kelime','atasozu','bilmece','tarih','emoji','genel','muzik','zor']:[mode];
+  const R=Q[src[rnd(src.length)]](mode==='hiz');
   R.L=[...R.w];R.open=R.L.map(c=>c===' ');R.ans=(R.alt||[R.w]).map(key);R.extras=R.extras.filter(Boolean);G.R=R;
-  if(R.long&&mode!=='hiz'){G.dur+=15;G.end+=15000}
+  if(mode!=='hiz'){const ek=R.q.length>110?30:R.q.length>70?20:R.long?15:0;G.dur+=ek;G.end+=ek*1000} // uzun soruya uzun süre
   $('#tag').textContent=R.tag;setClue(R.q,R.sub);
-  if(R.emoji)$('#emo').textContent=R.emoji;
+  $('#emo').className=R.emoji||R.scramble?'':'tema';
+  if(R.emoji)$('#emo').textContent=R.emoji;else if(R.tema&&!R.draw)$('#emo').textContent=R.tema;
+  const adet=R.emoji?[...new Intl.Segmenter().segment(R.emoji)].length:0;$('#emo').style.fontSize=adet>5?'38px':adet>3?'46px':'';if(adet>3)fitEmo();
   if(R.scramble){let s;do s=shuffle([...R.L]);while(s.join('')===R.w);$('#emo').innerHTML='<div class="scr">'+s.map(c=>`<b>${up(c)}</b>`).join('')+'</div>'}
   if(R.draw)startDraw();
-  tiles();hintChip();
+  tiles();hintChip();fitCard();
 }
-function tiles(all){const R=G.R;if(!R)return;const n=R.L.length,w=Math.min(40,Math.floor((innerWidth-24-4*(n-1))/n));
-  $('#tiles').replaceChildren(...R.L.map((c,i)=>{const d=document.createElement('div');if(c===' '){d.className='gap';d.style.width=w/3+'px';return d}
-    const on=all||R.open[i];d.className='t'+(on?' on':'');d.style.width=w+'px';d.style.fontSize=Math.min(25,w*.66)+'px';d.textContent=on?up(c):'';return d}))}
+/* emoji dizisi tek satıra sığsın; çok uzunsa iki satıra bölünsün */
+function fitEmo(){const e=$('#emo');e.style.whiteSpace='nowrap';e.style.alignSelf='stretch';let f=parseFloat(getComputedStyle(e).fontSize)||38;
+  while(f>28&&e.scrollWidth>e.clientWidth+1)e.style.fontSize=(f-=2)+'px';
+  if(e.scrollWidth>e.clientWidth+1){e.style.whiteSpace='';e.style.fontSize='32px'}}
+/* uzun sorular karta sığana kadar yazıyı küçült */
+function fitCard(){const card=$('#card'),c=$('#clue');let f=parseFloat(c.style.fontSize)||20;
+  const need=()=>[...card.children].reduce((t,e)=>t+(e.offsetHeight&&e.id!=='draw'?e.offsetHeight+7:0),e0());
+  const e0=()=>16+($('#draw').offsetHeight?130:0);
+  while(need()>card.clientHeight&&f>12.5){f-=.5;c.style.fontSize=f+'px'}}
+function tiles(all){const R=G.R;if(!R)return;const max=innerWidth-24,n=R.L.length,words=R.w.split(' '),lens=words.map(x=>[...x].length);
+  /* kutu genişliği: tek satıra sığmazsa en çok 2-3 satıra bölünecek en büyük boy */
+  const rows=w=>{let r=1,x=0;for(const l of lens){const k=l*w+(l-1)*4;if(x&&x+12+k>max){r++;x=k}else x+=x?12+k:k}return r},
+    fit=Math.floor((max-4*(Math.max(...lens)-1))/Math.max(...lens));
+  let w=Math.min(40,Math.floor((max-4*(n-1))/(n-(words.length-1)*.6)),fit);
+  if(w<28){w=Math.min(32,fit);while(w>22&&rows(w)>2)w--}
+  let i=0;$('#tiles').replaceChildren(...words.map(word=>{const g=document.createElement('div');g.className='wd';
+    for(const c of[...word]){const d=document.createElement('div'),on=all||R.open[i];d.className='t'+(on?' on':'');d.style.width=w+'px';d.style.height=Math.min(50,Math.max(30,w*1.3))+'px';d.style.fontSize=Math.min(25,w*.66)+'px';d.textContent=on?up(c):'';g.append(d);i++}
+    i++;return g}))}
 function hintChip(){const h=$('#hint');
   if(G.shown.length){h.className='open';h.textContent='💡 '+G.shown.join(' · ')}
   else{h.className='';h.textContent='🔒 Gizli ipucu: 💡 5+ jetonluk hediye açar'}}
@@ -1678,36 +3066,46 @@ function extraHint(){
 function bigHint(){
   if(!G.play)return false;
   if(G.type==='word'){const R=G.R;
-    if(!R.draw&&D[R.w]){R.draw=true;startDraw(true);return true}
-    if(R.draw&&G.drawN<D[R.w].length){drawTo(99);return true}
+    if(!R.draw&&drawable(R.w)){R.draw=true;$('#emo').innerHTML='';startDraw(true);return true}
+    if(R.draw&&G.drawN<G.drawAll){G.drawBonus=G.drawAll;drawTo(99);colorize();ding();return true}
     const a=openLetter(),b=openLetter(),c=extraHint();return a||b||c}
-  let ok=false;for(let k=0;k<(G.type==='cross'?4:2);k++)ok=openLetter()||ok;return ok}
+  return many(G.type==='cross'?5:3)>0}
 
 /* ---- çiz ve bil ---- */
 const INK=['#ffffff','#ffd23f','#00e5ff','#ff8ac4','#b2ff59'];
+const drawable=w=>D[w]||CIZ2[w];
 function startDraw(all){
-  $('#draw').innerHTML=`<svg viewBox="-6 -6 112 112">${D[G.R.w].map((d,i)=>`<path pathLength="1" d="${d}" style="stroke:${INK[i%INK.length]}"/>`).join('')}<circle class="pen" r="3.4" cx="-20" cy="-20"/></svg>`;
-  G.drawN=0;G.drawDone=0;G.drawing=false;drawTo(all?99:1)}
+  const two=CIZ2[G.R.w],parts=two?two.slice(0,2):[G.R.w];
+  const kapali=d=>/Z\s*$/i.test(d)||/0 1 0 -?[\d.]+ 0$/.test(d);
+  const body=parts.map((k,pi)=>`<g transform="translate(${pi*126} 0)">${D[k].map((d,i)=>`<path${kapali(d)?' class="k"':''} pathLength="1" d="${d}" data-o="${i*2+pi}" data-x="${pi*126}" style="stroke:${INK[(i+pi*2)%INK.length]};color:${INK[(i+pi*2)%INK.length]}"/>`).join('')}</g>`).join('');
+  $('#draw').innerHTML=`<svg class="${two?'two':''}" viewBox="-6 -6 ${two?238:112} 112"><filter id="gl" filterUnits="userSpaceOnUse" x="-6" y="-6" width="${two?238:112}" height="112"><feGaussianBlur stdDeviation="1.7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><g filter="url(#gl)">${body}</g>${two?'<text x="113" y="64" text-anchor="middle">+</text>':''}<circle class="pen" r="3.4" cx="-20" cy="-20"/></svg><div id="dinfo"></div>`;
+  G.drawN=0;G.drawDone=0;G.drawing=false;G.drawBonus=0;G.drawAll=paintPaths().length;drawTo(all?99:two?2:1)}
+const paintPaths=()=>[...document.querySelectorAll('#draw path')].sort((a,b)=>a.dataset.o-b.dataset.o);
+function drawInfo(){const i=$('#dinfo');if(!i)return;const left=G.drawAll-G.drawN;
+  i.innerHTML=left>0?`✏️ Çizgiler <b>${G.drawN}/${G.drawAll}</b> · 🌹 <b>+2 çizgi</b> · 🎨 30+ <b>hepsi</b>`:'🖼️ Resim tamamlandı, şimdi tahmin et!'}
+/* hediye: n çizgi daha */
+function moreInk(n){if(!G.R?.draw||G.drawN>=G.drawAll)return 0;const k=Math.min(n,G.drawAll-G.drawN);G.drawBonus+=k;drawTo(G.drawN+k);ding();return k}
+function colorize(){const s=$('#draw svg');if(s)s.classList.add('full')}
 function drawTo(n,instant){
-  const paths=[...document.querySelectorAll('#draw path')];if(!paths.length)return;
+  const paths=paintPaths();if(!paths.length)return;
   G.drawN=Math.max(G.drawN,Math.min(paths.length,n));
-  const pen=$('#draw .pen');
-  if(instant){G.drawN=G.drawDone=paths.length;paths.forEach(e=>e.style.strokeDashoffset=0);pen.style.display='none';return}
+  const pen=$('#draw .pen');drawInfo();
+  if(instant){G.drawN=G.drawDone=paths.length;paths.forEach(e=>e.style.strokeDashoffset=0);pen.style.display='none';colorize();drawInfo();return}
   if(G.drawing)return;G.drawing=true;const id=G.n;
   const step=()=>{if(G.n!==id||!pen.isConnected)return;
     if(G.drawDone>=G.drawN){G.drawing=false;pen.style.display='none';return}
-    const e=paths[G.drawDone],len=e.getTotalLength(),t0=performance.now(),dur=Math.min(1000,250+len*3);pen.style.display='';
+    const e=paths[G.drawDone],len=e.getTotalLength(),off=+e.dataset.x,t0=performance.now(),dur=Math.min(900,250+len*2.6);pen.style.display='';
     const frame=now=>{if(G.n!==id||!e.isConnected)return;const t=Math.max(0,Math.min(1,(now-t0)/dur)),p=e.getPointAtLength(t*len);
-      e.style.strokeDashoffset=1.05*(1-t);pen.setAttribute('cx',p.x);pen.setAttribute('cy',p.y);
-      if(t<1)requestAnimationFrame(frame);else{G.drawDone++;step()}};
+      e.style.strokeDashoffset=1.05*(1-t);pen.setAttribute('cx',p.x+off);pen.setAttribute('cy',p.y);
+      if(t<1&&G.drawDone<G.drawAll)requestAnimationFrame(frame);else{G.drawDone++;step()}};
     requestAnimationFrame(frame)};
   step()}
 
 /* ---- kare bulmaca ---- */
 function genCross(count){
-  const pool=WORDS.filter(x=>x.w.length>=3&&x.w.length<=8&&!/[ \d]/.test(x.w)&&x.c.length<=36);
+  const pool=WORDS.filter(x=>x.w.length>=3&&x.w.length<=10&&!/[ \d]/.test(x.w)&&x.c.length<=36);
   let best;
-  for(let t=0;t<30;t++){
+  for(let t=0;t<60;t++){
     const cells=new Map(),placed=[],at=(a,b)=>cells.get(a+','+b);
     const put=(x,y,d,it)=>{[...it.w].forEach((c,i)=>{const a=x+(d?0:i),b=y+(d?i:0),e=at(a,b);e?e.d.push(d):cells.set(a+','+b,{x:a,y:b,c,d:[d]})});placed.push({it,x,y,d})};
     const fits=(w,x,y,d)=>{const dx=d?0:1,dy=d?1:0,n=w.length;
@@ -1717,10 +3115,10 @@ function genCross(count){
         if(e){if(e.c!==w[i]||e.d.includes(d))return 0;cross++}
         else if(at(a+dy,b+dx)||at(a-dy,b-dx))return 0}
       const xs=[x,x+dx*(n-1)],ys=[y,y+dy*(n-1)];for(const e of cells.values()){xs.push(e.x);ys.push(e.y)}
-      return Math.max(...xs)-Math.min(...xs)<9&&Math.max(...ys)-Math.min(...ys)<8?cross:0};
-    const cand=shuffle(pool.slice()).slice(0,220);
-    put(0,0,0,cand.find(x=>x.w.length>=6)||cand[0]);
-    for(const it of cand){
+      return Math.max(...xs)-Math.min(...xs)<11&&Math.max(...ys)-Math.min(...ys)<10?cross:0};
+    const cand=shuffle(pool.slice()).slice(0,320);
+    put(0,0,0,cand.find(x=>x.w.length>=8)||cand[0]);
+    for(const it of[...cand,...cand]){
       if(placed.length>=count)break;if(placed.some(p=>p.it.w===it.w))continue;
       const opts=[];
       for(const e of cells.values()){if(e.d.length>1)continue;const d=e.d[0]?0:1;
@@ -1734,7 +3132,7 @@ function genCross(count){
   return{list,open:new Set(),W:Math.max(...all.map(e=>e.x))-x0+1,H:Math.max(...all.map(e=>e.y))-y0+1}}
 function renderCross(){
   const X=G.X,p=$('#puz');
-  const cl=d=>X.list.filter(w=>w.d===d).map(w=>`<div class="${w.done?(w.miss?'miss':'done'):''}"><b>${w.n}.</b> ${esc(w.it.c)} (${w.it.w.length})${w.done?` → <b>${up(w.it.w)}</b> ${w.miss?'':'✔ '+esc(w.by)}`:''}</div>`).join('');
+  const cl=d=>X.list.filter(w=>w.d===d).map(w=>`<div class="${w.done?(w.miss?'miss':'done'):''}"><b>${w.n}.</b> ${w.done?`<b>${up(w.it.w)}</b>${w.miss?'':' ✔ '+esc([...w.by].slice(0,10).join(''))}`:`${esc(w.it.c)} (${w.it.w.length})`}</div>`).join('');
   p.innerHTML=`<div class="xw"></div><div class="clues"><div><h4>➡️ SOLDAN SAĞA</h4>${cl(0)}</div><div><h4>⬇️ YUKARIDAN AŞAĞI</h4>${cl(1)}</div></div>`;
   const card=$('#card'),g=p.querySelector('.xw');
   const room=card.clientHeight-p.querySelector('.clues').offsetHeight-$('#tag').offsetHeight-34;
@@ -1750,9 +3148,9 @@ function crossCell(){const h=[...G.cells].filter(([k,v])=>!v.done&&!G.X.open.has
 function genSearch(){
   const cats={};for(const x of WORDS)if(x.w.length>=3&&x.w.length<=8&&!/[ \d]/.test(x.w))(cats[x.cat]??=[]).push(x.w);
   const names=Object.keys(cats).filter(c=>c!=='Özel'&&cats[c].length>=10),name=names[rnd(names.length)];
-  const N=8,g=Array.from({length:N},()=>Array(N).fill('')),list=[],dirs=[[1,0],[0,1],[1,1],[1,-1]];
+  const N=9,g=Array.from({length:N},()=>Array(N).fill('')),list=[],dirs=[[1,0],[0,1],[1,1],[1,-1]];
   for(const w of shuffle(cats[name].slice())){
-    if(list.length>=5)break;if(list.some(v=>v.w.includes(w)||w.includes(v.w)))continue;
+    if(list.length>=7)break;if(list.some(v=>v.w.includes(w)||w.includes(v.w)))continue;
     for(let t=0;t<80;t++){const[dx,dy]=dirs[rnd(4)],x=rnd(N),y=rnd(N),cells=[...w].map((c,i)=>[x+dx*i,y+dy*i,c]);
       if(cells.every(([a,b,c])=>a>=0&&b>=0&&a<N&&b<N&&(!g[b][a]||g[b][a]===c))){cells.forEach(([a,b,c])=>g[b][a]=c);list.push({w,cells,it:{w},done:false});break}}}
   const AL='aaaaaaabcçddeeeeeeefgğhıııiiiiikkkklllmmmnnnnooöprrrrssştttuuüvyyz';
@@ -1772,13 +3170,14 @@ const puzzleList=()=>G.type==='cross'?G.X.list:G.S.list;
 const renderPuzzle=()=>G.type==='cross'?renderCross():renderSearch();
 
 /* ---- puan & bitiş ---- */
-function points(){const M=MODES[G.mode];return(M[3]+Math.ceil(Math.max(0,G.end-Date.now())/1000)*2)*M[4]}
+const GRACE=6; // süre bitince TikTok gecikmesi için ek cevap payı (sn)
+function points(){const M=MODES[G.mode];return(M[3]+(G.grace?0:Math.ceil(Math.max(0,G.end-Date.now())/1000)*2))*M[4]+G.odul}
 function win(u){
   if(streak.id===u.id)streak.n++;else streak={id:u.id,n:1};
   let base=points();if(streak.n>1){base+=25*Math.min(streak.n,8);toast(`🔥 ${u.name} ${streak.n} seri yaptı!`)}
   const{p,notes}=award(u,base);finish(u,p,notes)}
 function solve(u,w){
-  w.done=true;w.by=u.name;w.u=u;const{p}=award(u,(60+w.it.w.length*15)*MODES[G.mode][4]);w.p=p;
+  w.done=true;w.by=u.name;w.u=u;const{p}=award(u,(60+w.it.w.length*15)*MODES[G.mode][4]+G.odul);G.odul=0;w.p=p;
   toast(`✅ ${u.name}: ${up(w.it.w)} +${p}`);burst(35);beep([659,880,1175]);renderPuzzle();
   if(puzzleList().every(v=>v.done))finish(u)}
 async function finish(winner,pts,notes=[]){
@@ -1799,12 +3198,14 @@ async function finish(winner,pts,notes=[]){
     if(best){wait=8000;showWin(best.u,'BULMACA ŞAMPİYONU',`${best.n} kelime buldu`,best.p)}}
   await sleep(wait);if(G.run&&G.n===id)nextRound()}
 setInterval(()=>{if(!G.play)return;const left=Math.max(0,(G.end-Date.now())/1000),r=Math.min(1,left/G.dur),s=Math.ceil(left);
-  $('#bar i').style.transform=`scaleX(${r})`;$('#msec').textContent=G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`;
-  const plan=G.type!=='word'?[.6,.42,.28,.16,.08]:G.mode==='zor'?[.3]:[.5,.25];
+  $('#bar i').style.transform=`scaleX(${r})`;$('#msec').textContent=(G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`)+(G.odul?` · 🎁${G.odul}`:'');
+  const plan=G.type!=='word'?[.65,.52,.42,.32,.24,.16,.08]:G.mode==='zor'?[.3]:[.5,.25];
   if(G.step<plan.length&&r<plan[G.step]){G.step++;openLetter()}
-  if(G.type==='word'&&G.R.draw){const n=D[G.R.w].length;drawTo(Math.ceil((1-r)/.55*n))}
-  if(s<=5&&s>0&&s!==G.tick){G.tick=s;beep([1000],'square',.05)}
-  if(left<=0)finish()},200);
+  if(G.type==='word'&&G.R.draw){const n=G.drawAll,auto=Math.max(CIZ2[G.R.w]?2:1,Math.ceil(Math.min(1,(1-r)/.5)*n*.7));
+    const hedef=left<12?n:auto+G.drawBonus;if(hedef>G.drawN)drawTo(hedef)}
+  if(s<=5&&s>0&&s!==G.tick&&!G.grace){G.tick=s;beep([1000],'square',.05)}
+  if(G.grace){$('#bar i').style.transform='scaleX(0)';$('#msec').textContent='⏳ Son cevaplar!'}
+  if(left<=0){if(G.grace)finish();else{G.grace=true;G.end=Date.now()+GRACE*1000}}},200);
 setInterval(()=>{boardView^=1;board()},8000);
 let pulse=0;setInterval(()=>{const c=$('#gifts').children;if(!G.play||!c.length)return;const d=c[pulse++%c.length];d.classList.remove('pulse');void d.offsetWidth;d.classList.add('pulse')},3500);
 
@@ -1812,49 +3213,76 @@ let pulse=0;setInterval(()=>{const c=$('#gifts').children;if(!G.play||!c.length)
 let lastNear=0;
 function near(a,b){if(a===b||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;
   return a.length===b.length?a.slice(i+1)===b.slice(i+1):a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+/* bir yorumdaki olası cevaplar: kelimeler, yan yana kelime grupları, uzatılmış harfler (aslaaan) ve -dır / mi ekleri */
+function guesses(t){
+  const tk=t.split(' '),c=new Set();
+  for(let i=0;i<tk.length;i++){let s='';for(let j=i;j<tk.length&&j<i+7;j++){s+=tk[j];c.add(s)}}
+  if(tk.length>1&&tk.every(x=>x.length<3))c.add(tk.join('')); // harf harf yazanlar
+  for(const x of[...c])if(/(.)\1\1/.test(x)){c.add(x.replace(/(.)\1{2,}/g,'$1$1'));c.add(x.replace(/(.)\1{2,}/g,'$1'))}
+  for(const x of[...c]){const m=x.match(/^(.{3,}?)(dir|dur|tir|tur|mi|mu)$/);if(m)c.add(m[1])}
+  return c}
 function chat(u,text){
   const raw=String(text||''),t=fold(raw);if(!t)return;
+  heard++;statusLine();
   if(!bad(raw)){const f=$('#feed');f.prepend(row(u,`${u.name}: ${raw.slice(0,40)}`));while(f.children.length>7)f.lastChild.remove()}
   if(!G.play)return;
   if(t==='joker'){if(jokers[u.id]>0&&!boosted.has(u.id)){jokers[u.id]--;boosted.add(u.id);openLetter();openLetter();toast(`🃏 ${u.name} JOKER kullandı! Bu turda puanı 3 kat`);burst(30,'🃏')}return}
-  const tk=t.split(/ +/),c=new Set(tk);tk.forEach((x,i)=>{if(tk[i+1])c.add(x+tk[i+1])});c.add(tk.join(''));
+  const tk=t.split(' '),c=guesses(t);
   if(G.type==='word'){
     if(G.R.ans.some(a=>c.has(a)))return win(u);
     if(Date.now()-lastNear>7000&&G.R.ans.some(a=>a.length>4&&tk.some(x=>near(x,a)))){lastNear=Date.now();toast(`🔥 ${u.name} çok yaklaştı!`)}
   }else{const w=puzzleList().find(v=>!v.done&&c.has(key(v.it.w)));if(w)solve(u,w)}
 }
-const TIERS=[ /* min jeton, ikon, başlık, etiket, etki */
- [1,'🌹','Harf Aç','1+ jeton',u=>openLetter()&&'bir harf açtı'],
- [5,'💡','Gizli İpucu','5+ jeton',u=>extraHint()&&'gizli ipucunu açtı'],
- [10,'⏳','+20 Saniye','10+ jeton',u=>{G.end+=20000;G.dur=Math.max(G.dur,(G.end-Date.now())/1000);return'+20 saniye ekledi'}],
- [30,'🎨','Dev İpucu','30+ jeton',u=>bigHint()&&'DEV İPUCU açtı'],
- [99,'🃏','Joker 3x','99+ jeton',u=>{jokers[u.id]=(jokers[u.id]||0)+1;return'JOKER kazandı! Yoruma “joker” yaz'}],
- [199,'👑','Altın Tur','199+ jeton',u=>{forced.push('altin');return'sıradaki turu ALTIN TUR yaptı'}]];
-$('#gifts').innerHTML=TIERS.map(t=>`<div class="g glass"><b>${t[1]} ${t[2]}</b><small>${t[3]}</small></div>`).join('');
+const draws=()=>G.type==='word'&&!!G.R?.draw;
+const many=n=>{let k=0;for(let i=0;i<n;i++)if(openLetter())k++;return k};
+const unit=k=>G.type==='cross'?`${k} kutu açtı`:G.type==='search'?`${k} iz gösterdi`:`${k} harf açtı`;
+const TIERS=[ /* min jeton, ikon, etki */
+ [1,'🌹',u=>{const k=draws()&&moreInk(2);return k?`${k} yeni çizgi çizdirdi`:openLetter()&&unit(1)}],
+ [5,'💡',u=>{if(G.type!=='word'){const k=many(2);return k&&unit(k)}
+   const a=draws()&&moreInk(2),b=extraHint();return(a||b)&&(a?'çizgi ve ipucu açtı':'gizli ipucunu açtı')}],
+ [10,'⏳',u=>{G.end+=20000;G.dur=Math.max(G.dur,(G.end-Date.now())/1000);G.grace=false;
+   const a=draws()?moreInk(1):G.type!=='word'&&openLetter();return'+20 saniye'+(a?draws()?' ve 1 çizgi':' ve 1 ipucu':'')+' ekledi'}],
+ [30,'🎨',u=>bigHint()&&(draws()?'resmin TAMAMINI boyadı':'DEV İPUCU açtı')],
+ [99,'🃏',u=>{jokers[u.id]=(jokers[u.id]||0)+1;return'JOKER kazandı! Yoruma “joker” yaz'}],
+ [199,'👑',u=>{forced.push('altin');return'sıradaki turu ALTIN TUR yaptı'}]];
+/* hediye kartları her bölümde ne açtığını söyler */
+function giftCards(){
+  const x=draws()?[['Çizgi Çiz','+2 çizgi'],['İpucu','çizgi+ipucu'],['+20 Saniye','+1 çizgi'],['Resmi Boya','tamamı']]
+    :G.type==='cross'?[['Kutu Aç','1 harf'],['Çift Kutu','2 harf'],['+20 Saniye','+1 harf'],['Dev İpucu','5 harf']]
+    :G.type==='search'?[['İz Göster','1 kelime'],['Çift İz','2 kelime'],['+20 Saniye','+1 iz'],['Dev İpucu','3 iz']]
+    :[['Harf Aç','1 harf'],['Gizli İpucu','sır ipucu'],['+20 Saniye','ek süre'],['Dev İpucu','resim/harf']];
+  x.push(['Joker 3x','3 kat puan'],['Altın Tur','sıradaki tur']);
+  $('#gifts').innerHTML=TIERS.map((t,i)=>`<div class="g glass"><b>${t[1]} ${x[i][0]}</b><small>${t[0]}+ · ${x[i][1]}</small></div>`).join('')}
+giftCards();
 function addPot(c){const g=Math.max(10,+cfg.goal||100);pot+=c;if(pot>=g){pot%=g;if(!forced.includes('hazine'))forced.unshift('hazine');toast('💎 Hediye hedefi doldu! Sırada HAZİNE BULMACASI (5 KAT)');burst(45,'💎')}meters()}
 function gift(u,name,coins,count=1){
   let i=0;TIERS.forEach((t,k)=>{if(coins>=t[0])i=k});
-  const total=coins*count;(fans[u.id]??={name:u.name,pic:u.pic,c:0}).c+=total;vip[u.id]=3;addPot(total);board();
+  const total=coins*count,odul=Math.min(500,total*5);(fans[u.id]??={name:u.name,pic:u.pic,thumb:u.thumb,c:0}).c+=total;vip[u.id]=3;addPot(total);board();
   const apply=()=>{if(!G.play){queue.push(apply);return}
-    let msg;for(let k=0;k<Math.min(count,5);k++)msg=TIERS[i][4](u)||msg;
+    G.odul=Math.min(1500,G.odul+odul);
+    let msg;for(let k=0;k<Math.min(count,5);k++)msg=TIERS[i][2](u)||msg;
     if(!msg){addScore(u,total*10);msg=`+${total*10} bonus puan`}
-    toast(`${TIERS[i][1]} ${u.name} ${name}${count>1?' x'+count:''} → ${msg} · teşekkürler 💛`);
+    toast(`${TIERS[i][1]} ${u.name} ${name}${count>1?' x'+count:''} → ${msg} · ödül +${odul} 🎁 · teşekkürler 💛`);
     const c=$('#gifts').children[i];c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');burst(10+Math.min(total,60)/2,TIERS[i][1]);beep([659,988,1319],'square',.07)};
   apply()}
 function like(n){const before=Math.floor(likes/300);likes+=n;meters();if(Math.floor(likes/300)>before&&openLetter())toast('❤️ 300 beğeni! Bedava harf açıldı')}
 
 /* ---- arada çıkan küçük yazılar (logonun üstünde) ---- */
-const NOTES=['🎁 Hediye atarak ipucu açabilirsiniz, teşekkürler canlar 💛','💛 Takip etmeyi unutmayın canlar, hoş geldiniz!','🌹 Bir gül bir harf açar, destek olan herkese teşekkürler','❤️ Beğenileri yağdırın, her 300 beğenide bir harf bedava','💡 Takıldınız mı? Hediyeyle gizli ipucu açılır canlar','✍️ Cevabı yoruma yazın, lider tablosuna girin'];
+const NOTES=['🎁 Hediye atarak ipucu açabilirsiniz, teşekkürler canlar 💛','🎁 Her hediye turun ödülünü büyütür, bilen kapar!','⭐ Hediye atan 3 tur boyunca 1,5 kat puan alır','🎨 Çiz ve Bil: her gül 2 yeni çizgi!','💛 Takip etmeyi unutmayın canlar, hoş geldiniz!','🌹 Bir gül bir harf açar, destek olan herkese teşekkürler','❤️ Beğenileri yağdırın, her 300 beğenide bir harf bedava','💡 Takıldınız mı? Hediyeyle gizli ipucu açılır canlar','✍️ Cevabı yoruma yazın, lider tablosuna girin'];
 let noteI=0,noteT,noteAt=0;
 function note(t){const n=$('#note');n.textContent=t;n.classList.add('show');noteAt=Date.now();clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('show'),6000)}
 setInterval(()=>{if(G.run&&Date.now()-noteAt>40000)note(NOTES[noteI++%NOTES.length])},2000);
 const follow=name=>note(`💛 ${name} takip etti, teşekkürler! Hediyeyle ipucu açabilirsin`);
 
 /* ---- Euler Stream ---- */
-let ws,retry,tries=0,combos=new Map(),seen=new Set();
+let ws,retry,tries=0,combos=new Map(),seen=new Set(),heard=0,lastData=0,live=false;
 const status=t=>$('#status').textContent=t;
-function userOf(d){const u=d.user||d,pic=u.profilePicture?.url?.[0]||u.profilePicture?.urls?.[0]||u.avatarThumb?.urlList?.[0]||u.avatarThumb?.url?.[0]||u.profilePictureUrl;
-  const id=String(u.uniqueId||u.displayId||u.userId||u.id||u.nickname||'?');return clean({id,name:u.nickname||id,pic})}
+const statusLine=()=>{if(live)status(`🟢 CANLI · 💬 ${heard}`)};
+/* profil fotoğrafı: önce en büyük boy, açılmazsa küçük boy */
+function picsOf(u){return[u.avatarLarge,u.profilePictureLarge,u.avatarMedium,u.profilePictureMedium,u.avatarThumb,u.profilePicture,u.profilePictureUrl]
+  .map(a=>typeof a==='string'?a:a&&(a.urlList||a.url||a.urls)).flat().filter(x=>typeof x==='string'&&x.startsWith('http'))}
+function userOf(d){const u=d.user||d,l=picsOf(u);
+  const id=String(u.uniqueId||u.displayId||u.userId||u.id||u.nickname||'?');return clean({id,name:u.nickname||id,pic:l[0],thumb:l[l.length-1]})}
 function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msgId;
   if(type!=='WebcastGiftMessage'&&mid){if(seen.has(mid))return;seen.add(mid);if(seen.size>800)seen.delete(seen.values().next().value)}
   if(type==='WebcastChatMessage')chat(userOf(d),d.comment??d.content);
@@ -1867,18 +3295,22 @@ function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msg
   }else if(type==='WebcastLikeMessage')like(+(d.likeCount||d.count||1));
   else if(type==='WebcastSocialMessage'&&/follow/i.test(JSON.stringify(d.common?.displayText||d.displayType||'')))follow(userOf(d).name);
 }
-const ERR={4400:'Geçersiz ayar',4401:'API anahtarı hatalı',4403:'Bu yayın için yetki yok',4404:'Yayın kapalı',4005:'Yayın bitti',4429:'Çok fazla bağlantı'};
+const ERR={4400:'Geçersiz ayar',4401:'API anahtarı hatalı',4403:'Bu yayın için yetki yok',4404:'Yayın kapalı',4005:'Yayın bitti',4429:'Çok fazla bağlantı',4006:'Mesaj gelmedi',4500:'TikTok bağlantıyı kesti',4555:'Bağlantı süresi doldu',4556:'Yayın verisi alınamadı',4557:'Yayın bilgisi alınamadı'};
 function connect(){
   disconnect();const user=cfg.user.replace(/^@/,'').trim(),k=cfg.key.trim();
   const auth=k.split('.').length===3?'jwtKey':'apiKey';
   status('🟡 Bağlanıyor');
   const s=ws=new WebSocket(`wss://ws.eulerstream.com?uniqueId=${encodeURIComponent(user)}&${auth}=${encodeURIComponent(k)}`);
-  s.onopen=()=>{tries=0;status('🟢 CANLI')};
-  s.onmessage=e=>{try{(JSON.parse(e.data).messages||[]).forEach(handle)}catch(err){console.warn(err)}};
-  s.onclose=e=>{if(ws!==s)return;status('🔴 '+(ERR[e.code]||'Koptu '+e.code));toast('Bağlantı: '+(ERR[e.code]||'kod '+e.code));
-    if(![4400,4401,4403].includes(e.code))retry=setTimeout(connect,e.code===4404?20000:Math.min(30000,2000*2**tries++))};
+  lastData=Date.now();
+  s.onopen=()=>{tries=0;live=true;lastData=Date.now();statusLine()};
+  s.onmessage=e=>{lastData=Date.now();let list;try{list=JSON.parse(e.data).messages||[]}catch{return}
+    for(const m of list)try{handle(m)}catch(err){console.warn(err)}}; // bir mesajdaki hata diğerlerini düşürmesin
+  s.onclose=e=>{if(ws!==s)return;live=false;status('🔴 '+(ERR[e.code]||'Koptu '+e.code));toast('Bağlantı: '+(ERR[e.code]||'kod '+e.code));
+    if(![4400,4401,4403].includes(e.code))retry=setTimeout(connect,e.code===4404?20000:e.code===4429?60000:Math.min(30000,2000*2**tries++))};
 }
-function disconnect(){clearTimeout(retry);if(ws){const s=ws;ws=null;s.close()}status('⚪ Bağlı değil')}
+function disconnect(){clearTimeout(retry);live=false;if(ws){const s=ws;ws=null;s.close()}status('⚪ Bağlı değil')}
+/* bağlantı açık görünüp veri gelmiyorsa (uygulama değiştirince iPhone'da olur) yeniden bağlan */
+setInterval(()=>{if(ws&&ws.readyState===1&&Date.now()-lastData>75000){toast('🔄 Sohbet sessiz kaldı, yeniden bağlanılıyor');connect()}},5000);
 
 /* ---- demo ---- */
 let demo;
@@ -1893,7 +3325,11 @@ function dropDemo(){for(const k in scores)if(k.startsWith('demo_'))delete scores
 /* ---- panel ---- */
 let wake;
 async function keepAwake(){try{wake=await navigator.wakeLock?.request('screen')}catch{}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){keepAwake();if(ws&&ws.readyState>1)connect()}});
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'){hiddenAt=Date.now();return}
+  keepAwake();try{ac?.resume()}catch{}
+  // arka planda kalan bağlantı açık görünse de ölmüş olabilir
+  if(ws&&(ws.readyState>1||(hiddenAt&&Date.now()-hiddenAt>4000)))connect()});
 addEventListener('resize',()=>{size();if(G.run&&G.type){G.type==='word'?tiles(!G.play):renderPuzzle()}});
 function load(){$('#iUser').value=cfg.user;$('#iKey').value=cfg.key;$('#iTime').value=cfg.time;$('#iGoal').value=cfg.goal;$('#iSound').checked=cfg.sound;$('#iSafe').checked=cfg.safe;$('#iWords').value=cfg.words;$('#iBan').value=cfg.ban;
   document.body.classList.toggle('safe',cfg.safe)}
@@ -1916,7 +3352,7 @@ function hideSon(){sonT.forEach(clearTimeout);sonT=[];clearInterval(sonFx);$('#s
 function step(u,n){
   const el=(cls,text)=>{const d=document.createElement('div');d.className=cls;if(text!==undefined)d.textContent=text;return d};
   const col=el('s-col s-'+n),av=el('s-av',initial(u.name));
-  if(u.pic){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();i.src=u.pic;av.append(i)}
+  if(u.pic)av.append(photo(u));
   if(n===1)col.append(el('s-crown','👑'));
   col.append(av,el('s-name',u.name),el('s-pts',u.p.toLocaleString('tr')+' puan'),el('s-step',n));
   return col}
