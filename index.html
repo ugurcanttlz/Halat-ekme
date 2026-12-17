@@ -184,13 +184,44 @@ body.m-bulmaca .clues .done,body.m-hazine .clues .done{color:#8a5300}
 #win .ww{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:14px;background:rgba(255,255,255,.12);font-size:22px;font-weight:900}
 #win .wp{font-size:40px;font-weight:900;color:var(--gold);margin-top:8px}
 #win .wx{font-size:13px;font-weight:700;opacity:.85}
+/* gizli bölme: başlığa basılı tutunca açılır */
+.logo{touch-action:none;-webkit-touch-callout:none;padding:4px 0}
+#gizli{position:absolute;left:50%;top:calc(100% + 6px);z-index:24;display:flex;gap:8px;align-items:center;padding:8px;border-radius:18px;background:rgba(10,3,24,.95);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,-8px);transition:opacity .25s,visibility .25s,transform .25s}
+#gizli.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#bEnd{border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(90deg,#d50000,#ff3d81)}
+#bEndX{border:0;border-radius:50%;width:38px;height:38px;font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.14)}
+/* bitiş ekranı: zafer basamağı */
+#son{position:fixed;inset:0;z-index:22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(env(safe-area-inset-top),16px) 14px max(env(safe-area-inset-bottom),16px);text-align:center;background:radial-gradient(circle at 50% 35%,#4a148c,#14062e 62%,#07020f);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#son.show{opacity:1;visibility:visible}
+#son h1{font-size:29px;font-weight:900;color:var(--gold);text-shadow:0 0 22px rgba(255,210,63,.6)}
+#son p{font-size:15px;font-weight:800;line-height:1.4}
+.s-pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:min(100%,380px);min-height:300px}
+.s-col{flex:1;min-width:0;max-width:124px;display:flex;flex-direction:column;align-items:center;gap:5px;animation:sRise .7s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes sRise{from{opacity:0;transform:translateY(60px)}}
+.s-1{--m:#ffd23f;--m2:#c98a00;max-width:146px;flex:1.2;animation-delay:1.6s}
+.s-2{--m:#dfe6f0;--m2:#8793a5;animation-delay:.9s}
+.s-3{--m:#eda56a;--m2:#9c5a28;animation-delay:.3s}
+.s-crown{position:relative;z-index:1;font-size:40px;line-height:1;margin-bottom:-14px}
+.s-av{position:relative;flex:none;width:78px;height:78px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;background:linear-gradient(160deg,#ff3d81,#7b2cff);border:4px solid var(--m)}
+.s-1 .s-av{width:110px;height:110px;font-size:48px;border-width:5px;box-shadow:0 0 32px rgba(255,210,63,.75)}
+.s-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-name{font-size:14px;font-weight:900;line-height:1.2;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s-1 .s-name{font-size:18px}
+.s-pts{font-size:13px;font-weight:900;color:var(--m)}
+.s-step{width:100%;height:72px;padding-top:8px;border-radius:14px 14px 4px 4px;font-size:34px;font-weight:900;color:#241700;background:linear-gradient(180deg,var(--m),var(--m2))}
+.s-2 .s-step{height:104px}
+.s-1 .s-step{height:144px}
+.s-none{align-self:center;font-size:17px;font-weight:800;opacity:.9}
+.s-time{width:min(55%,210px);height:4px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.14)}
+.s-time i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:sTime 30s linear both}
+@keyframes sTime{to{transform:scaleX(0)}}
 </style>
 </head>
 <body class="safe">
 <div id="bg"></div>
 <canvas id="fx"></canvas>
 <div id="app">
-  <header><div class="logo">KELİME ARENA</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="status">⚪ Bağlı değil</div><button id="gear">⚙️</button></div><div id="note"></div></header>
+  <header><div class="logo">KELİME ARENA</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="status">⚪ Bağlı değil</div><button id="gear">⚙️</button></div><div id="note"></div><div id="gizli"><button id="bEnd">🏁 Yayını Bitir</button><button id="bEndX">✕</button></div></header>
   <div id="mode" class="glass"><span id="mname">Hazır</span><span id="msec"></span></div>
   <div id="bar"><i></i></div>
   <div id="card" class="glass"><div id="tag"></div><div id="emo"></div><div id="draw"></div><div id="clue">Başlamak için ⚙️ menüsünü aç</div><div id="puz"></div><div id="hint"></div></div>
@@ -203,8 +234,9 @@ body.m-bulmaca .clues .done,body.m-hazine .clues .done{color:#8a5300}
 <div id="toast"></div>
 <div id="wipe"></div>
 <div id="splash"></div>
+<div id="son"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v6</h2>
+  <h2>⚙️ Yayın Paneli · v7</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
@@ -1867,7 +1899,48 @@ function load(){$('#iUser').value=cfg.user;$('#iKey').value=cfg.key;$('#iTime').
   document.body.classList.toggle('safe',cfg.safe)}
 function save(){Object.assign(cfg,{user:$('#iUser').value,key:$('#iKey').value,time:+$('#iTime').value||60,goal:+$('#iGoal').value||100,sound:$('#iSound').checked,safe:$('#iSafe').checked,words:$('#iWords').value,ban:$('#iBan').value});store.set('cfg',cfg);document.body.classList.toggle('safe',cfg.safe);WORDS=words();meters();board()}
 function go(){save();try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}keepAwake();$('#set').classList.remove('show');if(!G.run){G.run=true;noteAt=Date.now()-32000;nextRound()}}
-function stop(){G.run=G.play=false;G.n++;queue=[];$('#splash').className='';clearWipe();$('#note').classList.remove('show');hideWin();$('#mname').textContent='Durduruldu';$('#msec').textContent=''}
+function stop(){hideSon();closeDrawer();G.run=G.play=false;G.n++;queue=[];$('#splash').className='';clearWipe();$('#note').classList.remove('show');hideWin();$('#mname').textContent='Durduruldu';$('#msec').textContent=''}
+/* ---- gizli bölme: "KELİME ARENA" yazısına 1 sn basılı tut ---- */
+let holdT,drawerT;
+function closeDrawer(){clearTimeout(drawerT);$('#gizli').classList.remove('show')}
+function openDrawer(){closeDrawer();$('#gizli').classList.add('show');drawerT=setTimeout(closeDrawer,5000)}
+const logo=$('.logo'),release=()=>clearTimeout(holdT);
+logo.addEventListener('pointerdown',()=>{release();holdT=setTimeout(openDrawer,900)});
+for(const ev of['pointerup','pointercancel','pointerleave'])logo.addEventListener(ev,release);
+logo.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---- bitiş ekranı: zafer basamağı ---- */
+const SON_SN=30;
+let sonT=[],sonFx;
+function hideSon(){sonT.forEach(clearTimeout);sonT=[];clearInterval(sonFx);$('#son').classList.remove('show')}
+function step(u,n){
+  const el=(cls,text)=>{const d=document.createElement('div');d.className=cls;if(text!==undefined)d.textContent=text;return d};
+  const col=el('s-col s-'+n),av=el('s-av',initial(u.name));
+  if(u.pic){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();i.src=u.pic;av.append(i)}
+  if(n===1)col.append(el('s-crown','👑'));
+  col.append(av,el('s-name',u.name),el('s-pts',u.p.toLocaleString('tr')+' puan'),el('s-step',n));
+  return col}
+function endShow(){
+  stopDemo();disconnect();stop();$('#toast').innerHTML='';
+  const best=Object.entries(scores).filter(([,s])=>s.p>0).sort((a,b)=>b[1].p-a[1].p).slice(0,3).map(([id,s])=>clean({...s,id}));
+  const son=$('#son');
+  son.innerHTML=`<h1>🏆 ZAFER BASAMAĞI</h1><div class="s-pod"></div><p>${best.length?'Tebrikler şampiyonlar!<br>':''}Katılan herkese teşekkürler 💛</p><div class="s-time"><i style="animation-duration:${SON_SN}s"></i></div>`;
+  const pod=son.querySelector('.s-pod');
+  for(const n of[2,1,3])if(best[n-1])pod.append(step(best[n-1],n));
+  if(!best.length)pod.innerHTML='<div class="s-none">Bu kez puan alan olmadı.<br>Bir dahaki yayında görüşürüz!</div>';
+  son.classList.add('show');
+  sonT=[setTimeout(()=>{burst(220);beep([523,659,784,1047,784,1047,1319],'triangle',.16);sonFx=setInterval(()=>burst(60),4000)},1700),
+    setTimeout(()=>{hideSon();ended()},SON_SN*1000)];
+}
+function ended(){
+  theme('kelime');document.body.classList.remove('big');
+  for(const s of['#emo','#draw','#puz','#tiles'])$(s).innerHTML='';
+  $('#tag').textContent='🏁 YAYIN BİTTİ';const c=$('#clue');c.textContent='Katılan herkese teşekkürler 💛';c.style.fontSize='20px';
+  $('#hint').className='off';$('#mname').textContent='Yayın bitti';$('#msec').textContent='';$('#bar i').style.transform='scaleX(0)';
+}
+$('#bEnd').onclick=endShow;
+$('#bEndX').onclick=closeDrawer;
+
 $('#gear').onclick=()=>$('#set').classList.add('show');
 $('#bClose').onclick=()=>{save();$('#set').classList.remove('show')};
 $('#bConnect').onclick=()=>{save();if(!cfg.user.trim()||!cfg.key.trim())return alert('Kullanıcı adı ve API anahtarı gerekli');stopDemo();
