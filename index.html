@@ -32,7 +32,13 @@ header{position:relative;display:flex;align-items:center;justify-content:space-b
 .pill{font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.4);white-space:nowrap}
 .pill.sayac{display:flex;flex-direction:column;padding:2px 10px;border-radius:12px;font-size:11px;line-height:1.25;border:1.5px solid rgba(0,230,118,.7)}
 .sayac b{color:var(--gold);font-size:12px}
-#gear{border:0;background:rgba(0,0,0,.4);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px}
+#gear,#bGift{border:0;background:rgba(0,0,0,.4);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px}
+#bWarn{display:none;border:0;width:32px;height:32px;padding:0;border-radius:10px;background:#b00020;color:#fff;font-size:13px;line-height:1;flex-direction:column;align-items:center;justify-content:center}
+#bWarn small{font-size:8.5px;font-weight:900;letter-spacing:0}
+#bWarn.show{display:flex}
+.logo{white-space:nowrap}
+body.warn .logo{font-size:17px}
+body.warn header>div{gap:4px!important}
 #mode{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px;font-weight:800;font-size:13px;flex:none;white-space:nowrap}
 #msec{color:var(--gold)}
 #bar{height:10px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden;flex:none}
@@ -59,6 +65,7 @@ body.m-cizim #bottom{flex-basis:clamp(116px,17vh,150px)}
 .pen{fill:var(--gold);stroke:#fff;stroke-width:1}
 #hint{flex:none;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:12px;border:2px dashed rgba(255,255,255,.4);max-width:100%;line-height:1.35}
 #hint.open{border:2px solid var(--gold);background:rgba(255,210,63,.18);animation:zoom .4s}
+#hint.open.flash{border-color:#00e5ff;background:rgba(0,229,255,.2)}
 #hint.off,#hint:empty{display:none}
 #tiles{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 12px;flex:none;min-height:50px}
 .wd{display:flex;gap:4px}
@@ -83,16 +90,19 @@ body.m-cizim #bottom{flex-basis:clamp(116px,17vh,150px)}
 .f5{background:#00897b!important}.f6{background:#c62828!important}.f0{background:#ff3d81!important}.f1{background:#00a86b!important}.f2{background:#ff8f00!important}.f3{background:#2979ff!important}.f4{background:#aa00ff!important}
 .wc.miss{background:rgba(255,255,255,.55);color:#2a0a52}
 @media (max-height:700px){#emo{font-size:52px}#emo.tema{font-size:28px}}
-#gifts{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:4px;flex:none}
+#gifts{display:none;position:absolute;left:6px;right:6px;bottom:max(env(safe-area-inset-bottom),8px);z-index:6;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:4px;padding:5px;border-radius:20px;background:#200a3d;border:2px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#gifts.show{display:grid;animation:zoom .35s}
+#gifts .g b{width:28px;height:28px}
 body.big #gifts{grid-template-rows:repeat(3,auto)}
 #gifts h5{grid-column:1/-1;grid-row:1;font-size:11.5px;letter-spacing:.8px;text-align:center;font-weight:900}
 body.big #gifts h5{display:none}
-.g{display:flex;align-items:center;gap:6px;padding:4px 5px;line-height:1.3;white-space:nowrap}
+.g{display:flex;align-items:center;gap:6px;padding:2px 5px;line-height:1.3;white-space:nowrap}
 body.big .g{padding:2px 5px}
-.g b{flex:none;width:66px;text-align:center;font-size:12px;background:var(--gold);color:#2a1500;border-radius:99px;padding:1px 0}
+.g b{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;background:radial-gradient(circle at 35% 30%,#fff 10%,var(--gold));border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+    body.big .g b{width:26px;height:26px;font-size:16px}
 .g i{flex:none;font-style:normal;font-size:13px;font-weight:900;opacity:.75}
 .g span{font-size:14px;font-weight:900}
-.g.glass{border-radius:13px;border:2px solid rgba(255,255,255,.3)}
+.g.glass{border-radius:99px;border:2px solid rgba(255,210,63,.6)}
 .g.pulse{animation:pulse 1.1s}
 @keyframes pulse{40%{transform:scale(1.07);border-color:var(--gold);box-shadow:0 0 18px var(--gold)}}
 .g.hit{animation:hit .7s}
@@ -109,7 +119,7 @@ h3{font-size:10.5px;letter-spacing:1px;opacity:.75;margin-bottom:5px}
 @keyframes in{from{opacity:0;transform:translateX(-14px)}}
 #toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 4px);z-index:25;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .tm{padding:9px 14px;border-radius:16px;font-weight:800;font-size:13.5px;background:linear-gradient(90deg,var(--b),var(--a));box-shadow:0 6px 24px rgba(0,0,0,.45);animation:pop 3s forwards}
-.tm.gift{white-space:pre-line;font-size:16px;line-height:1.3;text-align:center;border:2px solid var(--gold)}
+.tm.gift{white-space:pre-line;font-size:15px;padding:8px 10px;line-height:1.3;text-align:center;border:2px solid var(--gold)}
 @keyframes pop{0%{opacity:0;transform:translateX(-110%)}10%{opacity:1;transform:translateX(3%)}15%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
 #splash{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #splash.show{display:flex}
@@ -200,6 +210,69 @@ body.m-bulmaca .clues .done,body.m-hazine .clues .done{color:#8a5300}
 #win .wx{font-size:13px;font-weight:700;opacity:.85}
 /* gizli bölme: başlığa basılı tutunca açılır */
 .logo{touch-action:none;-webkit-touch-callout:none;padding:4px 0}
+/* ---- zafer turu: her 5.000 puanda 30 saniyelik kutlama ---- */
+.row.lider{margin:0 -4px 4px;padding:3px 4px;width:calc(100% + 8px);border-radius:10px;background:linear-gradient(90deg,rgba(255,210,63,.42),rgba(255,210,63,.08));color:var(--gold);font-weight:900}
+.row.lider img,.row.lider .av{box-shadow:0 0 0 2px var(--gold)}
+#mola{position:fixed;inset:0;z-index:17;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.4vh,13px);padding:max(env(safe-area-inset-top),14px) 14px max(env(safe-area-inset-bottom),12px);text-align:center;color:#ffe6a3;background:radial-gradient(circle at 50% 36%,#45107e 0%,#1b0636 34%,#08030f 68%,#000 100%);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#mola.show{opacity:1;visibility:visible}
+body.safe #mola{padding-top:calc(env(safe-area-inset-top) + 40px)}
+#mola>*{position:relative;z-index:1;flex:none}
+#mola .m-isik{position:absolute;z-index:0;left:50%;top:36%;width:150vh;height:150vh;border-radius:50%;background:repeating-conic-gradient(rgba(255,204,74,.17) 0 5deg,transparent 5deg 12deg,rgba(150,66,255,.3) 12deg 18deg,transparent 18deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 8%,transparent 76%);mask-image:radial-gradient(closest-side,#000 8%,transparent 76%);transform:translate(-50%,-50%);animation:mDon 30s linear infinite}
+@keyframes mDon{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.m-rozet{font-size:13px;font-weight:900;letter-spacing:1px;padding:6px 16px;border-radius:99px;color:#ffd96b;border:2px solid #d9a520;background:#000;box-shadow:0 0 18px rgba(255,200,60,.35)}
+#mola h2{font-size:clamp(32px,10.5vw,44px);font-weight:900;letter-spacing:3px;line-height:1.1;background:linear-gradient(110deg,#b8860b 15%,#ffd451 35%,#fffbe0 50%,#ffd451 65%,#b8860b 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 14px rgba(255,190,40,.35));animation:mIsilti 2.8s linear infinite}
+@keyframes mIsilti{from{background-position:120% 0}to{background-position:-100% 0}}
+.m-kral{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.m-tac{width:clamp(92px,15vh,130px);position:relative;z-index:2;margin-bottom:-13px;filter:drop-shadow(0 0 12px rgba(255,200,40,.95));animation:mTac .9s .35s cubic-bezier(.2,1.5,.4,1) both,mSuz 2.4s 1.3s ease-in-out infinite}
+@keyframes mTac{from{transform:translateY(-160px) rotate(-30deg) scale(1.7);opacity:0}}
+@keyframes mSuz{50%{transform:translateY(-5px) rotate(3deg)}}
+.m-cerceve{position:relative}
+.m-av{position:relative;flex:none;width:clamp(104px,18vh,152px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;color:#ffd96b;background:linear-gradient(160deg,#7b2cff,#14032b);border:6px solid #f2c14e;animation:mParla 1.3s ease-in-out infinite alternate}
+@keyframes mParla{from{box-shadow:0 0 0 5px rgba(140,60,255,.35),0 0 26px rgba(255,205,70,.55)}to{box-shadow:0 0 0 11px rgba(140,60,255,.45),0 0 58px rgba(255,205,70,.9)}}
+.m-cerceve b{position:absolute;font-size:24px;animation:mYildiz 1.6s ease-in-out infinite}
+.m-cerceve b:nth-of-type(1){left:-38px;top:12%}
+.m-cerceve b:nth-of-type(2){right:-40px;top:30%;animation-delay:.5s}
+.m-cerceve b:nth-of-type(3){left:-28px;bottom:6%;animation-delay:.9s}
+.m-cerceve b:nth-of-type(4){right:-24px;bottom:-2%;animation-delay:1.2s}
+@keyframes mYildiz{0%,100%{transform:scale(.4);opacity:.25}50%{transform:scale(1.15);opacity:1}}
+.m-ad{margin-top:12px;font-size:clamp(23px,7vw,31px);font-weight:900;line-height:1.15;color:#ffd96b;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 9px rgba(255,190,40,.5));max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m-puan{font-size:clamp(19px,5.6vw,24px);font-weight:900;color:#fff2c4}
+.m-iki{display:flex;justify-content:center;gap:10px;width:min(100%,360px)}
+.m-kisi{--m:#d8d3e6;flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px;border-radius:16px;background:linear-gradient(160deg,rgba(104,36,184,.55),rgba(8,3,16,.92));border:1.5px solid #c99a2e;text-align:left;animation:sRise .7s .8s cubic-bezier(.2,1.3,.4,1) both}
+.m-kisi.m-3{--m:#dc9556;animation-delay:1s}
+.m-kisi .m-kav{position:relative;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#ffd96b;background:linear-gradient(160deg,#7b2cff,#14032b);border:3px solid var(--m)}
+.m-av img,.m-kav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-kisi div:last-child{min-width:0;font-size:12.5px;font-weight:900;line-height:1.3}
+.m-kisi span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.m-kisi em{display:block;font-style:normal;color:#fff2c4}
+.m-liste{width:min(100%,360px);font-size:13.5px;font-weight:800;animation:sRise .7s 1.2s both}
+.m-liste div{display:flex;gap:8px;padding:4px 12px;border-radius:10px;background:rgba(74,22,132,.38);border:1px solid rgba(217,165,32,.35);margin-top:4px}
+.m-liste span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-tesekkur{font-size:14px;font-weight:800;line-height:1.4;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m-bar{width:210px;height:5px;border-radius:5px;overflow:hidden;background:rgba(150,66,255,.35);margin:0 auto}
+.m-bar i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffe289);transform-origin:left;transition:transform .25s linear}
+.m-sure{font-size:12px;font-weight:800;color:#cdb6f5;margin-top:5px}
+.m-dugme{display:flex;justify-content:center;gap:8px;margin-top:7px}
+#bDevam{border:1.5px solid #c99a2e;border-radius:99px;padding:7px 18px;font-size:12.5px;font-weight:900;color:#ffd96b;background:#000}
+#bSev{border:0;border-radius:99px;padding:7px 18px;font-size:12.5px;font-weight:900;color:#241700;background:linear-gradient(90deg,#ffd23f,#ffab00)}
+/* zafer turuna özel destek hediyeleri: açıkken sıralamanın yerini alır, 1. ve tacı ekranda kalır */
+.m-destek{display:none;width:min(100%,360px);padding:10px 8px 9px;border-radius:22px;border:2px solid #d9a520;background:radial-gradient(circle at 50% 0,#4f148c 0%,#17032f 56%,#000 100%);box-shadow:0 0 26px rgba(255,200,60,.5)}
+#mola.destekli .m-destek{display:block;animation:zoom .35s}
+#mola.destekli .m-iki,#mola.destekli .m-liste,#mola.destekli .m-tesekkur{display:none}
+.m-destek h5{font-size:17px;font-weight:900;letter-spacing:2.5px;background:linear-gradient(180deg,#fff8cf 15%,#ffd23f 55%,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d-uc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px;margin:8px 0 7px}
+.d-uc.fest{grid-template-columns:1fr 1.35fr 1fr;grid-auto-flow:row}
+.d-bir.one{border:2px solid #ffd451;box-shadow:0 0 14px rgba(255,200,60,.7)}
+.d-bir b img{display:block;width:1.2em;height:1.2em;object-fit:contain;margin:0 auto}
+.d-bir{min-width:0;padding:9px 2px 8px;border-radius:16px;border:1.5px solid #c99a2e;background:linear-gradient(160deg,rgba(123,44,255,.5),rgba(6,2,12,.9))}
+.d-bir b{display:block;font-size:40px;line-height:1.2;filter:drop-shadow(0 0 9px rgba(255,205,70,.75));animation:dAt 1.3s ease-in-out infinite}
+.d-bir:nth-child(2) b{animation-delay:.2s}
+.d-bir:nth-child(3) b{animation-delay:.4s}
+.d-bir span{display:block;font-size:13.5px;font-weight:900;color:#ffd96b;white-space:nowrap}
+@keyframes dAt{0%,100%{transform:scale(1)}30%{transform:scale(1.17)}}
+.m-destek p{font-size:11.5px;font-weight:800;color:#d8c4ff}
+@media (max-height:700px){.m-destek{padding:7px 6px 6px}.m-destek h5{font-size:14px}.d-uc{margin:5px 0}.d-bir{padding:4px 2px 5px}.d-bir b{font-size:31px}.m-destek p{font-size:10.5px}}
+#bMola{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:900;color:#241700;background:linear-gradient(90deg,#ffd23f,#ffab00)}
 #gizli{position:absolute;left:50%;top:calc(100% + 6px);z-index:24;display:flex;gap:8px;align-items:center;padding:8px;border-radius:18px;background:rgba(10,3,24,.95);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,-8px);transition:opacity .25s,visibility .25s,transform .25s}
 #gizli.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #bEnd{border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(90deg,#d50000,#ff3d81)}
@@ -243,7 +316,7 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
 <div id="bg"></div><div id="fade"></div>
 <canvas id="fx"></canvas>
 <div id="app">
-  <header><div class="logo">KELİME ARENA</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="status">⚪ Bağlı değil</div><button id="gear">⚙️</button></div><div id="note"></div><div id="gizli"><button id="bEnd">🏁 Yayını Bitir</button><button id="bEndX">✕</button></div></header>
+  <header><div class="logo">KELİME ARENA</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="status">⚪ Bağlı değil</div><button id="bWarn"></button><button id="bGift">🎁</button><button id="gear">⚙️</button></div><div id="note"></div><div id="gizli"><button id="bMola">👑 Zafer turu</button><button id="bEnd">🏁 Yayını Bitir</button><button id="bEndX">✕</button></div></header>
   <div id="mode" class="glass"><span id="mname">Hazır</span><span id="msec"></span></div>
   <div id="bar"><i></i></div>
   <div id="card" class="glass"><div id="tag"></div><div id="emo"></div><div id="draw"></div><div id="clue">Başlamak için ⚙️ menüsünü aç</div><div id="puz"></div><div id="hint"></div></div>
@@ -256,14 +329,18 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
 <div id="wipe"></div>
 <div id="splash"></div>
 <div id="son"></div>
+<div id="mola"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v15</h2>
+  <h2>⚙️ Yayın Paneli · v16</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
+  <div class="note">🎙️ Yayında mikrofonun açık olsun, yazanlarla konuş ve oyunu sahipsiz bırakma. TikTok otomatik ve etkileşimsiz hediye istemeyi kısıtlıyor. Hediye tablosu yalnızca 🎁 düğmesine basınca 20 saniye görünür.</div>
   <button class="btn" id="bConnect">🔌 Bağlan ve Başlat</button>
   <div class="two"><button class="btn s" id="bDemo">🤖 Demo modu</button><button class="btn s" id="bStop">⏹ Durdur</button></div>
   <div class="two"><button class="btn s" id="bSkip">⏭ Turu geç</button><button class="btn s" id="bReset">🗑 Skorları sıfırla</button></div>
+  <div class="two"><button class="btn s" id="bFest">🖼️ LIVE Fest resmi seç</button><button class="btn s" id="bFestSil">Resmi kaldır</button></div>
+  <input type="file" id="iFest" accept="image/*" hidden>
   <label>Tur süresi (saniye)</label><input id="iTime" type="number" inputmode="numeric">
   <label><input type="checkbox" id="iSound"> Ses efektleri</label>
   <label><input type="checkbox" id="iSafe"> TikTok üst çubuğu için boşluk bırak</label>
@@ -3156,6 +3233,12 @@ const $=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms))
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ka_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ka_'+k,JSON.stringify(v))}catch{}}};
 const cfg=Object.assign({user:'happyreelsi',key:'',time:60,sound:true,safe:true,words:'',goal:100,ban:''},store.get('cfg',{}));
 let scores=store.get('scores',{}), used=new Set(store.get('used',[]));
+/* lider her 5.000 puanı geçtiğinde (5, 10, 15, 20 bin…) tur bitince zafer turu gelir */
+const MOLA_ADIM=5000,MOLA_SN=30;
+const enYuksek=()=>Object.values(scores).reduce((m,x)=>Math.max(m,+x.p||0),0);
+let molaHedef=0;
+const molaKur=()=>{molaHedef=(Math.floor(enYuksek()/MOLA_ADIM)+1)*MOLA_ADIM};
+molaKur();
 
 const rnd=n=>Math.random()*n|0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3166,10 +3249,436 @@ const key=s=>fold(s).replace(/ +/g,'');
 const up=s=>s.toLocaleUpperCase('tr');
 const lines=s=>s.split('\n').filter(l=>l.trim());
 
+/* ---- zor sorular (önce bunlardan sorulur) ---- */
+const Z_KELIME=`
+usturlap|Eski gök ölçüm aleti|Denizcilerin ve gökbilimcilerin yıldızların yüksekliğini ölçtüğü tarihî alet|🔭
+sekstant|Denizcinin açı ölçeri|Güneş ya da yıldızın ufuktan yüksekliğini ölçerek konum bulmaya yarayan alet|⛵
+diyapazon|Akort çatalı|Vurulunca belli bir notayı veren, çatal biçimli küçük metal|🎵
+metronom|Müzikte tempo aleti|Düzenli tıklamalarla müzisyenin ritmi tutturmasını sağlar|⏱️
+divit|Hokkalı eski yazı takımı|Kamış kalemlerle hokkanın bir arada durduğu, eskiden bele takılan takım|🖋️
+hokka|Mürekkep kabı|Kalemin batırıldığı, içine mürekkep konan küçük kap|⚫
+rahle|Alçak kitap sehpası|Yerde otururken üzerine kitap açılıp okunan, katlanır tahta sehpa|📖
+gergef|Nakış çerçevesi|Nakış işlenecek kumaşın gergin tutulduğu ahşap çerçeve|🪡
+kirmen|Elde yün eğirme aleti|Döndürülerek yün ya da pamuğu ipliğe çeviren küçük ahşap alet|🧶
+yayık|Tereyağı çıkarma kabı|Yoğurdun ya da kaymağın çalkalanıp yağının ayrıldığı kap|🧈
+imbik|Damıtma aracı|Gül suyu gibi sıvıları buharlaştırıp yoğunlaştırarak süzen araç|⚗️
+körük|Ateşi harlayan alet|Sıkıldıkça hava üfleyip demirci ocağını canlandıran deri alet|🔥
+örs|Demircinin tezgâhı|Kızgın demirin üzerinde çekiçle dövüldüğü ağır demir kütle|🔨
+ibrik|Emzikli su kabı|El yıkamak ve su dökmek için kullanılan, ince ağızlı kulplu kap|🫗
+buhurdan|Tütsü yakılan kap|İçinde günlük ve öd ağacı gibi güzel kokuların tüttürüldüğü kap|💨
+tezhip|Altınla kitap süsleme|El yazması sayfaları yaldız ve boyayla bezeme sanatı|✨
+sedef|Midye içindeki parlak tabaka|Ahşap eşyalara kakılan, yanardöner inci gibi madde|🐚
+obsidyen|Volkanik cam|Lavın hızla soğumasıyla oluşan, eskiden kesici alet yapılan siyah taş|🌋
+obruk|Aniden oluşan dev çukur|Yer altı boşluğu çökünce açılan dik kenarlı çukur, Konya'da sık görülür|🕳️
+menderes|Akarsu kıvrımı|Ovada ağır ağır akan ırmağın çizdiği S biçimli büklüm|〰️
+muson|Mevsimlik yağış rüzgârı|Güney Asya'ya yazın bol yağmur getiren, mevsime göre yön değiştiren rüzgâr|🌧️
+ekinoks|Gece gündüz eşitliği|Martta ve eylülde yaşanan, gün ile gecenin neredeyse eşit olduğu an|🌗
+gelgit|Suların yükselip alçalması|Ay'ın çekimiyle deniz seviyesinin gün içinde düzenli değişmesi|🌙
+atol|Halka biçimli mercan adası|Ortasında sığ bir göl bulunan, mercanların oluşturduğu ada|🏝️
+savan|Seyrek ağaçlı tropik otlak|Uzun otları, aslanları ve zürafalarıyla bilinen geniş düzlük|🦒
+tundra|Kutup yakını donmuş ova|Alt toprağı hep donuk, yalnız yosun ve likenin yetiştiği bölge|🥶
+tayga|Kuzeyin iğne yapraklı ormanı|Sibirya'dan Kanada'ya uzanan dünyanın en geniş orman kuşağı|🌲
+liken|Mantar ile alg ortaklığı|Kayalara ve gövdelere yapışarak yaşayan, iki canlının birliği|🪨
+semender|Kuyruklu kurbağa akrabası|Kopan kuyruğunu, hatta bacağını yeniden çıkarabilen nemli derili hayvan|🦎
+ornitorenk|Yumurtlayan memeli|Ördek gagalı, perdeli ayaklı, Avustralya'da yaşayan şaşırtıcı hayvan|🥚
+armadillo|Zırhlı memeli|Sırtı kemikli plakalarla kaplı, Amerika kıtasına özgü hayvan|🛡️
+pangolin|Pullu karınca yiyen|Vücudu sert pullarla kaplı, tehlikede top gibi kıvrılan memeli|🐜
+okapi|Zürafanın orman akrabası|Bacakları zebra gibi çizgili, Kongo ormanlarında yaşayan hayvan|🌳
+lemur|Madagaskar primatı|Uzun halkalı kuyruğu ve iri gözleriyle bilinen ağaç sakini|👀
+hünnap|Elma tadında küçük meyve|Olgunlaşınca kahverengi olan, kurusu hurmaya benzeyen meyve|🍒
+iğde|Unlu güz meyvesi|Gümüşi yapraklı ağacının sarı çiçekleri mis gibi kokar|🍂
+alıç|Yabani dağ meyvesi|Dikenli ağaçta yetişen, sirkesi de yapılan minik kırmızı ya da sarı meyve|🔴
+sumak|Ekşi kırmızı baharat|Soğan salatasına serpilen mor-kırmızı renkli ekşi toz|🧅
+zerde|Safranlı düğün tatlısı|Pirinç, şeker ve safranla yapılan sarı renkli geleneksel tatlı|🍮
+keşkek|Düğün yemeği|Dövme buğdayla etin uzun süre pişirilip tokmakla dövülmesiyle yapılır|🍲
+cezerye|Havuçlu Mersin tatlısı|Havuç ve fıstıkla yapılıp hindistan cevizine bulanan tatlı|🥕
+pestil|Yaprak yaprak meyve kurusu|Meyve püresinin ince serilip güneşte kurutulmasıyla yapılır|🍇
+serap|Çölde aldatıcı görüntü|Sıcak havada ışığın kırılmasıyla uzakta su varmış gibi görünmesi|🏜️
+yakamoz|Denizde gece parıltısı|Küçük canlıların su hareketlenince ışık saçmasıyla oluşur|✨
+poyraz|Kuzeydoğu rüzgârı|Yazın serinlik, kışın sert soğuk getiren, denizcilerin iyi bildiği rüzgâr|🧭
+lodos|Güneybatı rüzgârı|Ilık eser, denizi kabartır, vapur seferlerini aksatır|🌬️
+karayel|Kuzeybatı rüzgârı|Kışın sert ve soğuk esip yağış ve kar getiren rüzgâr|🌨️
+keşişleme|Güneydoğu rüzgârı|Denizci dilinde güneydoğudan esen sıcak rüzgâra verilen ad|🌡️
+vesvese|Kuruntu, yersiz kuşku|İnsanın içini kemiren, bir türlü kurtulamadığı asılsız düşünce|😟
+tevazu|Alçak gönüllülük|Başarılarıyla böbürlenmeyen insanın gösterdiği erdem|🙏
+feraset|Çabuk ve doğru kavrayış|Bir durumun iç yüzünü hemen sezen insanda olduğu söylenen yetenek|🧠
+basiret|Uzağı görme yeteneği|Olacakları önceden kestirip ona göre davranma gücü|🔮
+müşkülpesent|Zor beğenen|Hiçbir şeyi kolay kolay beğenmeyen, titiz ve seçici kimse|🧐
+kadirşinas|Değer bilen|İyiliği ve emeği unutmayıp hakkını veren kimse|🌟
+gıpta|Kıskanmadan imrenme|Başkasındaki güzelliği, ona zarar istemeden kendinde de olsun diye istemek|😌
+itidal|Ölçülü davranma|Aşırıya kaçmadan, soğukkanlı ve dengeli olma hali|⚖️
+tecessüs|Aşırı merak|Gizli şeyleri öğrenme isteği, her şeyi kurcalama merakı|🔍
+mütebessim|Güleç, gülümseyen|Yüzünden hafif bir gülümseme hiç eksik olmayan|🙂
+meşakkat|Zahmet, sıkıntı|Bir işi yaparken çekilen ağır güçlük ve yorgunluk|🥵
+müsrif|Savurgan|Parasını ve elindekini gereksiz yere harcayan kimse|💸
+münzevi|Yalnız yaşayan|İnsanlardan el etek çekip bir köşede tek başına ömür süren|🏚️
+mütereddit|Kararsız|Bir türlü karar veremeyip iki arada kalan kimse|🤔
+serzeniş|Sitem|Kırgınlığı belli eden, yakınma dolu söz|🗯️
+teveccüh|Yakın ilgi, beğeni|Birine gösterilen sevgi dolu yöneliş|💐
+tahayyül|Hayal etme|Olmayan bir şeyi zihinde canlandırma|💭
+muamma|Çözülemeyen sır|Anlaşılması güç, bilmece gibi karışık durum|❓
+nüktedan|İnce espri yapan|Sözün arasına zekice şakalar sıkıştırmayı bilen kimse|🎭
+belagat|Güzel ve etkili söz sanatı|Dinleyeni büyüleyen, yerinde ve kusursuz konuşma|🎤
+kevgir|Delikli mutfak kepçesi|Haşlanan yiyeceği sudan süzüp almaya yarayan delikli araç|🥄
+maşrapa|Kulplu metal su kabı|Küpten su alıp içmek ya da dökünmek için kullanılan küçük kap|🚿
+bakraç|Kulplu küçük kova|Süt ve yoğurt taşımakta kullanılan bakır kova|🥛
+cumba|Dışarı taşan pencereli çıkma|Eski Türk evlerinde sokağa doğru uzanan, kafesli oda çıkıntısı|🏘️
+şadırvan|Avludaki fıskiyeli çeşme|Cami avlusunda çevresine oturulup abdest alınan musluklu yapı|⛲
+imaret|Hayır aşevi|Osmanlı'da yoksullara ve yolculara ücretsiz yemek dağıtılan yer|🍲
+sebil|Hayrat su dağıtma yeri|Gelip geçene parasız su ya da şerbet verilen süslü küçük yapı|🚰
+köstek|Cep saati zinciri|Yeleğin cebindeki saati düğmeye bağlayan zincir|⌚
+enfiye|Buruna çekilen toz|Eskiden süslü kutularda taşınan, hapşırtan tütün tozu|🤧
+çıkrık|İplik saran el dolabı|Kolu çevrilerek yün ve pamuğu ipliğe saran tekerlekli alet|🧵
+dibek|Büyük taş havan|İçinde kahve ya da buğday dövülen oyuk taş|🪨
+düven|Harman kızağı|Altı çakmak taşlı tahtayla ekin saplarını ezip taneyi ayırırdı|🌾
+tırpan|Uzun saplı ot biçici|Ayakta durup savurarak ot ve ekin biçmeye yarayan eğri bıçak|🌿
+nalbant|Atların ayakkabıcısı|Hayvanların toynağına demir çakan usta|🐎
+kalaycı|Bakır kap parlatan usta|Tencerelerin içini gümüş gibi bir kaplamayla yenileyen zanaatkâr|🍯
+hallaç|Pamuk atan usta|Yay ve tokmakla sıkışmış yün ile pamuğu kabartan kimse|☁️
+çerçi|Köy köy gezen satıcı|İğneden ipliğe ufak tefek eşyayı dolaşarak satan kimse|🧳
+tellal|Bağırarak duyuran kişi|Gazete yokken haberleri sokak sokak seslenerek ileten görevli|📢
+sarraf|Altın alıp satan|Kıymetli madenin hasını sahtesinden ayırmayı bilen esnaf|💰
+müneccim|Yıldızlardan fal bakan|Saraylarda gökyüzüne bakıp uğurlu saati söyleyen kimse|🌠
+meltem|Yazın denizden esen serinlik|Gündüz denizden karaya, gece karadan denize esen hafif rüzgâr|🏖️
+heyelan|Toprak kayması|Yamaçtaki toprağın yağışlarla birlikte aşağı göçmesi|⛰️
+kıstak|İki karayı bağlayan dar geçit|İki yanı deniz olan, yarımadayı ana karaya bağlayan ince şerit|🗺️
+kaldera|Çökmüş dev volkan ağzı|Patlama sonrası tepenin göçmesiyle oluşan çok geniş çukur|🌋
+gayzer|Aralıklarla fışkıran sıcak su|Yer altında kaynayan suyun buharla birlikte göğe püskürmesi|♨️
+travertin|Pamukkale'nin beyaz taşı|Kireçli sıcak suların bıraktığı tortunun basamaklar oluşturması|🤍
+endemik|Yalnız bir yöreye özgü|Dünyada tek bir bölgede yetişen bitki ya da yaşayan hayvan için kullanılır|📍
+mahlep|Kiraz akrabasından baharat|Yabani bir kirazın çekirdek içinden elde edilip çöreklere katılır|🥐
+çemen|Pastırmanın kaplaması|Sarımsaklı, kırmızı biberli, keskin kokulu macun|🧄
+isot|Urfa'nın koyu renkli biberi|Güneşte kurutulup terletilerek morumsu siyaha dönen acı pul|🌶️
+ahlat|Yabani armut|Kurak yamaçlarda kendiliğinden biten, küçük ve buruk armut|🍐
+gilaburu|Kayseri'nin ekşi meyvesi|Küçük kırmızı taneleri suda bekletilip şerbeti yapılır|🧃
+tefekkür|Derin düşünme|Bir konu üzerinde uzun uzun kafa yorma hali|🧘
+metanet|Acıya karşı dayanıklılık|Zor anda dağılmadan, sağlam ve serinkanlı durabilme|🪨
+sebat|Yılmadan sürdürme|Başladığı işten güçlük çıksa da vazgeçmeme kararlılığı|🐜
+vuslat|Sevgiliye kavuşma|Uzun ayrılığın ardından özlenene ulaşma anı|💞
+hicran|Ayrılık acısı|Sevilenden uzak kalmanın içte bıraktığı sızı|💔
+mübalağa|Abartma sanatı|Bir şeyi olduğundan çok büyük ya da küçük göstererek anlatma|🎈
+mersiye|Ağıt şiiri|Ölen birinin ardından duyulan üzüntüyü anlatan divan şiiri|📜
+tamah|Aç gözlülük|Elindekiyle yetinmeyip hep daha fazlasını isteme huyu|🤑
+riya|İki yüzlülük, gösteriş|İçinden gelmediği halde iyi görünmek için öyle davranma|🎭
+diğerkâm|Başkalarını düşünen|Kendi çıkarından önce başkasının iyiliğini gözeten kimse|🤲
+aşikâr|Apaçık, ortada olan|Saklısı gizlisi olmayan, herkesin görebildiği|👁️
+müphem|Belirsiz|Ne demek istediği tam anlaşılamayan, kapalı ve bulanık|🌫️
+nadide|Az bulunur, değerli|Eşine kolay rastlanmayan, özenle saklanacak güzellikte|💎
+kalender|Gösterişsiz, gönlü geniş|Yiyeceğine giyeceğine aldırmayan, rahat ve alçak gönüllü kimse|😌
+muzip|Şakacı, takılmayı seven|Arkadaşlarına zararsız oyunlar oynamaktan hoşlanan kimse|😜
+meftun|Tutkun, hayran|Bir güzelliğe ya da kişiye gönlünü büsbütün kaptırmış|😍
+higrometre|Nem ölçer|Havadaki su buharı oranını gösteren alet|💧
+anemometre|Rüzgâr hızı ölçer|Dönen kepçeleriyle yelin ne kadar hızlı estiğini gösteren alet|🌪️
+altimetre|Yükseklik ölçer|Uçakta ve dağcılıkta deniz seviyesinden ne kadar yukarıda olunduğunu gösterir|✈️
+kumpas|Hassas çap ölçer|Sürgülü çeneleriyle iç ve dış ölçüleri milimetreden ince okutan alet|📏
+gönye|Dik açı aracı|Marangozun ve öğrencinin köşenin tam dik olup olmadığını baktığı alet|📐
+mors|Uzun dişli kutup hayvanı|Kalın derili, bıyıklı, iki fildişi dişiyle buzlara tutunan memeli|🧊
+ibibik|Taçlı kuş, hüthüt|Başındaki yelpaze gibi tepeliği ve uzun gagasıyla bilinen kuş|🐦
+sülün|Uzun kuyruklu süslü kuş|Erkeğinin renkleri göz alan, tavuk büyüklüğünde av kuşu|🪶
+albatros|Dev kanatlı deniz kuşu|Kanat açıklığı üç metreyi aşabilen, saatlerce süzülen okyanus kuşu|🌊
+yusufçuk|Su kenarının dört kanatlısı|İri gözlü, ince uzun gövdeli, havada asılı kalabilen böcek|🪰
+vatoz|Yassı kıkırdaklı balık|Kanat çırpar gibi yüzen, kuyruğunda iğnesi olabilen dip balığı|🐟
+telkâri|İnce gümüş tel sanatı|Mardin'in tel tel bükülerek işlenen zarif takı işçiliği|💍
+kündekâri|Çivisiz ahşap geçme sanatı|Küçük tahta parçaların tutkalsız birbirine geçirilmesiyle yapılır|🚪
+kudüm|Mevlevi müziğinin çift davulu|Tasavvuf musikisinde iki küçük davuldan oluşan vurmalı çalgı|🥁
+rebap|Eski yaylı çalgı|Gövdesi çoğu kez hindistan cevizinden yapılan, dize dayanarak çalınır|🎻
+santur|Çekiçle çalınan telli çalgı|İki küçük tokmakla tellerine vurularak seslendirilen yamuk kutu|🎶`;
+const Z_ZORSORU=`
+Bir sayının yarısı ile çeyreğinin toplamı 36 ise bu sayı kaçtır?|48/kırk sekiz|Dörtte üçü 36|➗
+Ardışık üç tam sayının toplamı 72 ise en büyüğü kaçtır?|25/yirmi beş|23, 24, 25|🔢
+12 işçi bir işi 10 günde bitiriyorsa aynı hızda 15 işçi kaç günde bitirir?|8/sekiz|Toplam 120 işçi günü|👷
+Bir sayıyı 4 ile çarpıp 6 çıkarınca 50 ediyorsa bu sayı kaçtır?|14/on dört|56 bölü 4|🧮
+1, 8, 27, 64 diye giden dizide sıradaki sayı hangisidir?|125/yüz yirmi beş|Sayıların küpleri|🔢
+1, 2, 6, 24, 120 diye giden dizide sıradaki sayı hangisidir?|720/yedi yüz yirmi|Sırayla 2, 3, 4, 5, 6 ile çarpılır|🔢
+100 sayısından 5 sayısını kaç kez çıkarabilirsiniz?|1/bir|Sonraki çıkarma 95'ten yapılır|➖
+Rakamları toplamı 11 olan ve rakamları yer değiştirince 9 büyüyen iki basamaklı sayı kaçtır?|56/elli altı|65 eksi 56 eder 9|🔢
+Yarın perşembe ise evvelki gün hangi gündü?|pazartesi|Bugün çarşamba|📆
+Bugün pazartesiyse tam 100 gün sonra hangi gün olur?|çarşamba|100'ün 7'ye bölümünden kalan 2|📆
+Üç elmadan ikisini siz alırsanız sizin kaç elmanız olur?|2/iki|Sizin olan aldığınız kadar|🍎
+Yarım ile yarımın çarpımı ne eder?|çeyrek/dörtte bir|Bir bölü dört|➗
+Saatin akrebi bir saatte kaç derece döner?|30/otuz|360 bölü 12|🕐
+Birinci kattan üçüncü kata 20 saniyede çıkan biri aynı hızla birinciden altıncıya kaç saniyede çıkar?|50/elli|Her kat arası 10 saniye|🪜
+Dört erkek kardeşin her birinin bir kız kardeşi var. Anne ve babayla birlikte aile kaç kişidir?|7/yedi|Kız kardeş tek|👨‍👩‍👧‍👦
+Annenin annesinin oğlu senin neyin olur?|dayı/dayım|Annenin erkek kardeşi|👨
+Saatte 60 kilometre hızla giden bir araç 90 kilometreyi kaç dakikada alır?|90/doksan|Dakikada 1 kilometre|🚗
+Duvar saati 6'yı çalarken vuruşlar 5 saniyede bitiyor. Aynı saat 12'yi kaç saniyede çalar?|11/on bir|6 vuruşta 5 ara, 12 vuruşta 11 ara vardır|🕰️
+Yarısının üçte biri 5 olan sayı kaçtır?|30/otuz|30'un yarısı 15, onun üçte biri 5|➗
+Bir yarışta ikinci sıradaki koşucuyu geçerseniz kaçıncı sıraya yerleşirsiniz?|2/ikinci/iki|Birinciyi değil ikinciyi geçtiniz|🏃
+5 tavuk 5 günde 5 yumurta yumurtluyorsa 10 tavuk 10 günde kaç yumurta yumurtlar?|20/yirmi|Her tavuk 5 günde bir yumurtluyor|🐔
+Bir kâğıdı ortadan üç kez üst üste katlayıp açarsanız kâğıt kaç eşit parçaya ayrılmış olur?|8/sekiz|Her katlamada iki katına çıkar|📄
+Tek maç eleme usulüyle 64 takımlı bir turnuvada şampiyon belli olana kadar kaç maç oynanır?|63/altmış üç|Her maçta bir takım elenir|🏆
+Doktor size üç hap verip yarım saatte bir tane alın diyor. İlk haptan sonuncusuna kaç dakika geçer?|60/altmış|İlk hapı hemen içersiniz|💊
+30 sayısını yarıma bölüp 10 eklerseniz sonuç kaç olur?|70/yetmiş|Yarıma bölmek iki ile çarpmaktır|➗
+Uzun bir ipi 10 eşit parçaya ayırmak için kaç kez kesmek gerekir?|9/dokuz|Parça sayısının bir eksiği|✂️
+Rakamları toplamı 9 olan en küçük iki basamaklı sayı hangisidir?|18/on sekiz|1 artı 8 eder 9|🔢
+İki basamaklı en büyük asal sayı kaçtır?|97/doksan yedi|98 ve 99 bölünebilir|🔢
+Bir küpün köşe, yüz ve ayrıt sayılarını toplarsanız kaç eder?|26/yirmi altı|8 köşe, 6 yüz, 12 ayrıt|🧊
+Bir yumurta 5 dakikada haşlanıyorsa aynı tencerede dört yumurta kaç dakikada haşlanır?|5/beş|Hepsi aynı anda pişer|🥚
+Çeyrek saatin yarısı kaç saniyedir?|450/dört yüz elli|Yedi buçuk dakika|⏱️
+Ocak, Mart, Mayıs, Temmuz diye giden sırada hangi ay gelmelidir?|eylül|Birer ay atlanıyor|📆
+Baba 40, oğlu 10 yaşında. Kaç yıl sonra babanın yaşı oğlunun yaşının tam iki katı olur?|20/yirmi|60 ve 30|👨‍👦
+Ali 6 yaşındayken kardeşi onun yarı yaşındaydı. Ali 70 yaşına gelince kardeşi kaç yaşında olur?|67/altmış yedi|Aradaki fark hep 3 yıl|🎂
+Kalemle silgi birlikte 11 lira, kalem silgiden 10 lira pahalıysa silgi kaç kuruştur?|50/elli|Silgi 50 kuruş, kalem 10 buçuk lira|✏️
+Bir pastayı üç düz kesikle en fazla kaç parçaya ayırabilirsiniz?|8/sekiz|Kesiklerden biri yatay olursa|🎂
+Bir sayının yüzde 20'si 30 ise sayının kendisi kaçtır?|150/yüz elli|30 çarpı 5|💯
+Yüzde 50 indirimli ürüne bir yüzde 50 indirim daha yapılırsa toplam indirim yüzde kaç olur?|75/yetmiş beş|Kalan fiyat dörtte bir|🏷️
+100 liralık ürüne önce yüzde 10 zam, sonra yüzde 10 indirim yapılırsa fiyatı kaç lira olur?|99/doksan dokuz|110'un yüzde 10'u 11 lira|🏷️
+Düzgün bir altıgenin toplam kaç köşegeni vardır?|9/dokuz|Her köşeden 3, ikiye bölünür|⬡
+Bir milyar sayısını rakamla yazınca kaç tane sıfır kullanılır?|9/dokuz|Üçerli üç grup sıfır|💰
+Alanı 144 metrekare olan kare bir bahçenin çevresi kaç metredir?|48/kırk sekiz|Bir kenarı 12 metre|🟩
+Saniyede bir, dakikada bir kez bulunan ama saatte hiç olmayan şey nedir?|i/i harfi|Sözcüklerin harflerine bakın|🔤
+İzmir'in tam ortasında ne vardır?|m/m harfi|İ, Z, M, İ, R|🗺️
+İki elde on parmak varsa on elde kaç parmak olur?|50/elli|Her elde beş parmak|🖐️
+1 saat 40 dakika kaç saniyedir?|6000/altı bin|100 dakika eder|⏲️
+Bir günde kaç dakika vardır?|1440/bin dört yüz kırk|24 çarpı 60|🌞
+Bir üçgenin iki açısı 35 ve 75 derece ise üçüncü açısı kaç derecedir?|70/yetmiş|İç açılar toplamı 180|📐
+Saatte 90 kilometre hızla giden bir araç 20 dakikada kaç kilometre yol alır?|30/otuz|20 dakika saatin üçte biri|🚗
+Elmaların önce yarısını, sonra kalanın yarısını satan manavda 15 elma kaldı. Başta kaç elma vardı?|60/altmış|15, 30, 60|🍎`;
+const Z_GENEL=`
+Periyodik tabloda simgesi W olan element hangisidir?|tungsten/volfram|Simgesi Wolfram adından gelir|⚗️
+Periyodik tabloda Sb simgesiyle gösterilen element hangisidir?|antimon|Latince adı Stibium|⚗️
+Periyodik tabloda Sn simgesiyle gösterilen metal hangisidir?|kalay|Latince adı Stannum|🧪
+Periyodik tabloda K simgesiyle gösterilen element hangisidir?|potasyum|Latince adı Kalium|🧪
+Periyodik tabloyu düzenlemesiyle ünlü Rus kimyager kimdir?|mendeleyev/mendeleev|Dmitri Mendeleyev|🧑‍🔬
+Yer kabuğunda en bol bulunan metal hangisidir?|alüminyum|Oksijen ve silisyumdan sonra gelir|🪙
+Atmosferde oksijenden çok daha fazla bulunan gaz hangisidir?|azot/nitrojen|Havanın yaklaşık yüzde 78'i|💨
+Kutup bölgeleri de sayıldığında dünyanın en büyük çölü neresidir?|antarktika|Yağışı çok az bir buz çölü|🌍
+İnsan vücudundaki en büyük iç organ hangisidir?|karaciğer|Yaklaşık bir buçuk kilo|🩺
+Kanın pıhtılaşmasında görevli kan hücresi parçacıklarına ne ad verilir?|trombosit/trombositler|Kan pulcukları|🩸
+Elektrik direncinin birimi nedir?|ohm/om|Georg Ohm'un adından|⚡
+Frekansın birimi nedir?|hertz/hz|Saniyedeki titreşim sayısı|📻
+Adını Fransız bir bilginden alan basınç birimi hangisidir?|pascal/paskal|Blaise Pascal|🎈
+X ışınlarını keşfeden Alman fizikçi kimdir?|röntgen|1895 yılında|🔬
+World Wide Web'i icat eden İngiliz bilim insanı kimdir?|tim berners lee/berners lee|1989'da CERN'de|🌐
+Gregor Samsa'nın bir sabah böceğe dönüştüğü “Dönüşüm” kimin eseridir?|kafka/franz kafka|1915|📕
+“Yüzyıllık Yalnızlık” romanının Kolombiyalı yazarı kimdir?|marquez/gabriel garcia marquez/garcia marquez|Nobel ödüllü yazar|📚
+“Saatleri Ayarlama Enstitüsü” romanını kim yazmıştır?|tanpınar/ahmet hamdi tanpınar|Ahmet Hamdi Tanpınar|📗
+İlk Türk romanı sayılan “Taaşşuk-ı Talat ve Fitnat”ı kim yazmıştır?|şemsettin sami/şemseddin sami|1872|📖
+“Halikarnas Balıkçısı” takma adıyla yazan Bodrum sevdalısı yazar kimdir?|cevat şakir/cevat şakir kabaağaçlı|Cevat Şakir Kabaağaçlı|⛵
+“Kaplumbağa Terbiyecisi” tablosunu yapan Osmanlı ressamı kimdir?|osman hamdi bey/osman hamdi|1906|🖼️
+Eriyen saatleriyle ünlü “Belleğin Azmi” tablosu hangi ressamındır?|dali/salvador dali|Sürrealizmin ustası|🖼️
+“İnci Küpeli Kız” tablosunu yapan Hollandalı ressam kimdir?|vermeer|17. yüzyıl|🖼️
+Munch'un yüzünü ellerinin arasına almış figürüyle bilinen tablosunun adı nedir?|çığlık|1893|🖼️
+Brezilya'nın başkenti hangi şehirdir?|brasilia|1960'ta başkent oldu|🌎
+Nijerya'nın başkenti hangi şehirdir?|abuja|Lagos değil|🌍
+Myanmar'ın 2005'te taşındığı yeni başkenti hangisidir?|naypyidaw/nepido/naypido|Eskiden Yangon'du|🌏
+Moğolistan'ın başkenti hangi şehirdir?|ulan batur/ulanbator/ulanbatur|Dünyanın en soğuk başkentlerinden|🐎
+Güney Kore'nin para biriminin adı nedir?|won|Güney Kore wonu|💱
+Polonya'nın para biriminin adı nedir?|zloti/zloty|Lehçede “altın” demek|💱
+Macaristan'ın para biriminin adı nedir?|forint|Macar forinti|💱
+Vietnam'ın para biriminin adı nedir?|dong|Vietnam dongu|💱
+Güney Afrika Cumhuriyeti'nin para birimi nedir?|rand|Güney Afrika randı|💱
+Tayland'ın para birimi nedir?|baht|Tayland bahtı|💱
+Göbeklitepe hangi ilimizdedir?|şanlıurfa/urfa|Yaklaşık 12 bin yıllık|🏺
+Çatalhöyük hangi ilimizdedir?|konya|Neolitik yerleşim|🏺
+Nemrut Dağı'ndaki dev heykeller hangi ilimizdedir?|adıyaman|Kommagene Krallığı|🗿
+İshak Paşa Sarayı hangi ilimizdedir?|ağrı|Doğubayazıt ilçesi|🏯
+Akdamar Adası hangi gölümüzdedir?|van/van gölü|Tarihî yapısıyla ünlü|🏝️
+Yunan mitolojisinde insanlara ateşi getirdiği anlatılan titan kimdir?|prometheus/prometheus/prometeus|Zeus'u kızdırdı|⚡
+Kendi yansımasına âşık olan mitolojik genç kimdir?|narkissos/narcissus/narkisos/narsis|Nergis çiçeği|🪞
+Girit efsanesinde labirentte yaşayan boğa başlı yaratığın adı nedir?|minotor/minotauros/minotaur|Labirentin bekçisi|🌀
+Standart bir piyanoda kaç tuş vardır?|88/seksen sekiz|52 beyaz, 36 siyah|🎹
+Ahtapotun kaç kalbi vardır?|3/üç|İkisi solungaçlara kan pompalar|🐙
+Kutup ayısının beyaz görünen kürkünün altındaki derisi ne renktir?|siyah/kara|Güneş ısısını emer|🐻‍❄️
+Flamingolara pembe rengini veren besinlerden olan küçük kabuklu su canlısı hangisidir?|karides/karidesler|Boya maddeli besinler|🦩`;
+const Z_TARIH=`
+Bursa'yı 1326 yılında fethederek devletin merkezi yapan Osmanlı hükümdarı kimdir?|orhan/orhan bey/orhan gazi|Orhan Gazi|🏰
+Ankara Savaşı sonrası başlayan Fetret Devri'ni bitirip devleti birleştiren padişah kimdir?|mehmed/mehmet/çelebi mehmed/çelebi mehmet/birinci mehmed|Çelebi Mehmed|👑
+Tahtı oğluna bırakıp sonra geri dönen ve Fatih'in babası olan padişah kimdir?|murad/murat/ikinci murad/ikinci murat|İkinci Murad|👑
+46 yıllık saltanatıyla en uzun süre tahtta kalan Osmanlı padişahı hangisidir?|kanuni/süleyman/kanuni sultan süleyman/birinci süleyman|Kanuni Sultan Süleyman|👑
+1908'de İkinci Meşrutiyet'in ilanında büyük rol oynayan cemiyetin adı nedir?|ittihat ve terakki/ittihat terakki|İttihat ve Terakki Cemiyeti|🏛️
+Cumhuriyet ilan edildikten sonra kurulan ilk hükümetin başbakanı kimdir?|inönü/ismet inönü/ismet paşa|İsmet Paşa|🏛️
+Boğazlar üzerindeki egemenliğimizi geri kazandıran Montrö Sözleşmesi hangi yıl imzalandı?|1936|Montrö, İsviçre|⚓
+Lozan Barış Görüşmeleri'nde Türk heyetine başkanlık eden devlet adamımız kimdir?|inönü/ismet inönü/ismet paşa|İsmet Paşa|🕊️
+1683'te Osmanlı ordusunun ikinci kez kuşatıp alamadığı ünlü Avrupa şehri hangisidir?|viyana|İkinci Viyana Kuşatması|🏰
+Osmanlı'nın ilk resmî gazetesi Takvim-i Vekayi hangi padişah döneminde çıkarılmıştır?|mahmud/mahmut/ikinci mahmud/ikinci mahmut/2 mahmud|1831 yılında|📰
+1206 yılında kurultayda han ilan edilip Moğol İmparatorluğu'nu kuran hükümdar kimdir?|cengiz han/cengiz/cengizhan|Asıl adı Temuçin|🐎
+1526'da Hindistan'da Timur soyundan büyük bir devlet kuran, hatıratıyla ünlü hükümdar kimdir?|babür/babür şah|Babürname'nin yazarı|🐘
+1260 yılında Ayn Calut'ta Moğol ordusunu yenerek ilerleyişini durduran devlet hangisidir?|memlük/memlükler/memlük devleti|Mısır merkezliydi|⚔️
+İstanbul Boğazı'nın Anadolu yakasındaki Anadolu Hisarı'nı yaptıran padişah kimdir?|bayezid/beyazıt/yıldırım bayezid/yıldırım beyazıt/yıldırım|Yıldırım Bayezid|🏰
+Büyük Selçukluların 1040 yılında Gaznelileri yenerek devletleşmesini sağlayan savaş hangisidir?|dandanakan|Tuğrul ve Çağrı Beyler|⚔️
+Osmanlı ordusunun 1389'da Balkan müttefiklerini yendiği ve I. Murad'ın şehit düştüğü savaş hangisidir?|kosova/birinci kosova/1 kosova|Birinci Kosova Savaşı|⚔️
+Yavuz Sultan Selim'in 1516'da Memlükleri yendiği, Suriye kapılarını açan savaş hangisidir?|mercidabık/merc i dabık|Mercidabık Savaşı|🏜️
+Lale Devri'nin başlangıcı sayılan 1718 tarihli antlaşmanın adı nedir, hatırlayan var mı?|pasarofça|Pasarofça Antlaşması|🌷
+1774'te Rusya ile imzalanan ve Kırım'ın Osmanlı'dan kopmasına yol açan antlaşma hangisidir?|küçük kaynarca/kaynarca|Küçük Kaynarca Antlaşması|📜
+1839'da ilan edilen Tanzimat Fermanı hangi Osmanlı padişahının döneminde okunmuştur?|abdülmecid/abdülmecit/sultan abdülmecid|Sultan Abdülmecid|👑
+1876'da ilan edilen, Osmanlı Devleti'nin ilk yazılı anayasasına ne ad verilmiştir?|kanun i esasi/kanuni esasi/kanunu esasi|Kanun-i Esasi|📜
+Adına dikilen yazıtla da tanınan, Göktürk Devleti'nin bilge veziri ve komutanı kimdir?|tonyukuk/bilge tonyukuk|Adına yazıt dikilmiştir|🪨
+Devlet adında “Türk” adını ilk kez kullanan ve 552'de kurulan devlet hangisidir?|göktürk/köktürk/göktürkler/göktürk devleti|Göktürk Kağanlığı|🐺
+Asya Hun Devleti'ne en güçlü dönemini yaşatan ve onlu ordu düzenini kuran hükümdar kimdir?|mete/mete han/motun|Mete Han|🏹
+Kurtuluş Savaşı'nda Mustafa Kemal'e Gazi unvanı ve mareşallik rütbesi kazandıran zafer hangisidir?|sakarya|Sakarya Meydan Muharebesi, 1921|🎖️
+1920'de TBMM hükümetinin Ermenistan ile imzaladığı, ilk antlaşması olan belgenin adı nedir?|gümrü|Gümrü Antlaşması|📜
+1921'de Sovyet Rusya ile imzalanan ve doğu sınırımızı güvenceye alan antlaşma hangisidir?|moskova|Moskova Antlaşması|📜
+1921'de Fransa ile imzalanan ve güney sınırımızı büyük ölçüde çizen antlaşma hangisidir?|ankara|Ankara Antlaşması|📜
+23 Temmuz 1919'da toplanan ve manda ile himayeyi reddeden kongre hangi şehirde yapıldı?|erzurum|Erzurum Kongresi|🏔️
+Hatay, kısa ömürlü bağımsız devlet döneminin ardından hangi yıl Türkiye'ye katılmıştır?|1939|Hatay Meclisi karar aldı|🗺️
+Latin alfabesine dayanan yeni Türk harfleri Türkiye'de hangi yıl kabul edilmiştir?|1928|Harf İnkılabı|🔤
+Roma İmparatorluğu hangi yılda Doğu ve Batı olmak üzere ikiye ayrılmıştır?|395|Theodosius'un ölümünden sonra|🏛️
+Orta Çağ'ın başlangıcı sayılan, Batı Roma İmparatorluğu'nun yıkılış yılı hangisidir?|476|Son Batı Roma imparatoru tahttan indirildi|🏛️
+Paris'te Bastille hapishanesinin basılmasıyla başlayan Fransız Devrimi hangi yıldadır?|1789|14 Temmuz 1789|🗼
+1215 yılında Magna Carta'yı kabul etmek zorunda kalan İngiltere kralı kimdir?|john/yurtsuz john/kral john|Yurtsuz John|👑
+Amerika'daki on üç koloni Bağımsızlık Bildirgesi'ni hangi yılda ilan etmiştir?|1776|4 Temmuz 1776|🗽
+1914'te Birinci Dünya Savaşı'nı tetikleyen olay hangi Balkan şehrinde yaşanmıştır?|saraybosna|Avusturya veliahdı orada vuruldu|🗺️
+Urartu Krallığı'nın başkenti olan, bugünkü Van yakınındaki antik şehrin adı nedir?|tuşpa/tuşba|Van Kalesi çevresi|🏰
+Büyük İskender'in MÖ 334'te Persleri Anadolu'da ilk kez yendiği savaş hangi çayın kıyısındadır?|granikos/granikus/biga|Bugünkü Biga Çayı|🗡️
+Mimar Sinan'ın “ustalık eserim” dediği Edirne'deki büyük camiyi yaptıran padişah kimdir?|selim/ikinci selim/2 selim/sarı selim|İkinci Selim|🕌
+1727'de İstanbul'da ilk Türk matbaasını kuran kişi kimdir, hatırlayan var mı?|ibrahim müteferrika/müteferrika|İlk basılan eser bir sözlüktü|🖨️
+Piri Reis'in 1513'te çizdiği ünlü dünya haritası bugün hangi sarayda korunmaktadır?|topkapı/topkapı sarayı|Topkapı Sarayı Müzesi|🗺️
+Evliya Çelebi'ye göre Hezarfen Ahmed Çelebi kanatlarıyla hangi kuleden uçmuştur?|galata/galata kulesi|Üsküdar'a süzüldüğü anlatılır|🪽
+1071'den sonra İznik'i başkent yaparak Anadolu Selçuklu Devleti'ni kuran hükümdar kimdir?|süleyman şah/süleymanşah/süleyman|Kutalmışoğlu Süleyman Şah|🏰
+Osmanlı'da sadrazam ve vezirlerin devlet işlerini görüştüğü üst kurula ne ad verilirdi?|divan/divanı hümayun/divan ı hümayun|Divan-ı Hümayun|🏛️`;
+const Z_SARKI=`
+“Imagine” adlı ünlü şarkının sahibi eski Beatles üyesi kimdir?|john lennon/lennon|1971|🕊️
+Rolling Stones grubunun yıllara meydan okuyan solisti kimdir?|mick jagger/jagger|Londra doğumlu grup|👅
+“7'den 77'ye” adlı televizyon programıyla dünyayı gezen sanatçımız kimdir?|barış manço/manço|Adam olacak çocuk köşesiyle de hatırlanır|📺
+Anadolu Ateşi dans topluluğunun kurucusu olan sanatçımız kimdir?|mustafa erdoğan|Anadolu Ateşi|🔥
+“Hababam Sınıfı” filminin unutulmaz müziğini besteleyen sanatçı kimdir?|melih kibar/kibar|Melih Kibar|🏫
+“Selvi Boylum Al Yazmalım” filminin müziğini yapan Moğollar üyesi kimdir?|cahit berkay/berkay|Moğollar'ın kurucularından|🎬
+“Nevâ Kâr” adlı eseriyle bilinen 17. yüzyılın büyük Türk bestekârı kimdir?|ıtri/buhurizade mustafa ıtri|Buhurîzâde Mustafa Itrî|🎼
+Notada bir sesi yarım ses incelten işaretin adı nedir?|diyez|Kare işaretine benzer|♯
+Notada bir sesi yarım ses kalınlaştıran işaretin adı nedir?|bemol|Küçük b harfine benzer|♭
+Operada en kalın erkek sesine ne ad verilir?|bas|Tenorun tersi|🎭
+Operada en ince kadın sesine ne denir?|soprano|En tiz ses|🎤
+“Mavi Tuna” valsinin Avusturyalı bestecisi kimdir?|strauss/johann strauss|Vals kralı|💃
+“Sihirli Flüt” ve “Figaro'nun Düğünü” operalarını kim bestelemiştir?|mozart/amadeus mozart|Salzburg doğumlu|🎼
+“Aida” ve “La Traviata” operalarının İtalyan bestecisi kimdir?|verdi/giuseppe verdi|Giuseppe Verdi|🎭
+“Carmen” operasıyla ünlü Fransız besteci kimdir?|bizet/georges bizet|1875|🌹
+Aynı temayı giderek yükselterek tekrarlayan “Boléro” adlı eser kimindir?|ravel/maurice ravel|1928|🥁
+“Yunus Emre Oratoryosu”nu besteleyen Türk besteci kimdir?|saygun/ahmed adnan saygun/adnan saygun|Türk Beşleri'nden|🎼
+“Nâzım Oratoryosu”nu besteleyen, Ankara doğumlu dünyaca ünlü piyanistimiz kimdir?|fazıl say|Piyanist ve besteci|🎹
+“Resimdeki Gözyaşları” ile hafızalara kazınan Anadolu rock sanatçısı kimdir?|cem karaca/karaca|1960'ların sonu|🖼️
+“Hatasız Kul Olmaz” denince akla gelen ünlü sanatçımız kimdir?|orhan gencebay/gencebay|Orhan Baba|🎻
+1997 Eurovision'da Şebnem Paker ile üçüncü olduğumuz şarkının adı nedir?|dinle|O yıla kadarki en iyi derecemiz|🎤
+The Beatles grubunun en tanınan davulcusu kimdir?|ringo starr/ringo|Liverpool'lu|🥁
+İtalyanca kökenli, “hızlı ve canlı” anlamındaki tempo terimi nedir?|allegro|Müzik terimi|⏩
+Portenin başında durup notaların yerini belirleyen işarete ne ad verilir?|anahtar/sol anahtarı|Sol, fa ve do çeşitleri var|🎼
+Mızrapla çalınan, yamuk biçimli ve çok telli klasik Türk musikisi çalgısı nedir?|kanun|Mızraplar parmaklara takılır|🎶
+Üç zamanlı ölçüsü ve dönerek yapılan dansıyla bilinen müzik türü hangisidir?|vals|Bir, iki, üç|🩰
+Senfoni orkestrası akort yaparken “la” sesini genellikle hangi nefesli çalgı verir?|obua|Tahta nefesli|🎵
+Borulardan hava geçirerek ses veren, klavyeli dev çalgı hangisidir?|org|Boru orgu|⛪`;
+const Z_BILMECE=`
+Dördümüz aynı hızla döneriz, arkadakimiz öndekine hiç yetişemez.|tekerlek/tekerlekler
+Sen yaklaştıkça o uzaklaşır; herkes görür, kimse ona varamaz.|ufuk/ufuk çizgisi
+Tahtadan gövdem, kapkara dilim; yazdıkça boyum kısalır.|kurşun kalem/kalem
+Yedi delikli tokmak, bunu bilmeyen ahmak.|baş/kafa/insan başı
+Bana bakan yalnızca kendini görür, ben kimseyi hatırlamam.|ayna
+Yaz kış yeşil kalır, meyvesi kozalaktır.|çam/çam ağacı
+Geceleri fitilini yakarsın, yağı bitince söner.|kandil/gaz lambası
+Ağzı yoktur ama konuşur; dağa doğru bağırırsan sözünü sana geri söyler.|yankı
+Kurulamaya yarar ama kuruladıkça kendisi ıslanır.|havlu
+Adını yüksek sesle söylediğin anda onu yok edersin.|sessizlik
+Beyazlı siyahlı dişleri vardır; dokunmazsan susar, dokununca şarkı söyler.|piyano/org
+Boynu var başı yok, kolları var eli yok.|gömlek
+Hep önümüzdedir ama kimse onu göremez.|gelecek
+Senindir ama başkaları senden çok kullanır.|isim/ad/adın
+İçine kör girilir, çıkarken gözü açılmış olur.|okul
+Üç deliği var: birinden girilir, ikisinden çıkılır.|pantolon/don
+Bir sapı, çok dişi var ama ağzı yok; bahçede yaprak toplar.|tırmık
+Kendisi küçücük, koca evi o bekler.|kilit
+Kanatsız uçar, ağızsız ıslık çalar.|rüzgar/yel
+Paylaştıkça azalmaz, tersine çoğalır.|sevgi/bilgi/mutluluk
+Tek gözü vardır ama göremez; ip takılmadan işe yaramaz.|iğne
+Kendine ait bir şekli yoktur, hangi kaba koysan o biçimi alır.|su
+İçinde binlerce işçi çalışır, kapısından durmadan tatlı taşınır.|kovan/arı kovanı
+Altından su geçer, üstünden insan; iki yakayı kavuşturur.|köprü`;
+const Z_ATASOZU=`
+Acındırırsan arsız, acıktırırsan [hırsız] olur|Ölçüsüz davranış kötü huy doğurur
+Ağır ol ki molla [desinler]|Ciddi davranan saygı görür
+Bin bilsen de bir bilene [danış]|Başkasının görüşünü almak gerekir
+Bülbülü altın kafese koymuşlar, ah [vatanım] demiş|Vatan hiçbir şeye değişilmez
+Eşek hoşaftan ne [anlar]|İnceliği bilmeyen değerini kavramaz
+İsteyenin bir yüzü kara, vermeyenin [iki] yüzü|İmkânı varken vermemek daha ayıptır
+Ne oldum dememeli, ne [olacağım] demeli|Bugünkü durumla böbürlenmemeli
+Okka her yerde dört yüz [dirhem]|Gerçek her yerde aynıdır
+Öfke gelir göz kararır, öfke gider yüz [kızarır]|Öfkeyle yapılan iş pişmanlık getirir
+Dervişin fikri neyse zikri de [odur]|İnsan aklındakini diline getirir
+Çürük tahta [çivi] tutmaz|Temeli bozuk işten sonuç alınmaz
+Haydan gelen [huya] gider|Kolay kazanılan kolay harcanır
+Yumurtadan çıkmış da kabuğunu [beğenmemiş]|Toy kişinin büyüklenmesi
+Ağaca dayanma kurur, adama dayanma [ölür]|Kimseye körü körüne yaslanma
+Ağaç yaprağıyla [gürler]|İnsan yakınlarıyla güçlüdür
+Arabanın ön tekerleği nereden giderse arka tekerleği de [oradan] gider|Küçükler büyükleri örnek alır
+Arife tarif [gerekmez]|Anlayışlı kişiye uzun uzun anlatılmaz
+Asil azmaz, bal [kokmaz]|Özü sağlam olan bozulmaz
+Çivi çıkar ama yeri [kalır]|Kırılan gönlün izi silinmez
+Davetsiz gelen [döşeksiz] oturur|Çağrılmadan giden ilgi görmez
+Elçiye [zeval] olmaz|Haber getiren suçlanmaz
+İğneyi kendine, [çuvaldızı] başkasına batır|Önce kendini eleştir
+Korkulu rüya görmektense uyanık [yatmak] hayırlıdır|Risk almaktansa tedbirli olmak iyidir
+Armudun sapı var, üzümün [çöpü] var|Her şeyde bir kusur bulunabilir
+Atılan ok geri [dönmez]|Söylenen söz geri alınamaz
+Borç yiğidin [kamçısıdır]|Borç insanı daha çok çalışmaya iter
+Damdan düşenin halinden damdan [düşen] anlar|Sıkıntıyı en iyi yaşayan bilir
+Eğreti ata binen tez [iner]|Ödünç imkâna güvenen uzun süre sürdüremez`;
+const Z_DEYIM=`
+Telaşa kapılıp ne yapacağını şaşırmak|Etekleri [tutuşmak]
+Farkında olmadan pot kırmak|Çam [devirmek]
+Bir iş için çok büyük sıkıntı çekmek|Anasından emdiği süt burnundan [gelmek]
+Bir işin bir türlü sonuçlanmaması|Yılan [hikâyesine] dönmek
+Kıt kanaat geçinip para biriktirmek|Dişinden [tırnağından] artırmak
+Başkasının parasıyla geçinmek|Sırtından [geçinmek]
+Bir işi engellemek, zorlaştırmak|[Taş] koymak
+Birini işinden uzaklaştırmak için uğraşmak|Ayağını [kaydırmak]
+Birinden bütün umudunu kesmek|[Defterden] silmek
+Bir işten büsbütün çekilmek|Elini [eteğini] çekmek
+Yeni biri gelince gözden düşmek|Pabucu [dama] atılmak
+Sakladığı şeyi sonunda söylemek|Ağzındaki [baklayı] çıkarmak
+Ayakta çok uzun süre beklemek|[Ağaç] olmak
+Birini kızdıracak biçimde üstüne gitmek|[Damarına] basmak
+Müşterisizlikten boş oturmak|[Sinek] avlamak
+Zor bir durumdan sıyrılmak|[Paçayı] kurtarmak
+Küsüp konuşmaz olmak|Selamı [sabahı] kesmek
+Bir işi gizlice, belli etmeden yürütmek|Saman altından [su] yürütmek
+Her ayrıntıyı titizlikle incelemek|İnce eleyip sık [dokumak]
+Birden sesi soluğu çıkmaz olmak|Dut yemiş [bülbüle] dönmek
+Farkında olmadan kırıcı söz söylemek|Baltayı [taşa] vurmak
+İsteği gerçekleşmeden içinde kalmak|Hevesi [kursağında] kalmak
+Tutarsız ve saçma olmak|İpe [sapa] gelmemek
+Bilip bilmeden kesin yargılar vermek|[Ahkâm] kesmek
+Elindeki serveti çarçur etmek|Altından girip [üstünden] çıkmak
+Çok kalabalık olmak|İğne atsan yere [düşmemek]
+Herkesçe konuşulacak kadar ünlenmek|Dillere [destan] olmak
+Rahata kavuşmak, sıkıntıdan kurtulmak|Düze [çıkmak]
+Bir işe yeni girmiş olmak|Çiçeği [burnunda] olmak
+Bir işte gizli bir hile sezdirecek durum olmak|İşin içinde [bit] yeniği olmak`;
+const Z_EMOJI=`
+🐸➕🏊|kurbağalama|Yüzme stili
+🦋➕🏊|kelebekleme|Yüzme stili
+⚫➕🦃➕🅱️🅰️|karahindiba/kara hindiba|Sarı çiçekli ot
+🌆➕😌👉🌸|akşamsefası/akşam sefası|Akşamları açan çiçek
+🌌➕🥋|gökkuşağı/gök kuşağı|Gökyüzü olayı
+⚫➕👂👉🐈|karakulak|Yaban kedisi
+4️⃣0️⃣➕🦶|kırkayak|Çok bacaklı canlı
+🐓➕👑👉🌺|horozibiği/horoz ibiği|Kırmızı çiçek
+🦁➕🐾👉🌿|aslan pençesi/aslanpençesi|Bitki
+🐫➕🦶👉🪴|devetabanı/deve tabanı|Salon bitkisi
+👵➕👅👉🪴|kaynana dili/kaynanadili|Saksı bitkisi
+🐟➕🔙|balık sırtı/balıksırtı|Zikzak desen
+👰➕🤏👉🌺|gelincik|Kırmızı kır çiçeği
+🐴🫏➕💅👉🌼|katırtırnağı/katır tırnağı|Sarı çiçekli çalı
+🌊➕🌰👉🦔|deniz kestanesi/denizkestanesi|Dikenli deniz canlısı
+🪚➕🐟|testere balığı/testerebalığı|Balık
+📡➕🐟|yayın balığı/yayınbalığı|Tatlı su balığı
+🐻➕🐟|ayı balığı/ayıbalığı|Deniz memelisi
+8️⃣➕🐞🎶☀️|ağustos böceği/ağustosböceği|Yaz boyu öter
+🧵➕🐛|ipek böceği/ipekböceği|Koza ören tırtıl
+🌬️➕🏃👉🕰️|yelkovan|Saatin bir parçası
+💃➕👄👉🍮|dilber dudağı/dilberdudağı|Tatlı
+♛➕☝️👉🍮|vezir parmağı/vezirparmağı|Tatlı
+🍲➕⬇️👉🍮|kazandibi/kazan dibi|Sütlü tatlı
+🐍🕳️👅🍯|tatlı dil yılanı deliğinden çıkarır/tatlı dil|Atasözü
+👁️❌➡️❤️❌|gözden ırak gönülden ırak/gözden ırak olan gönülden de ırak olur|Atasözü
+⏳🍇➡️🍯|sabırla koruk helva olur/koruk helva|Atasözü
+🍞➕🌳|ekmek ağacı|Tropikal bir ağaç
+🐘👂➕🌿|fil kulağı/filkulağı|Geniş yapraklı süs bitkisi
+🐱➕🌿|kedi nanesi/kedinanesi|Kedilerin bayıldığı bitki
+🏡🌊➕😏👉🐦|yalıçapkını/yalı çapkını|Renkli bir su kuşu`;
+
 function words(){let cat='Genel';const out=[];
   for(const l of lines(KELIME)){if(l[0]==='#'){cat=l.slice(1);continue}const[w,c,e]=l.split('|');out.push({w,c,e,cat})}
   const have=new Map(out.map(x=>[x.w,x]));
   for(const l of lines(UZUN)){const[w,c,long,e]=l.split('|'),x=have.get(w);if(x)x.long=long;else out.push({w,c,long,e,cat:'Söz dağarcığı'})}
+  for(const l of lines(Z_KELIME)){const[w,c,long,e]=l.split('|');if(!have.has(w))out.push({w,c,long,e,cat:'Zor kelimeler',zor:true})}
   for(const l of cfg.words.split('\n')){const a=l.split('|').map(x=>x.trim());if(a[0]&&a[1]&&/^[\p{L}\d ]{2,14}$/u.test(a[0]))out.push({w:a[0].toLocaleLowerCase('tr'),c:a[1],e:a[2]||'',cat:'Özel'})}
   return out}
 let WORDS=words();
@@ -3177,29 +3686,34 @@ let WORDS=words();
 function pick(pool,id){let l=pool.filter(x=>!used.has(id(x)));if(!l.length){pool.forEach(x=>used.delete(id(x)));l=pool}
   const x=l[rnd(l.length)];used.add(id(x));store.set('used',[...used].slice(-2500));return x}
 
+/* zor bankada sorulmamış soru varken çoğunlukla oradan sorulur */
+const havuz=(on,kolay,zor)=>{const z=lines(zor).filter(x=>!used.has(on+x));return z.length&&Math.random()<.7?z:lines(kolay)};
+
 /* ---- soru tipleri ---- */
 const first=w=>`İlk harf: ${up(w[0])}`, last=w=>`Son harf: ${up(w[w.length-1])}`;
 const bracket=l=>{const m=l.match(/\[(.+?)\]/);return{w:m[1].toLocaleLowerCase('tr'),blank:l.replace(m[0],'_____'),full:l.replace(m[0],m[1])}};
 /* soru | cevap/diğer yazımlar | bilgi | emoji. Emoji cevabı ele verebildiği için hediyeyle açılır */
 function soru(tag,tema,line){const[q,a,f,e]=line.split('|'),al=a.split('/'),w=al[0],num=/^\d+$/.test(w),shown=q.startsWith('Bu emojiler');
   return{tag,tema,q,w,alt:al,e,long:true,emoji:shown?e:null,
-    extras:[!shown&&e&&'Emoji: '+e,num?(w.length>1?'İlk rakam: '+w[0]:'Tek basamaklı bir sayı'):first(w),!num&&last(w)],reveal:f}}
+    extras:[!shown&&e&&'Emoji: '+e,num?(w.length>1?'İlk rakam: '+w[0]:'Tek basamaklı bir sayı'):w.length>1&&first(w),!num&&w.length>1&&last(w)],reveal:f}}
 const Q={
   kelime(kisa){const own=WORDS.filter(x=>x.cat==='Özel'),uzun=WORDS.filter(x=>x.long),
-      x=pick(own.length&&Math.random()<.35?own:!kisa&&Math.random()<.7?uzun:WORDS,y=>'k:'+y.w),q=!kisa&&x.long||x.c;
+      zor=kisa?[]:WORDS.filter(y=>y.zor&&!used.has('k:'+y.w)),
+      x=pick(own.length&&Math.random()<.35?own:zor.length&&Math.random()<.65?zor:kisa?WORDS.filter(y=>!y.zor):Math.random()<.7?uzun:WORDS,y=>'k:'+y.w),q=!kisa&&x.long||x.c;
     return{tag:'🎯 '+x.cat,tema:'📚✍️',q,w:x.w,e:x.e,long:q.length>50,extras:[x.e&&'Emoji: '+x.e,first(x.w),q!==x.c&&'Kısaca: '+x.c,last(x.w)]}},
-  zor(){if(Math.random()<.75){const r=soru('🔥 Zor soru','🔥🧠',pick(lines(ZORSORU),y=>'zs:'+y));return r}
+  zor(){if(Math.random()<.75){const r=soru('🔥 Zor soru','🔥🧠',pick(havuz('zs:',ZORSORU,Z_ZORSORU),y=>'zs:'+y));return r}
     const[w,c]=pick(lines(ZOR),y=>'z:'+y).split('|');return{tag:'🔥 Söz dağarcığı',tema:'🔥📖',q:`“${c}” anlamına gelen ${[...w].length} harfli kelime hangisidir?`,w,extras:[first(w),last(w)],reveal:`${up(w)}: ${c}`}},
-  atasozu(){const[l,m]=pick(lines(ATASOZU),y=>'a:'+y).split('|'),b=bracket(l);return{tag:'📜 Atasözünü tamamla',tema:'📜👴',q:b.blank,w:b.w,extras:['Anlamı: '+m,first(b.w),last(b.w)],reveal:`“${b.full}.” ${m}.`}},
-  deyim(){const[m,d]=pick(lines(DEYIM),y=>'d:'+y).split('|'),b=bracket(d);return{tag:'💬 Deyimi tamamla',tema:'💬🗣️',q:b.blank,sub:'Anlamı: '+m,w:b.w,extras:[first(b.w),last(b.w)],reveal:`“${b.full}”: ${m}.`}},
-  bilmece(){const[q,a]=pick(lines(BILMECE),y=>'b:'+y).split('|'),al=a.split('/');return{tag:'🧠 Bil bakalım',tema:'🧩❓',q,w:al[0],alt:al,long:q.length>60,extras:[first(al[0]),last(al[0])]}},
-  tarih(){const r=soru('🏛️ Tarih','🏛️📜',pick(lines(TARIH).filter(l=>l.indexOf('|')>=55),y=>'t:'+y));if(/^\d{4}$/.test(r.w))r.extras=[r.e&&'Emoji: '+r.e,'İlk iki rakam: '+r.w.slice(0,2),'Son rakam: '+r.w.slice(-1)];return r},
-  emoji(){const[e,a,f]=pick(lines(EMOJI),y=>'e:'+y).split('|'),al=a.split('/'),w=al[0];
+  atasozu(){const[l,m]=pick(havuz('a:',ATASOZU,Z_ATASOZU),y=>'a:'+y).split('|'),b=bracket(l);return{tag:'📜 Atasözünü tamamla',tema:'📜👴',q:b.blank,w:b.w,extras:['Anlamı: '+m,first(b.w),last(b.w)],reveal:`“${b.full}.” ${m}.`}},
+  deyim(){const[m,d]=pick(havuz('d:',DEYIM,Z_DEYIM),y=>'d:'+y).split('|'),b=bracket(d);return{tag:'💬 Deyimi tamamla',tema:'💬🗣️',q:b.blank,sub:'Anlamı: '+m,w:b.w,extras:[first(b.w),last(b.w)],reveal:`“${b.full}”: ${m}.`}},
+  bilmece(){const[q,a]=pick(havuz('b:',BILMECE,Z_BILMECE),y=>'b:'+y).split('|'),al=a.split('/');return{tag:'🧠 Bil bakalım',tema:'🧩❓',q,w:al[0],alt:al,long:q.length>60,extras:[first(al[0]),last(al[0])]}},
+  tarih(){const r=soru('🏛️ Tarih','🏛️📜',pick(havuz('t:',TARIH,Z_TARIH).filter(l=>l.indexOf('|')>=55),y=>'t:'+y));if(/^\d{4}$/.test(r.w))r.extras=[r.e&&'Emoji: '+r.e,'İlk iki rakam: '+r.w.slice(0,2),'Son rakam: '+r.w.slice(-1)];return r},
+  emoji(){const[e,a,f]=pick(havuz('e:',EMOJI,Z_EMOJI),y=>'e:'+y).split('|'),al=a.split('/'),w=al[0];
     return{tag:'😜 Emoji bilmece',q:w.includes(' ')?`Bu emojiler neyi anlatıyor? (${w.split(' ').length} kelime)`:'Bu emojiler neyi anlatıyor?',w,alt:al,emoji:e,extras:[first(w),f&&'Konu: '+f,last(w)],reveal:f}},
-  genel(){return soru('🌍 Genel kültür','🌍🤓',pick(lines(GENEL),y=>'n:'+y))},
-  muzik(){if(Math.random()<.2)return Q.turku();return soru('🎵 Şarkı & müzik','🎵🎤',pick(lines(SARKI),y=>'s:'+y))},
+  genel(){return soru('🌍 Genel kültür','🌍🤓',pick(havuz('n:',GENEL,Z_GENEL),y=>'n:'+y))},
+  muzik(){if(Math.random()<.2)return Q.turku();return soru('🎵 Şarkı & müzik','🎵🎤',pick(havuz('s:',SARKI,Z_SARKI),y=>'s:'+y))},
   turku(){const[l,s]=pick(lines(TURKU),y=>'u:'+y).split('|'),b=bracket(l);return{tag:'🎶 Dizeyi tamamla',tema:'🎶🪕',q:b.blank,w:b.w,extras:[s,first(b.w)],reveal:`“${b.full}” (${s})`}},
-  anagram(){const x=pick(WORDS.filter(y=>y.w.length>=5&&y.w.length<=10&&!y.w.includes(' ')),y=>'g:'+y.w),harf=w=>[...w].sort().join(''),h=harf(x.w);
+  anagram(){const uygun=WORDS.filter(y=>y.w.length>=5&&y.w.length<=10&&!y.w.includes(' ')),zor=uygun.filter(y=>y.zor&&!used.has('g:'+y.w)),
+      x=pick(zor.length&&Math.random()<.65?zor:uygun,y=>'g:'+y.w),harf=w=>[...w].sort().join(''),h=harf(x.w);
     return{tag:'🔀 Karışık harf · '+x.cat,q:`Harfleri sıraya diz, ${[...x.w].length} harfli kelimeyi yaz! 🧩`,w:x.w,alt:[x.w,...WORDS.filter(y=>y.w!==x.w&&harf(y.w)===h).map(y=>y.w)],scramble:true,extras:['Tanım: '+x.c,first(x.w),last(x.w)],reveal:x.long}},
   cizim(){
     if(Math.random()<.45){const w=pick(Object.keys(CIZ2),y=>'c2:'+y),def=CIZ2[w][2],parca=w.split(' ').length;
@@ -3243,9 +3757,9 @@ function beep(notes,type='triangle',vol=.14){if(!cfg.sound||!ac)return;notes.for
 const ding=()=>beep([880,1175],'sine');
 const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;
 function size(){const d=Math.min(3,devicePixelRatio||2),w=Math.round((cv.clientWidth||innerWidth)*d),h=Math.round((cv.clientHeight||innerHeight)*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cx.setTransform(d,0,0,d,0,0)}size();
-function burst(n=90,ch){for(let i=0;i<n&&P.length<400;i++)P.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.42,vx:(Math.random()-.5)*13,vy:-Math.random()*13-2,l:90+Math.random()*40,r:Math.random()*6,h:Math.random()*360,ch});if(!raf)tick()}
+function burst(n=90,ch,renk){for(let i=0;i<n&&P.length<400;i++)P.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.42,vx:(Math.random()-.5)*13,vy:-Math.random()*13-2,l:90+Math.random()*40,r:Math.random()*6,h:renk?renk[i%renk.length]:Math.random()*360,ch});if(!raf)tick()}
 function tick(){size();cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.vx*=.98;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);if(p.ch){cx.font='24px system-ui';cx.fillText(p.ch,0,0)}else{cx.fillStyle=`hsl(${p.h} 95% 62%)`;cx.fillRect(-4,-6,8,12)}cx.restore()}raf=P.length?requestAnimationFrame(tick):0}
-function toast(t,cls){const d=document.createElement('div');d.className='tm'+(cls?' '+cls:'');d.textContent=t;const box=$('#toast'),s=$('#status').getBoundingClientRect();box.style.right=(s.width?Math.max(12,innerWidth-s.left+6):12)+'px';box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),3000)}
+function toast(t,cls){const d=document.createElement('div');d.className='tm'+(cls?' '+cls:'');d.textContent=t;const box=$('#toast'),s=$('#status').getBoundingClientRect();box.style.right=(s.width?Math.max(12,Math.min(innerWidth-s.left+6,innerWidth-232)):12)+'px';box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),3000)}
 const initial=n=>{const s=String(n||'?');return up((s.match(/[\p{L}\p{N}]/u)||Array.from(s))[0])};
 
 /* ---- kazanan kartı ---- */
@@ -3270,8 +3784,8 @@ function row(u,text){const d=document.createElement('div');d.className='row';con
 let G={run:false,play:false,n:0,i:-1,round:0,shown:[]},queue=[],forced=[],jokers={},boosted=new Set(),vip={},fans={},likes=0,streak={id:null,n:0},boardView=0;
 const medal=i=>['🥇','🥈','🥉'][i]||(i+1)+'.';
 function board(){const f=Object.values(fans);
-  if(boardView&&f.length){$('#lh').textContent='💝 DESTEKÇİLER';$('#top').replaceChildren(...f.sort((a,b)=>b.c-a.c).slice(0,8).map(clean).map((u,i)=>row(u,`${medal(i)} ${u.name} · ${u.c} jeton`)))}
-  else{$('#lh').textContent='🏆 LİDERLER';$('#top').replaceChildren(...Object.entries(scores).sort((a,b)=>b[1].p-a[1].p).slice(0,8).map(([id,s])=>[id,clean(s)]).map(([id,u],i)=>row(u,`${medal(i)} ${vip[id]>0?'⭐':''}${u.name} · ${u.p}`)))}}
+  if(boardView&&f.length){$('#lh').textContent='💝 DESTEKÇİLER';$('#top').replaceChildren(...f.sort((a,b)=>b.c-a.c).slice(0,8).map(clean).map((u,i)=>row(u,`${medal(i)} ${u.name} · teşekkürler 💛`)))}
+  else{$('#lh').textContent='🏆 LİDERLER · 🎯 '+molaHedef.toLocaleString('tr');$('#top').replaceChildren(...Object.entries(scores).sort((a,b)=>b[1].p-a[1].p).slice(0,8).map(([id,s])=>[id,clean(s)]).map(([id,u],i)=>{const d=row(u,`${i?medal(i):'👑'} ${vip[id]>0?'⭐':''}${u.name} · ${u.p}`);if(!i)d.classList.add('lider');return d}))}}
 function addScore(u,p){const s=scores[u.id]??={name:u.name,p:0};s.name=u.name;s.pic=u.pic;s.thumb=u.thumb;s.p+=p;store.set('scores',scores);board()}
 function award(u,base){let p=base;const notes=[];if(boosted.has(u.id)){p*=3;notes.push('🃏x3')}if(vip[u.id]>0){p=Math.round(p*1.5);notes.push('⭐VIP')}addScore(u,p);return{p,notes}}
 
@@ -3297,7 +3811,7 @@ function wipeIn(mode){
 function wipeOut(){const w=$('#wipe');w.classList.add('out');wipeT=setTimeout(clearWipe,1100)}
 const JINGLE={fire:[[131,123,110,98],'sawtooth',.16],tiles:[[523,587,659,784,1047],'square',.07],paint:[[659,880,784,1175],'sine',.16],circle:[[392,523,659,784],'triangle',.14]};
 async function nextRound(){
-  hideWin();const id=++G.n;G.play=false;boosted.clear();for(const k in vip)if(--vip[k]<0)delete vip[k];
+  molaKapat();hideWin();const id=++G.n;G.play=false;boosted.clear();for(const k in vip)if(--vip[k]<0)delete vip[k];
   const mode=nextMode(),M=MODES[mode],fx=fxOf(mode),big=fx!=='circle';G.mode=mode;G.round++;
   wipeIn(mode);
   const sp=$('#splash');sp.innerHTML=`<div class="box"><div class="i">${M[0]}</div><h1>${M[1]}</h1><p>${M[2]}</p></div>`;sp.className='show '+fx;beep(...JINGLE[fx]);
@@ -3310,7 +3824,7 @@ async function nextRound(){
 function setup(mode){
   const M=MODES[mode],type=mode==='bulmaca'?'cross':mode==='avi'?'search':'word';
   const dur=mode==='hiz'?25:type==='cross'?180:type==='search'?130:Math.max(20,+cfg.time||60);
-  Object.assign(G,{type,dur,end:Date.now()+dur*1000,step:0,shown:[],extraI:0,drawN:0,drawDone:0,drawing:false,R:null,tick:0,grace:false,bonus:0,odul:0});
+  Object.assign(G,{type,dur,end:Date.now()+dur*1000,step:0,flash:0,shown:[],extraI:0,drawN:0,drawDone:0,drawing:false,R:null,tick:0,grace:false,bonus:0,odul:0});
   for(const s of['#emo','#draw','#puz','#tiles','#clue','#hint'])$(s).innerHTML='';$('#emo').style.cssText='';
   document.body.classList.toggle('big',type!=='word');
   $('#mname').textContent=`${M[0]} ${M[1]} · ${G.round}. tur`;
@@ -3355,7 +3869,14 @@ function tiles(all){const R=G.R;if(!R)return;const max=innerWidth-12,n=R.L.lengt
     i++;return g}))}
 function hintChip(){const h=$('#hint');
   if(G.shown.length){h.className='open';h.textContent='💡 '+G.shown.join(' · ')}
-  else{h.className='';h.textContent='🔒 Gizli ipucu'}requestAnimationFrame(fitClue)}
+  else{h.className='off';h.textContent=''}requestAnimationFrame(fitClue)}
+/* soru uzun sürerse ücretsiz ipucu belirir, sonra kaybolur; hediyeyle açılan sırayı ilerletmez */
+let flashT;
+function flashHint(n){
+  const x=G.R.extras,h=x[G.extraI+n]??x[G.extraI];if(!G.play||!h)return;
+  const el=$('#hint'),tur=G.n;
+  el.className='open flash';el.textContent=(G.shown.length?'💡 '+G.shown.join(' · ')+' · ':'')+'⏱️ Kısa ipucu: '+h;requestAnimationFrame(fitClue);ding();
+  clearTimeout(flashT);flashT=setTimeout(()=>{if(G.n===tur&&G.play)hintChip()},8000)}
 
 /* ---- ipuçları ---- */
 function openLetter(){
@@ -3387,7 +3908,7 @@ function startDraw(all){
   G.drawN=0;G.drawDone=0;G.drawing=false;G.drawBonus=0;G.drawAll=paintPaths().length;drawTo(all?99:two?2:1)}
 const paintPaths=()=>[...document.querySelectorAll('#draw path')].sort((a,b)=>a.dataset.o-b.dataset.o);
 function drawInfo(){const i=$('#dinfo');if(!i)return;const left=G.drawAll-G.drawN;
-  i.innerHTML=left>0?`✏️ Çizgiler <b>${G.drawN}/${G.drawAll}</b> · 🌹 <b>+2 çizgi</b> · 🎨 30+ <b>hepsi</b>`:'🖼️ Resim tamamlandı, şimdi tahmin et!'}
+  i.innerHTML=left>0?`✏️ Çizgiler <b>${G.drawN}/${G.drawAll}</b>`:'🖼️ Resim tamamlandı, şimdi tahmin et!'}
 /* hediye: n çizgi daha */
 function moreInk(n){if(!G.R?.draw||G.drawN>=G.drawAll)return 0;const k=Math.min(n,G.drawAll-G.drawN);G.drawBonus+=k;drawTo(G.drawN+k);ding();return k}
 function colorize(){const s=$('#draw svg');if(s)s.classList.add('full')}
@@ -3408,7 +3929,7 @@ function drawTo(n,instant){
 
 /* ---- kare bulmaca ---- */
 function genCross(count){
-  const pool=WORDS.filter(x=>x.w.length>=3&&x.w.length<=10&&!/[ \d]/.test(x.w)&&x.c.length<=36);
+  const pool=WORDS.filter(x=>x.w.length>=3&&x.w.length<=10&&!/[ \d]/.test(x.w)&&x.c.length<=36&&(x.zor||Math.random()<.35));
   let best;
   for(let t=0;t<60;t++){
     const cells=new Map(),placed=[],at=(a,b)=>cells.get(a+','+b);
@@ -3451,7 +3972,7 @@ function crossCell(){const h=[...G.cells].filter(([k,v])=>!v.done&&!G.X.open.has
 
 /* ---- kelime avı ---- */
 function genSearch(){
-  const cats={};for(const x of WORDS)if(x.w.length>=3&&x.w.length<=8&&!/[ \d]/.test(x.w))(cats[x.cat]??=[]).push(x.w);
+  const cats={};for(const x of WORDS)if(!x.zor&&x.w.length>=3&&x.w.length<=8&&!/[ \d]/.test(x.w))(cats[x.cat]??=[]).push(x.w);
   const names=Object.keys(cats).filter(c=>c!=='Özel'&&cats[c].length>=10),name=names[rnd(names.length)];
   const N=9,g=Array.from({length:N},()=>Array(N).fill('')),list=[],dirs=[[1,0],[0,1],[1,1],[1,-1]];
   for(const w of shuffle(cats[name].slice())){
@@ -3501,11 +4022,15 @@ async function finish(winner,pts,notes=[]){
     const top={};for(const w of puzzleList())if(w.u){const t=top[w.u.id]??={u:w.u,n:0,p:0};t.n++;t.p+=w.p}
     const best=Object.values(top).sort((a,b)=>b.p-a.p)[0];
     if(best){wait=8000;showWin(best.u,'BULMACA ŞAMPİYONU',`${best.n} kelime buldu`,best.p)}}
-  await sleep(wait);if(G.run&&G.n===id)nextRound()}
+  await sleep(wait);if(!(G.run&&G.n===id))return;
+  if(enYuksek()>=molaHedef){const h=molaHedef;molaKur();board();
+    if(!await zaferTuru(`🎉 ${h.toLocaleString('tr')} PUAN AŞILDI`)||!(G.run&&G.n===id))return}
+  nextRound()}
 setInterval(()=>{if(!G.play)return;const left=Math.max(0,(G.end-Date.now())/1000),r=Math.min(1,left/G.dur),s=Math.ceil(left);
   $('#bar i').style.transform=`scaleX(${r})`;$('#msec').textContent=(G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`);
   const plan=G.type!=='word'?[.65,.52,.42,.32,.24,.16,.08]:G.mode==='zor'?[.3]:[.5,.25];
   if(G.step<plan.length&&r<plan[G.step]){G.step++;openLetter()}
+  if(G.type==='word'&&G.dur>=45&&G.flash<2&&r<(G.flash?.3:.6))flashHint(G.flash++);
   if(G.type==='word'&&G.R.draw){const n=G.drawAll,auto=Math.max(CIZ2[G.R.w]?2:1,Math.ceil(Math.min(1,(1-r)/.5)*n*.7));
     const hedef=left<12?n:auto+G.drawBonus;if(hedef>G.drawN)drawTo(hedef)}
   if(s<=5&&s>0&&s!==G.tick&&!G.grace){G.tick=s;beep([1000],'square',.05)}
@@ -3551,31 +4076,37 @@ const TIERS=[ /* min jeton, ikon, etki */
  [199,'👑',u=>{forced.push('altin');return'sıradaki turu ALTIN TUR yaptı'}]];
 /* hediye kartları her bölümde ne açtığını söyler */
 function giftCards(){
-  const x=draws()?['çizgi ekler','ipucu verir','+20 saniye','resmi boyar']
-    :G.type==='cross'?['harf açar','2 harf açar','+20 saniye','5 harf açar']
-    :G.type==='search'?['ipucu verir','2 ipucu','+20 saniye','3 ipucu']
-    :['harf açar','ipucu verir','+20 saniye','büyük ipucu'];
-  x.push('3 kat puan','altın tur');
-  $('#gifts').innerHTML='<h5>🎁 HEDİYELER NE YAPAR?</h5>'+TIERS.map((t,i)=>`<div class="g glass"><b>${t[0]} jeton</b><i>➜</i><span>${x[i]}</span></div>`).join('')}
+  /* jeton sayısı yerine herkesin tanıdığı hediye simgeleri (sıra TIERS ile aynı: 1,5,10,30,99,199) */
+  const hediye=['🌹','🫰','🧴','🍩','🧢','🕶️'];
+  const x=draws()?['✏️ çizgi ekler','💡 ipucu verir','⏳ +20 saniye','🎨 resmi boyar']
+    :G.type==='cross'?['🔤 harf açar','🔤 2 harf açar','⏳ +20 saniye','🔤 5 harf açar']
+    :G.type==='search'?['💡 ipucu verir','💡 2 ipucu','⏳ +20 saniye','💡 3 ipucu']
+    :['🔤 harf açar','💡 ipucu verir','⏳ +20 saniye','🌟 büyük ipucu'];
+  x.push('🃏 3 kat puan','👑 altın tur');
+  $('#gifts').innerHTML='<h5>🎁 HEDİYE SÜRPRİZLERİ</h5>'+TIERS.map((t,i)=>`<div class="g glass"><b>${hediye[i]}</b><i>➜</i><span>${x[i]}</span></div>`).join('')}
 giftCards();
 function gift(u,name,coins,count=1){
   let i=0;TIERS.forEach((t,k)=>{if(coins>=t[0])i=k});
   const total=coins*count,odul=Math.min(500,total*5);(fans[u.id]??={name:u.name,pic:u.pic,thumb:u.thumb,c:0}).c+=total;vip[u.id]=3;board();
+  if(molaCoz)toast(`💛 Teşekkürler ${u.name}!`,'gift');
   const apply=()=>{if(!G.play){queue.push(apply);return}
     G.odul=Math.min(1500,G.odul+odul);
     let msg;for(let k=0;k<Math.min(count,5);k++)msg=TIERS[i][2](u)||msg;
     if(!msg){addScore(u,total*10);msg=`+${total*10} bonus puan`}
-    toast(`${TIERS[i][1]} ${u.name}${count>1?' ×'+count:''}\n${msg} 💛`,'gift');
+    toast(`💛 Teşekkürler ${u.name}!${count>1?' ×'+count:''}\n${TIERS[i][1]} ${msg}`,'gift');
     const c=$('#gifts').querySelectorAll('.g')[i];c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');burst(10+Math.min(total,60)/2,TIERS[i][1]);beep([659,988,1319],'square',.07)};
   apply()}
 function like(n,total){const before=Math.floor(likes/300);likes+=n;hearts=total>0?Math.max(hearts,total):hearts+n;statusLine();if(Math.floor(likes/300)>before&&openLetter())toast('✨ Bedava harf açıldı')}
 
 /* ---- arada çıkan küçük yazılar (logonun üstünde) ---- */
-const NOTES=['✍️ Cevabı yoruma yazın, lider tablosuna girin','👋 Hoş geldiniz canlar!','🧩 Sırada her türden bulmaca var','🏆 En çok puanı toplayan zafer basamağına çıkar','💛 Katılan herkese teşekkürler'];
+const NOTES=['✍️ Cevabı yoruma yazın, lider tablosuna girin','👋 Hoş geldiniz canlar!','🧩 Sırada her türden bulmaca var','🏆 En çok puanı toplayan zafer basamağına çıkar','💛 Katılan herkese teşekkürler','🙏 Yazan, oynayan herkese teşekkürler'];
 let noteI=0,noteT,noteAt=0;
 function note(t){const n=$('#note');n.textContent=t;n.style.right=Math.max(40,n.parentElement.getBoundingClientRect().right-$('#status').getBoundingClientRect().left+6)+'px';n.classList.add('show');noteAt=Date.now();clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('show'),6000)}
 setInterval(()=>{if(G.run&&Date.now()-noteAt>40000)note(NOTES[noteI++%NOTES.length])},2000);
 const follow=name=>note(`💛 ${name} takip etti, teşekkürler!`);
+const share=name=>note(`🙌 ${name} yayını paylaştı, teşekkürler!`);
+/* TikTok uyarı ya da kısıtlama mesajı yollarsa saatli küçük simge yanar; dokununca kapanır */
+const uyar=()=>{const b=$('#bWarn');b.innerHTML='⚠️<small>'+new Date().toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})+'</small>';b.classList.add('show');document.body.classList.add('warn')};
 
 /* ---- Euler Stream ---- */
 let ws,retry,tries=0,combos=new Map(),seen=new Set(),heard=0,hearts=0,watching=null,demoOn=false,lastData=0,live=false;
@@ -3593,6 +4124,9 @@ function viewers(type,d){const v=type==='WebcastRoomUserSeqMessage'?d.viewerCoun
 /* profil fotoğrafı: önce en büyük boy, açılmazsa küçük boy */
 function picsOf(u){return[u.avatarLarge,u.profilePictureLarge,u.avatarMedium,u.profilePictureMedium,u.avatarThumb,u.profilePicture,u.profilePictureUrl]
   .map(a=>typeof a==='string'?a:a&&(a.urlList||a.url||a.urls)).flat().filter(x=>typeof x==='string'&&x.startsWith('http'))}
+/* hediye mesajındaki görsel adresi (alan adı kaynağa göre değişebiliyor) */
+const giftPic=(d,g)=>[g.image,g.giftImage,g.icon,d.giftDetails?.giftImage,g.giftPictureUrl,d.giftPictureUrl]
+  .map(a=>typeof a==='string'?a:a&&(a.urlList||a.url_list||a.mUrls||a.urls||a.url)).flat().find(x=>typeof x==='string'&&x.startsWith('http'));
 function userOf(d){const u=d.user||d,l=picsOf(u);
   const id=String(u.uniqueId||u.displayId||u.userId||u.id||u.nickname||'?');return clean({id,name:u.nickname||id,pic:l[0],thumb:l[l.length-1]})}
 function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msgId;
@@ -3602,11 +4136,14 @@ function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msg
   else if(type==='WebcastGiftMessage'){
     const u=userOf(d),g=d.gift||d.giftDetails||d.extendedGiftInfo||{},x=d.giftDetails||{};
     const coins=+(g.diamondCount||x.diamondCount||d.diamondCount||1),name=g.name||x.giftName||g.giftName||d.giftName||'hediye';
+    if(/live\s*fest/i.test(name)){const res=giftPic(d,g);if(res)store.set('festPic',res)}
     const rc=+d.repeatCount||1,k=[u.id,d.giftId||g.id,d.groupId].join(':'),delta=rc-(combos.get(k)||0);
     if(delta>0){combos.set(k,rc);gift(u,name,coins,delta)}
     if(+d.repeatEnd)setTimeout(()=>combos.delete(k),3000);
   }else if(type==='WebcastLikeMessage')like(+(d.likeCount||d.count||1),+(d.totalLikeCount||d.total||0));
-  else if(type==='WebcastSocialMessage'&&/follow/i.test(JSON.stringify(d.common?.displayText||d.displayType||'')))follow(userOf(d).name);
+  else if(type==='WebcastSocialMessage'){const t=JSON.stringify(d.common?.displayText||d.displayType||'');if(/follow/i.test(t))follow(userOf(d).name);else if(/share/i.test(t))share(userOf(d).name)}
+  else if(type==='WebcastShareMessage')share(userOf(d).name);
+  else if(type==='WebcastPerceptionMessage'||(type==='WebcastControlMessage'&&(+d.action===4||/SUSPEND/i.test(d.action)))||(type==='WebcastNoticeMessage'&&(d.violationReason||d.violation_reason)))uyar();
 }
 const ERR={4400:'Geçersiz ayar',4401:'API anahtarı hatalı',4403:'Bu yayın için yetki yok',4404:'Yayın kapalı',4005:'Yayın bitti',4429:'Çok fazla bağlantı',4006:'Mesaj gelmedi',4500:'TikTok bağlantıyı kesti',4555:'Bağlantı süresi doldu',4556:'Yayın verisi alınamadı',4557:'Yayın bilgisi alınamadı'};
 function connect(){
@@ -3647,8 +4184,13 @@ addEventListener('resize',()=>{fit();if(G.run&&G.type){G.type==='word'?tiles(!G.
 function load(){$('#iUser').value=cfg.user;$('#iKey').value=cfg.key;$('#iTime').value=cfg.time;$('#iSound').checked=cfg.sound;$('#iSafe').checked=cfg.safe;$('#iWords').value=cfg.words;$('#iBan').value=cfg.ban;
   document.body.classList.toggle('safe',cfg.safe)}
 function save(){Object.assign(cfg,{user:$('#iUser').value,key:$('#iKey').value,time:+$('#iTime').value||60,sound:$('#iSound').checked,safe:$('#iSafe').checked,words:$('#iWords').value,ban:$('#iBan').value});store.set('cfg',cfg);document.body.classList.toggle('safe',cfg.safe);WORDS=words();board()}
-function go(){save();try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}keepAwake();$('#set').classList.remove('show');if(!G.run){G.run=true;noteAt=Date.now()-32000;nextRound()}}
-function stop(){hideSon();closeDrawer();G.run=G.play=false;G.n++;queue=[];$('#splash').className='';clearWipe();$('#note').classList.remove('show');hideWin();$('#mname').textContent='Durduruldu';$('#msec').textContent=''}
+function go(){save();try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}keepAwake();$('#set').classList.remove('show');if(!G.run){molaKur();board();G.run=true;noteAt=Date.now()-32000;nextRound()}}
+/* hediye tablosu ekranda sürekli durmaz: 🎁 düğmesine basınca 20 saniye görünür */
+let giftT;
+function hideGifts(){clearTimeout(giftT);$('#gifts').classList.remove('show')}
+$('#bGift').onclick=()=>{if($('#gifts').classList.contains('show'))return hideGifts();$('#gifts').classList.add('show');giftT=setTimeout(hideGifts,20000)};
+$('#bWarn').onclick=()=>{$('#bWarn').classList.remove('show');document.body.classList.remove('warn')};
+function stop(){hideSon();molaKapat();closeDrawer();hideGifts();G.run=G.play=false;G.n++;queue=[];$('#splash').className='';clearWipe();$('#note').classList.remove('show');hideWin();$('#mname').textContent='Durduruldu';$('#msec').textContent=''}
 /* ---- gizli bölme: "KELİME ARENA" yazısına 1 sn basılı tut ---- */
 let holdT,drawerT;
 function closeDrawer(){clearTimeout(drawerT);$('#gizli').classList.remove('show')}
@@ -3677,6 +4219,8 @@ function endShow(){
   const pod=son.querySelector('.s-pod');
   for(const n of[2,1,3])if(best[n-1])pod.append(step(best[n-1],n));
   if(!best.length)pod.innerHTML='<div class="s-none">Bu kez puan alan olmadı.<br>Bir dahaki yayında görüşürüz!</div>';
+  const tes=Object.values(fans).sort((a,b)=>b.c-a.c).slice(0,6).map(f=>clean(f).name);
+  if(tes.length){const p=document.createElement('p');p.textContent='💝 Teşekkürler: '+tes.join(', ');son.insertBefore(p,son.querySelector('.s-time'))}
   son.classList.add('show');
   sonT=[setTimeout(()=>{burst(220);beep([523,659,784,1047,784,1047,1319],'triangle',.16);sonFx=setInterval(()=>burst(60),4000)},1700),
     setTimeout(()=>{hideSon();ended()},SON_SN*1000)];
@@ -3688,6 +4232,48 @@ function ended(){
   $('#hint').className='off';$('#mname').textContent='Yayın bitti';$('#msec').textContent='';$('#bar i').style.transform='scaleX(0)';
 }
 $('#bEnd').onclick=endShow;
+/* ---- zafer turu: tur arasında nefeslik kutlama, 30 sn sonra oyun kendiliğinden sürer ---- */
+const TAC=`<svg class="m-tac" viewBox="0 0 128 92" aria-hidden="true"><defs><linearGradient id="altinTac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c7"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#d98200"/></linearGradient></defs><g fill="url(#altinTac)" stroke="#fff2ad" stroke-width="2.5" stroke-linejoin="round"><path d="M14 72L8 26L38 48L64 11L90 48L120 26L114 72Z"/><rect x="14" y="72" width="100" height="16" rx="6"/><circle cx="8" cy="22" r="7"/><circle cx="64" cy="10" r="8"/><circle cx="120" cy="22" r="7"/></g><g stroke="#fff" stroke-width="1.5"><circle cx="64" cy="54" r="9" fill="#7b2cff"/><circle cx="37" cy="61" r="5.5" fill="#b36bff"/><circle cx="91" cy="61" r="5.5" fill="#b36bff"/></g><g fill="#fff"><circle cx="31" cy="80" r="3"/><circle cx="47.5" cy="80" r="3"/><circle cx="64" cy="80" r="3"/><circle cx="80.5" cy="80" r="3"/><circle cx="97" cy="80" r="3"/></g></svg>`;
+let molaT=[],molaCoz=null,destekT;
+function molaKapat(bitti=false){molaT.forEach(clearTimeout);molaT=[];clearTimeout(destekT);$('#mola').classList.remove('show');const c=molaCoz;molaCoz=null;c?.(bitti)}
+/* süre dolunca ya da “Devam”a basılınca true, tur durdurulur/geçilirse false döner */
+function zaferTuru(baslik){
+  molaKapat();hideWin();hideGifts();
+  const ilk=Object.entries(scores).filter(([,x])=>x.p>0).sort((a,b)=>b[1].p-a[1].p).slice(0,5).map(([id,x])=>clean({...x,id}));
+  if(!ilk.length)return Promise.resolve(true);
+  const el=(tag,cls,text)=>{const d=document.createElement(tag);if(cls)d.className=cls;if(text!==undefined)d.textContent=text;return d};
+  const resim=(cls,u)=>{const d=el('div',cls,initial(u.name));if(u.pic)d.append(photo(u));return d};
+  const puan=u=>u.p.toLocaleString('tr')+' puan';
+  const m=$('#mola');m.classList.remove('destekli');m.replaceChildren(el('div','m-isik'),el('div','m-rozet',baslik),el('h2','','ZAFER TURU'));
+  const kral=el('div','m-kral'),cerceve=el('div','m-cerceve');
+  cerceve.append(resim('m-av',ilk[0]),...['✨','⭐','✨','⭐'].map(y=>el('b','',y)));
+  kral.innerHTML=TAC;kral.append(cerceve,el('div','m-ad',ilk[0].name),el('div','m-puan',puan(ilk[0])));m.append(kral);
+  if(ilk[1]){const iki=el('div','m-iki');
+    for(const n of[2,3]){const u=ilk[n-1];if(!u)continue;const k=el('div','m-kisi m-'+n),y=el('div');y.append(el('span','',(n===2?'🥈 ':'🥉 ')+u.name),el('em','',puan(u)));k.append(resim('m-kav',u),y);iki.append(k)}
+    m.append(iki)}
+  if(ilk[3]){const l=el('div','m-liste');ilk.slice(3).forEach((u,i)=>{const r=el('div');r.append(el('b','',(i+4)+'.'),el('span','',u.name),el('b','',u.p.toLocaleString('tr')));l.append(r)});m.append(l)}
+  const tes=Object.values(fans).sort((a,b)=>b.c-a.c).slice(0,5).map(f=>clean(f).name);
+  m.append(el('p','m-tesekkur',tes.length?'💝 Teşekkürler: '+tes.join(', '):'Katılan herkese teşekkürler 💛'));
+  /* destek hediyeleri yalnızca bu ekranda, düğmeye basınca 20 sn; süre yetmiyorsa mola o kadar uzar */
+  const destek=el('div','m-destek');
+  /* LIVE Fest 2026 kampanyası 21 Aralık'ta (UTC) bitiyor; sonrasında kutusu kendiliğinden kalkar */
+  const fest=Date.now()<Date.UTC(2026,11,22);
+  destek.innerHTML='<h5>YAYINA DESTEK</h5><div class="d-uc'+(fest?' fest':'')+'">'+[['🫶','Beni Sev'],fest&&['🎪','LIVE FEST 26','one'],['🎮','GG']].filter(Boolean).map(([g,ad,c=''])=>`<div class="d-bir ${c}"><b>${g}</b><span>${ad}</span></div>`).join('')+'</div><p>Hediyen sıradaki turda işe yarar · teşekkürler 💛</p>';
+  const gorsel=store.get('festResim','')||store.get('festPic',''),kutu=destek.querySelector('.one b');
+  if(gorsel&&kutu){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onload=()=>kutu.replaceChildren(i);i.src=gorsel} // açılmazsa emoji kalır
+  const alt=el('div'),bar=el('div','m-bar'),dolu=el('i'),sure=el('div','m-sure'),dugme=el('div','m-dugme'),devam=el('button','','▶ Devam'),sev=el('button','','💜 Destek');
+  bar.append(dolu);devam.id='bDevam';devam.onclick=()=>molaKapat(true);sev.id='bSev';dugme.append(devam,sev);alt.append(bar,sure,dugme);m.append(destek,alt);
+  const bas=Date.now();let son=bas+MOLA_SN*1000;
+  sev.onclick=()=>{clearTimeout(destekT);if(m.classList.toggle('destekli')){son=Math.max(son,Date.now()+20000);destekT=setTimeout(()=>m.classList.remove('destekli'),20000)}};
+  const say=()=>{const kalan=son-Date.now(),k=Math.max(0,Math.ceil(kalan/1000));sure.textContent=`Oyun ${k} sn sonra devam ediyor`;dolu.style.transform=`scaleX(${Math.max(0,kalan/(son-bas))})`;if(k<=0)return molaKapat(true);molaT.push(setTimeout(say,250))};
+  const ALTIN_MOR=[46,272,41,285,50],kutla=()=>{burst(70,0,ALTIN_MOR);molaT.push(setTimeout(kutla,4500))};
+  return new Promise(res=>{molaCoz=res;m.classList.add('show');say();
+    molaT.push(setTimeout(()=>{burst(200,0,ALTIN_MOR);burst(20,'👑');beep([523,659,784,1047,784,1047,1319],'triangle',.16);molaT.push(setTimeout(kutla,4500))},900))})
+}
+/* gizli bölmedeki düğme: istediğin an zafer turu aç, bitince yeni soruyla devam */
+$('#bMola').onclick=async()=>{closeDrawer();if(!G.run)return;if(!enYuksek())return note('Henüz puan alan yok');
+  const id=++G.n;G.play=false;$('#splash').className='';clearWipe();
+  if(await zaferTuru('🏆 LİDERLİK MOLASI')&&G.run&&G.n===id)nextRound()};
 $('#bEndX').onclick=closeDrawer;
 
 $('#gear').onclick=()=>$('#set').classList.add('show');
@@ -3697,7 +4283,15 @@ $('#bConnect').onclick=()=>{save();if(!cfg.user.trim()||!cfg.key.trim())return a
 $('#bDemo').onclick=()=>{if(!confirm('Demo modu sahte yorum, takip ve hediye üretir. TikTok yayınındayken açma! Yine de açılsın mı?'))return;disconnect();go();startDemo()};
 $('#bStop').onclick=()=>{stopDemo();disconnect();stop();$('#set').classList.remove('show')};
 $('#bSkip').onclick=()=>{$('#set').classList.remove('show');if(G.run)nextRound()};
-$('#bReset').onclick=()=>{if(confirm('Skorlar silinsin mi?')){scores={};store.set('scores',scores);board()}};
+$('#bFest').onclick=()=>$('#iFest').click();
+$('#iFest').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const i=new Image(),adres=URL.createObjectURL(f);
+  i.onload=()=>{const n=192,c=document.createElement('canvas'),k=Math.min(n/i.naturalWidth,n/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;
+    c.width=c.height=n;c.getContext('2d').drawImage(i,(n-w)/2,(n-h)/2,w,h);URL.revokeObjectURL(adres);
+    store.set('festResim',c.toDataURL('image/png'));$('#bFest').textContent='✅ Resim eklendi'};
+  i.onerror=()=>{URL.revokeObjectURL(adres);$('#bFest').textContent='⚠️ Resim açılamadı'};i.src=adres};
+$('#bFestSil').onclick=()=>{store.set('festResim','');store.set('festPic','');$('#bFest').textContent='🖼️ LIVE Fest resmi seç'};
+$('#bReset').onclick=()=>{if(confirm('Skorlar silinsin mi?')){scores={};store.set('scores',scores);molaKur();board()}};
 load();theme('kelime');board();$('#set').classList.add('show');
 
 /* ---- ekran boyu: iOS ana ekran uygulaması bazen sayfayı ekrandan kısa açıyor ---- */
