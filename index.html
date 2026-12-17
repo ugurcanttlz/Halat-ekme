@@ -88,7 +88,7 @@ body.m-cizim #bottom{flex-basis:clamp(116px,17vh,150px)}
 body.big #gifts h5{display:none}
 .g{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 2px;line-height:1.3;white-space:nowrap}
 .g b{font-size:12px;background:var(--gold);color:#2a1500;border-radius:99px;padding:0 6px}
-.g span{font-size:14px;font-weight:900}
+.g span{font-size:13.5px;font-weight:900}
 .g.glass{border-radius:13px;border:2px solid rgba(255,255,255,.3)}
 .g.pulse{animation:pulse 1.1s}
 @keyframes pulse{40%{transform:scale(1.07);border-color:var(--gold);box-shadow:0 0 18px var(--gold)}}
@@ -3542,16 +3542,16 @@ const TIERS=[ /* min jeton, ikon, etki */
  [5,'💡',u=>{if(G.type!=='word'){const k=many(2);return k&&unit(k)}
    const a=draws()&&moreInk(2),b=extraHint();return(a||b)&&(a?'çizgi ve ipucu açtı':'gizli ipucunu açtı')}],
  [10,'⏳',u=>{G.end+=20000;G.dur=Math.max(G.dur,(G.end-Date.now())/1000);G.grace=false;
-   const a=draws()?moreInk(1):G.type!=='word'&&openLetter();return'+20 saniye'+(a?draws()?' ve 1 çizgi':' ve 1 ipucu':'')+' ekledi'}],
+   const a=draws()?moreInk(1):G.type!=='word'&&openLetter();return'+20 sn'+(a?draws()?' ve 1 çizgi':' ve 1 ipucu':'')+' ekledi'}],
  [30,'🎨',u=>bigHint()&&(draws()?'resmin TAMAMINI boyadı':'DEV İPUCU açtı')],
  [99,'🃏',u=>{jokers[u.id]=(jokers[u.id]||0)+1;return'JOKER kazandı! Yoruma “joker” yaz'}],
  [199,'👑',u=>{forced.push('altin');return'sıradaki turu ALTIN TUR yaptı'}]];
 /* hediye kartları her bölümde ne açtığını söyler */
 function giftCards(){
-  const x=draws()?['+2 çizgi','ipucu','+20 saniye','resmi boya']
-    :G.type==='cross'?['1 harf','2 harf','+20 saniye','5 harf']
-    :G.type==='search'?['1 ipucu','2 ipucu','+20 saniye','3 ipucu']
-    :['1 harf','ipucu','+20 saniye','dev ipucu'];
+  const x=draws()?['+2 çizgi','ipucu','+20 sn','resmi boya']
+    :G.type==='cross'?['1 harf','2 harf','+20 sn','5 harf']
+    :G.type==='search'?['1 ipucu','2 ipucu','+20 sn','3 ipucu']
+    :['1 harf','ipucu','+20 sn','dev ipucu'];
   x.push('joker 3×','altın tur');
   $('#gifts').innerHTML='<h5>🎁 HEDİYELER NE YAPAR?</h5>'+TIERS.map((t,i)=>`<div class="g glass"><b>🪙${t[0]}</b><span>${x[i]}</span></div>`).join('')}
 giftCards();
