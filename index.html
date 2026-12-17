@@ -83,20 +83,22 @@ body.m-cizim #bottom{flex-basis:clamp(116px,17vh,150px)}
 .f5{background:#00897b!important}.f6{background:#c62828!important}.f0{background:#ff3d81!important}.f1{background:#00a86b!important}.f2{background:#ff8f00!important}.f3{background:#2979ff!important}.f4{background:#aa00ff!important}
 .wc.miss{background:rgba(255,255,255,.55);color:#2a0a52}
 @media (max-height:700px){#emo{font-size:52px}#emo.tema{font-size:28px}}
-#gifts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:none}
-.g{padding:9px 0;text-align:center;line-height:1.3;white-space:nowrap}
-.g b{display:block;font-size:13px}
-.g small{color:var(--gold);font-size:11px;font-weight:800;display:block}
+#gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none}
+#gifts h5{grid-column:1/-1;font-size:11.5px;letter-spacing:.8px;text-align:center;font-weight:900}
+body.big #gifts h5{display:none}
+.g{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 2px;line-height:1.3;white-space:nowrap}
+.g b{font-size:12px;background:var(--gold);color:#2a1500;border-radius:99px;padding:0 6px}
+.g span{font-size:14px;font-weight:900}
 .g.glass{border-radius:13px;border:2px solid rgba(255,255,255,.3)}
 .g.pulse{animation:pulse 1.1s}
 @keyframes pulse{40%{transform:scale(1.07);border-color:var(--gold);box-shadow:0 0 18px var(--gold)}}
 .g.hit{animation:hit .7s}
 @keyframes hit{30%{transform:scale(1.18);background:var(--a)}}
-#bottom{flex:0 0 clamp(138px,21vh,190px);min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;gap:6px}
+#bottom{flex:0 0 clamp(120px,19vh,170px);min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;gap:6px}
 #bottom>div{padding:8px 9px;overflow:hidden;min-height:0;display:flex;flex-direction:column}
 #top,#feed{flex:1;min-height:0;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;overflow:hidden}
 body.big #tiles{display:none}
-body.big #bottom{flex:0 0 clamp(96px,14vh,128px)}
+body.big #bottom{flex:0 0 clamp(84px,12vh,104px)}
 h3{font-size:10.5px;letter-spacing:1px;opacity:.75;margin-bottom:5px}
 .row{display:flex;align-items:center;gap:6px;width:100%;flex:none;font-size:12.5px;margin-bottom:4px;animation:in .3s}
 .row span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -104,6 +106,7 @@ h3{font-size:10.5px;letter-spacing:1px;opacity:.75;margin-bottom:5px}
 @keyframes in{from{opacity:0;transform:translateX(-14px)}}
 #toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 4px);z-index:25;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .tm{padding:9px 14px;border-radius:16px;font-weight:800;font-size:13.5px;background:linear-gradient(90deg,var(--b),var(--a));box-shadow:0 6px 24px rgba(0,0,0,.45);animation:pop 3s forwards}
+.tm.gift{white-space:pre-line;font-size:16px;line-height:1.3;text-align:center;border:2px solid var(--gold)}
 @keyframes pop{0%{opacity:0;transform:translateX(-110%)}10%{opacity:1;transform:translateX(3%)}15%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
 #splash{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #splash.show{display:flex}
@@ -223,14 +226,18 @@ body.m-bulmaca .clues .done,body.m-hazine .clues .done{color:#8a5300}
 .s-time{width:min(55%,210px);height:4px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.14)}
 .s-time i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:sTime 30s linear both}
 @keyframes sTime{to{transform:scaleX(0)}}
-/* iPhone ana ekran uygulaması sayfayı ekrandan kısa ölçerse fark kadar aşağı uzat (--gap) */
-body{height:calc(100% + var(--gap,0px))}
-#fx{height:calc(100% + var(--gap,0px))}
-body::after,#set,#son,#win,#splash,#wipe{bottom:calc(-1 * var(--gap,0px))}
+/* iPhone ana ekran uygulaması: üstteki sistem bulanıklığından aşağıda başla */
+body.ios-app:not(.safe) #app{padding-top:calc(env(safe-area-inset-top) + 24px)}
+body.ios-app #toast{top:calc(env(safe-area-inset-top) + 24px)}
+/* sayfa ekrandan kısaysa: alt boşluğu küçült, alttaki şeritle aynı renge geçiş yap */
+body.short #app{padding-bottom:6px}
+#fade{position:fixed;left:0;right:0;bottom:0;height:110px;pointer-events:none;background:linear-gradient(transparent,var(--base));display:none}
+body.short #fade{display:block}
+body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
 </style>
 </head>
 <body class="safe">
-<div id="bg"></div>
+<div id="bg"></div><div id="fade"></div>
 <canvas id="fx"></canvas>
 <div id="app">
   <header><div class="logo">KELİME ARENA</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="status">⚪ Bağlı değil</div><button id="gear">⚙️</button></div><div id="note"></div><div id="gizli"><button id="bEnd">🏁 Yayını Bitir</button><button id="bEndX">✕</button></div></header>
@@ -247,7 +254,7 @@ body::after,#set,#son,#win,#splash,#wipe{bottom:calc(-1 * var(--gap,0px))}
 <div id="splash"></div>
 <div id="son"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v13</h2>
+  <h2>⚙️ Yayın Paneli · v14</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
@@ -3235,7 +3242,7 @@ const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;
 function size(){const d=Math.min(3,devicePixelRatio||2),w=Math.round((cv.clientWidth||innerWidth)*d),h=Math.round((cv.clientHeight||innerHeight)*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cx.setTransform(d,0,0,d,0,0)}size();
 function burst(n=90,ch){for(let i=0;i<n&&P.length<400;i++)P.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.42,vx:(Math.random()-.5)*13,vy:-Math.random()*13-2,l:90+Math.random()*40,r:Math.random()*6,h:Math.random()*360,ch});if(!raf)tick()}
 function tick(){size();cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.vx*=.98;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);if(p.ch){cx.font='24px system-ui';cx.fillText(p.ch,0,0)}else{cx.fillStyle=`hsl(${p.h} 95% 62%)`;cx.fillRect(-4,-6,8,12)}cx.restore()}raf=P.length?requestAnimationFrame(tick):0}
-function toast(t){const d=document.createElement('div');d.className='tm';d.textContent=t;const box=$('#toast'),s=$('#status').getBoundingClientRect();box.style.right=(s.width?Math.max(12,innerWidth-s.left+6):12)+'px';box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),3000)}
+function toast(t,cls){const d=document.createElement('div');d.className='tm'+(cls?' '+cls:'');d.textContent=t;const box=$('#toast'),s=$('#status').getBoundingClientRect();box.style.right=(s.width?Math.max(12,innerWidth-s.left+6):12)+'px';box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),3000)}
 const initial=n=>{const s=String(n||'?');return up((s.match(/[\p{L}\p{N}]/u)||Array.from(s))[0])};
 
 /* ---- kazanan kartı ---- */
@@ -3277,7 +3284,7 @@ function clearWipe(){clearTimeout(wipeT);const w=$('#wipe');w.className='';w.inn
 function wipeIn(mode){
   clearWipe();const w=$('#wipe'),fx=fxOf(mode),p=PAL[mode];w.className='show '+fx+' w-'+mode;
   if(fx==='circle')w.style.background=`radial-gradient(circle at 50% 45%,${p[1]},${p[3]} 75%)`;
-  if(fx==='tiles'){const size=innerWidth/6,rows=Math.ceil(document.body.clientHeight/size);
+  if(fx==='tiles'){const size=innerWidth/6,rows=Math.ceil(innerHeight/size);
     for(let y=0;y<rows;y++)for(let x=0;x<6;x++){const t=document.createElement('i');t.style.animationDelay=(x+y)*40+'ms';if(Math.random()<.3)t.className='k';
       if(mode==='avi')t.textContent='ABCDEFGHİKLMNOPRSTUYZ'[rnd(21)];w.append(t)}}
   if(fx==='paint')w.innerHTML=['#00c853','#00b0ff','#ffd23f','#ff3d81','#7b2cff','#00bfa5'].map((c,i)=>`<i style="top:${i*17-5}%;background:${c};animation-delay:${i*80}ms"></i>`).join('');
@@ -3493,7 +3500,7 @@ async function finish(winner,pts,notes=[]){
     if(best){wait=8000;showWin(best.u,'BULMACA ŞAMPİYONU',`${best.n} kelime buldu`,best.p)}}
   await sleep(wait);if(G.run&&G.n===id)nextRound()}
 setInterval(()=>{if(!G.play)return;const left=Math.max(0,(G.end-Date.now())/1000),r=Math.min(1,left/G.dur),s=Math.ceil(left);
-  $('#bar i').style.transform=`scaleX(${r})`;$('#msec').textContent=(G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`)+(G.odul?` · 🎁${G.odul}`:'');
+  $('#bar i').style.transform=`scaleX(${r})`;$('#msec').textContent=(G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`);
   const plan=G.type!=='word'?[.65,.52,.42,.32,.24,.16,.08]:G.mode==='zor'?[.3]:[.5,.25];
   if(G.step<plan.length&&r<plan[G.step]){G.step++;openLetter()}
   if(G.type==='word'&&G.R.draw){const n=G.drawAll,auto=Math.max(CIZ2[G.R.w]?2:1,Math.ceil(Math.min(1,(1-r)/.5)*n*.7));
@@ -3541,12 +3548,12 @@ const TIERS=[ /* min jeton, ikon, etki */
  [199,'👑',u=>{forced.push('altin');return'sıradaki turu ALTIN TUR yaptı'}]];
 /* hediye kartları her bölümde ne açtığını söyler */
 function giftCards(){
-  const x=draws()?['+2 çizgi','ipucu','+20 sn','boyama']
-    :G.type==='cross'?['1 harf','2 harf','+20 sn','5 harf']
-    :G.type==='search'?['1 kelime','2 kelime','+20 sn','3 iz']
-    :['1 harf','ipucu','+20 sn','dev ipucu'];
-  x.push('joker','altın tur');
-  $('#gifts').innerHTML=TIERS.map((t,i)=>`<div class="g glass"><b>${t[1]} ${t[0]}+</b><small>${x[i]}</small></div>`).join('')}
+  const x=draws()?['+2 çizgi','ipucu','+20 saniye','resmi boya']
+    :G.type==='cross'?['1 harf','2 harf','+20 saniye','5 harf']
+    :G.type==='search'?['1 ipucu','2 ipucu','+20 saniye','3 ipucu']
+    :['1 harf','ipucu','+20 saniye','dev ipucu'];
+  x.push('joker 3×','altın tur');
+  $('#gifts').innerHTML='<h5>🎁 HEDİYELER NE YAPAR?</h5>'+TIERS.map((t,i)=>`<div class="g glass"><b>🪙${t[0]}</b><span>${x[i]}</span></div>`).join('')}
 giftCards();
 function gift(u,name,coins,count=1){
   let i=0;TIERS.forEach((t,k)=>{if(coins>=t[0])i=k});
@@ -3555,8 +3562,8 @@ function gift(u,name,coins,count=1){
     G.odul=Math.min(1500,G.odul+odul);
     let msg;for(let k=0;k<Math.min(count,5);k++)msg=TIERS[i][2](u)||msg;
     if(!msg){addScore(u,total*10);msg=`+${total*10} bonus puan`}
-    toast(`${TIERS[i][1]} ${u.name} ${name}${count>1?' x'+count:''} → ${msg} · ödül +${odul} 🎁 · teşekkürler 💛`);
-    const c=$('#gifts').children[i];c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');burst(10+Math.min(total,60)/2,TIERS[i][1]);beep([659,988,1319],'square',.07)};
+    toast(`${TIERS[i][1]} ${u.name}${count>1?' ×'+count:''}\n${msg} 💛`,'gift');
+    const c=$('#gifts').querySelectorAll('.g')[i];c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');burst(10+Math.min(total,60)/2,TIERS[i][1]);beep([659,988,1319],'square',.07)};
   apply()}
 function like(n,total){const before=Math.floor(likes/300);likes+=n;hearts=total>0?Math.max(hearts,total):hearts+n;statusLine();if(Math.floor(likes/300)>before&&openLetter())toast('✨ Bedava harf açıldı')}
 
@@ -3690,16 +3697,14 @@ $('#bSkip').onclick=()=>{$('#set').classList.remove('show');if(G.run)nextRound()
 $('#bReset').onclick=()=>{if(confirm('Skorlar silinsin mi?')){scores={};store.set('scores',scores);board()}};
 load();theme('kelime');board();$('#set').classList.add('show');
 
-/* ---- ekran boyu: klavye kapanınca iOS bazen eski boya dönmüyor ---- */
+/* ---- ekran boyu: iOS ana ekran uygulaması bazen sayfayı ekrandan kısa açıyor ---- */
 const probe=document.createElement('i');probe.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)';document.body.append(probe);
 const typing=()=>!!document.activeElement?.matches('textarea,input:not([type=checkbox])');
 function shortBy(){if(!navigator.standalone||typing()||innerHeight<=innerWidth)return 0;
   const sat=parseFloat(getComputedStyle(probe).paddingTop)||0,g=screen.height-innerHeight;return g>1&&g<=sat+4?g:0}
-let gapNow=0;
-function fit(){const g=shortBy();if(g!==gapNow){gapNow=g;document.documentElement.style.setProperty('--gap',g+'px')}size()}
-addEventListener('focusout',()=>setTimeout(()=>{
-  if(shortBy()){const s=$('#set'),y=s.scrollTop,b=document.body;b.style.display='none';void b.offsetHeight;b.style.display='';s.scrollTop=y}
-  fit()},350));
+function fit(){document.body.classList.toggle('short',shortBy()>0);size()}
+document.body.classList.toggle('ios-app',!!navigator.standalone);
+addEventListener('focusout',()=>setTimeout(fit,350));
 setInterval(fit,1500);fit();
 
 </script>
