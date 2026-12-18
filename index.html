@@ -34,6 +34,11 @@ body.emoji{--a:#f50057;--b:#ff9100;--c:#ffea00}
 #vb.off{pointer-events:none;filter:grayscale(1)}
 #vb.off #vbM{opacity:.3}
 #vb.gizle{display:none}
+/* v22: ses motoru takılınca altta beliren kırmızı uyarı */
+#sesYok{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:36;display:none;transform:translateX(-50%);padding:9px 15px;border-radius:999px;background:#c4001d;color:#fff;font-weight:900;font-size:13px;white-space:nowrap;border:2px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.55);animation:sesNabiz 1.2s ease-in-out infinite}
+#sesYok.show{display:block}
+@keyframes sesNabiz{50%{transform:translateX(-50%) scale(1.06)}}
+#sysPre{max-height:42vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font:11px/1.4 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;margin:6px 0 8px}
 #vbI{flex:none;width:32px;height:28px;padding:0;border:0;background:none;font-size:17px;line-height:28px;color:#fff;-webkit-tap-highlight-color:transparent;pointer-events:none}
 #vbT{position:relative;flex:1 1 0;min-height:0;width:12px;margin:11px 0;border-radius:6px;background:rgba(255,255,255,.2)}
 #vbF{position:absolute;left:0;right:0;bottom:0;border-radius:6px;background:linear-gradient(0deg,var(--b),var(--c))}
@@ -350,12 +355,13 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
 <div id="kose"></div>
 <div id="toast"></div>
 <div id="vb"><div id="vbM"><i id="vbMi"></i></div><div id="vbP"><button id="vbI" type="button">🔊</button><div id="vbT"><i id="vbF"></i><b id="vbK"></b></div><span id="vbN">60</span></div></div>
+<div id="sesYok">🔇 Ses durdu · geri açmak için ekrana bir kez dokun</div>
 <div id="wipe"></div>
 <div id="splash"></div>
 <div id="son"></div>
 <div id="mola"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v21</h2>
+  <h2>⚙️ Yayın Paneli · v22</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
@@ -372,6 +378,8 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
   <input type="file" id="iFest" accept="image/*" hidden>
   <button class="btn s" id="bSesDene">🔔 Sesi dene (efekt + müzik)</button>
   <button class="btn s" id="bWarnTest">⚠️ Uyarıyı dene (hediye listesi kapanır, müzik devam eder)</button>
+  <div class="two"><button class="btn s" id="bSys">📋 TikTok sistem mesajları</button><button class="btn s" id="bSysSil">Listeyi temizle</button></div>
+  <pre id="sysPre" hidden></pre>
   <label>Tur süresi (saniye)</label><input id="iTime" type="number" inputmode="numeric">
   <label><input type="checkbox" id="iSound"> 🔔 Ses efektleri (alkış, çan, geçiş sesleri)</label>
   <label><input type="checkbox" id="iMusic"> 🎵 Arka plan müziği (özgün, kodla üretilir)</label>
@@ -4050,6 +4058,9 @@ const MUZ=(()=>{
     kilitle(){locked=true;stop(true)},
     sifirla(){locked=false},
     baslat(){locked=false;if(want&&init()){if(!on){setStyle(want);start()}}},
+    /* v22: ses motoru yenilenince (iPhone'da oyuna dönüşte) müzik yeni motorda yeniden başlar */
+    yenile(){on=false;clearInterval(tid);tid=0;nxt=null;pend=false;bus=dk=NB=null;
+      if(cfg.music&&!locked&&want&&G.run&&init()){setStyle(want);start()}},
     /* ses efektlerinin altında kalmasın: kısa süre kıs */
     duck(h=.18){if(!dk||!on)return;const t=ac.currentTime;dk.gain.cancelScheduledValues(t);dk.gain.setTargetAtTime(.5,t,.015);dk.gain.setTargetAtTime(1,t+h,.25)},
     durum:()=>({on,cur,nxt,bar,loop,kilit:locked,ses:bus?bus.gain.value:0,tr,bt,nota:[Math.min(...LS),Math.max(...LS)]}),
@@ -4416,7 +4427,8 @@ let noteI=0,noteT,noteAt=0;
 function note(t){const n=$('#note');n.textContent=t;n.style.right=Math.max(40,n.parentElement.getBoundingClientRect().right-$('#status').getBoundingClientRect().left+6)+'px';n.classList.add('show');noteAt=Date.now();clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('show'),6000)}
 setInterval(()=>{if(G.run&&Date.now()-noteAt>40000)note(NOTES[noteI++%NOTES.length])},2000);
 /* TikTok uyarı ya da kısıtlama mesajı yollarsa saatli küçük simge yanar; dokununca kapanır */
-const uyar=()=>{const b=$('#bWarn');b.innerHTML='⚠️<small>'+new Date().toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})+'</small>';b.classList.add('show');document.body.classList.add('warn');
+let sonUyari=null;
+const uyar=(neden)=>{sonUyari={z:Date.now(),neden:String(neden||'TikTok uyarısı').replace(/^Webcast|Message$/g,'')};const b=$('#bWarn');b.innerHTML='⚠️<small>'+new Date().toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})+'</small>';b.classList.add('show');document.body.classList.add('warn');
   /* TikTok uyarı yolladı: hediye kutuları kapanır. Müzik susmaz (v20) */
   glLock=true;glAuto=false;hideGifts();$('#mola').classList.remove('destekli');muzBtn()};
 
@@ -4441,6 +4453,20 @@ const giftPic=(d,g)=>[g.image,g.giftImage,g.icon,d.giftDetails?.giftImage,g.gift
   .map(a=>typeof a==='string'?a:a&&(a.urlList||a.url_list||a.mUrls||a.urls||a.url)).flat().find(x=>typeof x==='string'&&x.startsWith('http'));
 function userOf(d){const u=d.user||d,l=picsOf(u);
   const id=String(u.uniqueId||u.displayId||u.userId||u.id||u.nickname||'?');return clean({id,name:u.nickname||id,pic:l[0],thumb:l[l.length-1]})}
+/* ---- TikTok sistem mesajları (v22): sohbet/hediye dışındaki mesajlar kaydedilir (⚙️ › 📋), içinde kısıtlama izi varsa ⚠️ yanar ---- */
+const SIRADAN=/^Webcast(Chat|Gift|Like|Member|Social|RoomUserSeq|Share|Emote(Chat)?|Barrage|Envelope|ImDelete|Caption|GoalUpdate|SubNotify|SubPinEvent|Poll|Question(New)?|RoomPin|OecLiveShopping|SuperFan\w*|Speaker|GiftBroadcast|Capsule|BoostCard|GameRankNotify|ViewerPicksUpdate|PartnershipDropsUpdate|LiveIntro|Intro|RankUpdate|RankText|HourlyRank|Link\w*)Message$/;
+const UYARI_TUR=/Perception|Punish|Violat|Restrict|Suspend|GiftDynamicRestriction|RoomVerify|Warning/i;
+const UYARI_SOZ=/kısıtla|ihlal|askıya|yasakla|engellen|uygun değil|restrict|violat|suspend|ineligible|punish|banned|warning/i;
+const KARSILAMA=/hoş ?geldin|welcome|18 yaş|18 or older|18 years/i;
+let sysLog=store.get('sysLog',[]);if(!Array.isArray(sysLog))sysLog=[];
+function yazilar(o,dr=0,out=[]){if(dr>6||out.length>30)return out;
+  if(typeof o==='string'){const x=o.trim();if(x.length>2&&!/^https?:/i.test(x))out.push(x)}
+  else if(o&&typeof o==='object')for(const[k,v]of Object.entries(o)){if(/url|uri|image|icon|avatar|pic|user|nick|uniqueId|secUid|signature|msgId|logId/i.test(k))continue;yazilar(v,dr+1,out)}
+  return out}
+function sistem(type,d){const t=/^Webcast/.test(type)?yazilar(d).join(' · ').replace(/\s+/g,' ').slice(0,220):'',son=sysLog[0];
+  if(son&&son.t===type&&son.s===t){son.n=(son.n||1)+1;son.z=Date.now()}else{sysLog.unshift({z:Date.now(),t:type,s:t});if(sysLog.length>40)sysLog.length=40}
+  store.set('sysLog',sysLog);
+  if(UYARI_TUR.test(type)||(UYARI_SOZ.test(t)&&!KARSILAMA.test(t)))uyar(type)}
 function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msgId;
   if(type!=='WebcastGiftMessage'&&mid){if(seen.has(mid))return;seen.add(mid);if(seen.size>800)seen.delete(seen.values().next().value)}
   if(type==='WebcastRoomUserSeqMessage'||/^roomInfo$|RoomUpdate/i.test(type))viewers(type,d);
@@ -4455,7 +4481,8 @@ function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msg
   }else if(type==='WebcastLikeMessage')like(+(d.likeCount||d.count||1),+(d.totalLikeCount||d.total||0));
   else if(type==='WebcastSocialMessage'){const t=JSON.stringify(d.common?.displayText||d.displayType||'');if(/follow/i.test(t))follow(userOf(d));else if(/share/i.test(t))share(userOf(d))}
   else if(type==='WebcastShareMessage')share(userOf(d));
-  else if(type==='WebcastPerceptionMessage'||(type==='WebcastControlMessage'&&(+d.action===4||/SUSPEND/i.test(d.action)))||(type==='WebcastNoticeMessage'&&(d.violationReason||d.violation_reason)))uyar();
+  else if(type==='WebcastPerceptionMessage'||(type==='WebcastControlMessage'&&(+d.action===4||/SUSPEND/i.test(d.action)))||(type==='WebcastNoticeMessage'&&(d.violationReason||d.violation_reason)))uyar(type);
+  if(!SIRADAN.test(type))sistem(type,d);
 }
 const ERR={4400:'Geçersiz ayar',4401:'API anahtarı hatalı',4403:'Bu yayın için yetki yok',4404:'Yayın kapalı',4005:'Yayın bitti',4429:'Çok fazla bağlantı',4006:'Mesaj gelmedi',4500:'TikTok bağlantıyı kesti',4555:'Bağlantı süresi doldu',4556:'Yayın verisi alınamadı',4557:'Yayın bilgisi alınamadı'};
 function connect(){
@@ -4490,10 +4517,32 @@ async function keepAwake(){try{if(wake&&!wake.released)return;wake=await navigat
 setInterval(()=>{if(G.run&&document.visibilityState==='visible')keepAwake()},30000); // saatler süren yayında ekran kilidi sessizce düşerse geri al
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'){hiddenAt=Date.now();return}
-  keepAwake();try{ac?.resume()}catch{}
+  keepAwake();acW0=0;try{ac?.resume()?.catch?.(()=>{})}catch{}
   // arka planda kalan bağlantı açık görünse de ölmüş olabilir
   if(ws&&(ws.readyState>1||(hiddenAt&&Date.now()-hiddenAt>4000)))connect()});
-['touchend','click'].forEach(t=>document.addEventListener(t,()=>{if(ac&&ac.state!=='running')ac.resume()?.catch?.(()=>{})},{passive:true})); // arama/Siri sonrası ekrana dokunmak sesi geri getirir
+/* ---- ses kurtarma (v22): iPhone'da oyundan çıkıp dönünce ses motoru takılı kalabiliyor (durum 'interrupted' ya da saat durmuş).
+   Kendiliğinden açılmazsa altta kırmızı uyarı çıkar; ekrana ilk dokunuşta eski motor kapanır, yenisi kurulur, müzik sürer ---- */
+let sesKirik=false,acT0=-1,acW0=0,sonKurtarma=0;
+const sesGerek=()=>G.run&&(cfg.music||cfg.sound)&&(+cfg.vol||0)>0;
+function sesUyari(on){$('#sesYok').classList.toggle('show',on)}
+function sesKontrol(){
+  if(!ac||document.visibilityState!=='visible'||!sesGerek()){acW0=0;if(sesKirik){sesKirik=false;sesUyari(false)}return}
+  const t=ac.currentTime,now=Date.now();
+  if(ac.state==='running'&&t!==acT0){acT0=t;acW0=now;if(sesKirik){sesKirik=false;sesUyari(false)}return}
+  if(ac.state!=='running')ac.resume()?.catch?.(()=>{});
+  if(!acW0){acW0=now;acT0=t;return}
+  if(!sesKirik&&now-acW0>2500){sesKirik=true;sesUyari(true)}}
+setInterval(sesKontrol,1000);
+function yeniSes(){
+  const eski=ac;let yeni;try{yeni=new(window.AudioContext||window.webkitAudioContext)()}catch{return false}
+  ac=yeni;sonKurtarma=Date.now();
+  try{const b=ac.createBuffer(1,1,22050),x=ac.createBufferSource();x.buffer=b;x.connect(ac.destination);x.start(0)}catch{} // iPhone'da sesi dokunuşla açar
+  ac.resume()?.catch?.(()=>{});
+  try{if(eski&&eski.state!=='closed')eski.close()?.catch?.(()=>{})}catch{}
+  MUZ.yenile();sesKirik=false;acW0=Date.now();acT0=-1;sesUyari(false);return true}
+/* ekrana dokunmak: motor takılıysa yenisini kurar, değilse uyandırır (arama/Siri sonrası da) */
+['touchend','click'].forEach(t=>document.addEventListener(t,()=>{if(!ac)return;if(sesKirik)yeniSes();else if(ac.state!=='running')ac.resume()?.catch?.(()=>{})},{passive:true}));
+addEventListener('pageshow',()=>{acW0=0;try{ac?.resume()?.catch?.(()=>{})}catch{}});
 addEventListener('resize',()=>{fit();if(G.run&&G.type){G.type==='word'?tiles(!G.play):renderPuzzle()}});
 function load(){$('#iUser').value=cfg.user;$('#iKey').value=cfg.key;$('#iTime').value=cfg.time;$('#iSound').checked=cfg.sound;$('#iMusic').checked=cfg.music;$('#iGl').value=cfg.gl;$('#iVol').value=cfg.vol;$('#vVol').textContent=cfg.vol+'%';$('#iSfx').value=cfg.sfx;$('#vSfx').textContent=cfg.sfx+'%';$('#iPics').checked=cfg.pics;$('#iVb').checked=cfg.vb;muzBtn();$('#iSafe').checked=cfg.safe;$('#iWords').value=cfg.words;$('#iBan').value=cfg.ban;
   document.body.classList.toggle('safe',cfg.safe)}
@@ -4512,8 +4561,15 @@ $('#bGift').onclick=()=>{
   glManual=true;gl();clearTimeout(giftT);giftT=setTimeout(hideGifts,20000)};
 setInterval(()=>{if(cfg.gl!=='aralik'||!G.run||!G.play||glLock||glAuto||Date.now()<glNext)return;
   glAuto=true;gl();glNext=Date.now()+150000;clearTimeout(glAutoT);glAutoT=setTimeout(()=>{glAuto=false;gl()},20000)},2000);
-$('#bWarn').onclick=()=>{$('#bWarn').classList.remove('show');document.body.classList.remove('warn')};
-$('#bWarnTest').onclick=()=>{$('#set').classList.remove('show');uyar()};
+$('#bWarn').onclick=()=>{if(sonUyari)toast('⚠️ '+new Date(sonUyari.z).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})+' · '+sonUyari.neden);$('#bWarn').classList.remove('show');document.body.classList.remove('warn')};
+$('#bWarnTest').onclick=()=>{$('#set').classList.remove('show');uyar('Deneme')};
+/* ⚙️ › 📋: TikTok'tan gelen sistem mesajları (kısıtlama gelirse ekran görüntüsü alıp göndermek için) */
+const kisaTur=x=>x.replace(/^Webcast|Message$/g,'');
+function sysGoster(){const p=$('#sysPre');p.hidden=false;
+  p.textContent=sysLog.length?sysLog.map(x=>`${new Date(x.z).toLocaleString('tr',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})} · ${kisaTur(x.t)}${x.n>1?' ×'+x.n:''}${x.s?' — '+x.s:''}`).join('\n')
+    :'Henüz sistem mesajı yok. Yayına bağlıyken TikTok\'tan gelen sohbet ve hediye dışı mesajlar burada birikir.'}
+$('#bSys').onclick=()=>{const p=$('#sysPre');if(!p.hidden){p.hidden=true;return}sysGoster()};
+$('#bSysSil').onclick=()=>{sysLog=[];store.set('sysLog',sysLog);sysGoster()};
 /* yayına çıkmadan sesi dene: birkaç efekt + kısa müzik. iPhone'da yan sessiz düğmesi açıkken web sesi çıkmaz, o yüzden düğmede hatırlatılır */
 let sesDeneT;
 $('#bSesDene').onclick=()=>{save();try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
@@ -4627,7 +4683,7 @@ function vbSet(v){v=Math.max(0,Math.min(100,Math.round(v/5)*5));if(v===(+cfg.vol
  b.addEventListener('pointerdown',e=>{if(e.target.closest('#vbI'))return;vbDrag=e.pointerId;vbY0=e.clientY;vbV0=+cfg.vol||0;try{b.setPointerCapture(e.pointerId)}catch{}vbUyan();e.preventDefault()});
  b.addEventListener('pointermove',e=>{if(e.pointerId!==vbDrag)return;vbSet(vbV0+100*(vbY0-e.clientY)/Math.max(60,$('#vbT').getBoundingClientRect().height));vbUyan();e.preventDefault()});
  b.addEventListener('pointerup',son);b.addEventListener('pointercancel',son)}
-$('#vbI').onclick=()=>{if((+cfg.vol||0)>0){vbOnce=cfg.vol;vbSet(0)}else vbSet(vbOnce||60);store.set('cfg',cfg);vbUyan()};
+$('#vbI').onclick=()=>{if(Date.now()-sonKurtarma<800)return;if((+cfg.vol||0)>0){vbOnce=cfg.vol;vbSet(0)}else vbSet(vbOnce||60);store.set('cfg',cfg);vbUyan()};
 
 $('#gear').onclick=()=>$('#set').classList.add('show');
 $('#bClose').onclick=()=>{save();$('#set').classList.remove('show')};
