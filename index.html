@@ -235,6 +235,34 @@ body.m-bulmaca .clues .done,body.m-hazine .clues .done{color:#8a5300}
 .kk.takip .ka,.kk.paylas .ka{border-color:#ff8fc4}
 @keyframes kin{from{opacity:0;transform:translateX(44px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes kout{to{opacity:0;transform:translateX(44px)}}
+/* v23: oyun içi yayın sayfası: TikTok'a çıkmadan yorumlar, hediyeler, katılanlar (üstteki sayaca dokununca açılır) */
+.pill.sayac{position:relative;cursor:pointer}
+.pill.sayac::after{content:'📺';position:absolute;right:-5px;top:-7px;font-size:11px;line-height:1}
+#status{cursor:pointer}
+#yayin{position:fixed;inset:0;z-index:33;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(180deg,#0e041e,#22062c);opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .25s,transform .25s,visibility .25s}
+#yayin.show{opacity:1;visibility:visible;transform:none}
+#yayin .yh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+#yayin .yb{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#yayin .yb b{font-size:16px;font-weight:900}
+#yayin .yb span{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yKapat{flex:none;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:900 15px/1 inherit;color:#fff;background:linear-gradient(90deg,var(--b),var(--a));box-shadow:0 4px 16px rgba(0,0,0,.45)}
+#yayin .ys{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#yayin .ys div{padding:6px 4px;border-radius:12px;background:rgba(255,255,255,.08);text-align:center;font-size:11px;font-weight:700;line-height:1.25}
+#yayin .ys b{display:block;font-size:17px;font-weight:900}
+#yayin .yo{flex:none;padding:7px 10px;border-radius:12px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.45);font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yayin .yk{flex:none;display:flex;align-items:center;gap:6px;min-height:22px;font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden}
+#yayin .yk img,#yayin .yk .av{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none}
+#yayin .yf{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ya{display:flex;align-items:flex-start;gap:8px;flex:none;font-size:14.5px;line-height:1.32;animation:in .25s}
+.ya img,.ya .av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;font-size:12px;margin-top:1px}
+.ya .yt{flex:1;min-width:0;overflow-wrap:anywhere}
+.ya .yt b{font-weight:800;color:#ffd0ec;margin-right:6px}
+.ya .yz{flex:none;font-size:10.5px;opacity:.5;margin-top:4px}
+.ya.sis{font-size:12.5px;opacity:.8}
+.ya.hed .yt{color:var(--gold);font-weight:800}
+.ya.tak .yt{color:#ff9fd0;font-weight:800}
+.ya.bil .yt{color:#7dffb4;font-weight:800}
+.ya.uya .yt{color:#ff7a7a;font-weight:900}
 /* gizli bölme: başlığa basılı tutunca açılır */
 .logo{touch-action:none;-webkit-touch-callout:none;padding:4px 0}
 /* ---- zafer turu: her 5.000 puanda 30 saniyelik kutlama ---- */
@@ -353,6 +381,7 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
   <div id="bottom"><div class="glass"><h3 id="lh">🏆 LİDERLER</h3><div id="top"></div></div><div class="glass"><h3>💬 TAHMİNLER</h3><div id="feed"></div></div></div>
 </div>
 <div id="kose"></div>
+<div id="yayin" aria-hidden="true"><div class="yh"><div class="yb"><b id="yDurum">⚪ Bağlı değil</b><span id="yKim"></span></div><button id="yKapat" type="button">🎮 Oyuna dön</button></div><div class="ys" id="yStat"></div><div class="yo" id="yOyun"></div><div class="yk" id="yKatil"></div><div class="yf" id="yAkis"></div></div>
 <div id="toast"></div>
 <div id="vb"><div id="vbM"><i id="vbMi"></i></div><div id="vbP"><button id="vbI" type="button">🔊</button><div id="vbT"><i id="vbF"></i><b id="vbK"></b></div><span id="vbN">60</span></div></div>
 <div id="sesYok">🔇 Ses durdu · geri açmak için ekrana bir kez dokun</div>
@@ -361,7 +390,7 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
 <div id="son"></div>
 <div id="mola"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v22</h2>
+  <h2>⚙️ Yayın Paneli · v23</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
@@ -4087,13 +4116,13 @@ function kose(u,cls,ust,alt,puan,sn=5000){
   setTimeout(()=>{k.classList.add('cik');setTimeout(()=>k.remove(),320)},sn);return k}
 function hideWin(){clearTimeout(winT);for(const k of $('#kose').querySelectorAll('.kk.bildi:not(.cik)')){k.classList.add('cik');setTimeout(()=>k.remove(),320)}}
 function showWin(u,title,line,pts,extra=[]){
-  hideWin();
+  hideWin();yyEkle('bil',u,`👑 ${title.toLocaleLowerCase('tr')} · ${line} · +${pts}`);
   winT=setTimeout(()=>kose(u,'bildi','👑 '+u.name,`${title} · ${line}`,[`+${pts} puan`,...extra].join(' · '),5500),450);
 }
 /* takip ve paylaşım teşekkürü; aynı kişiye kısa sürede tekrar teşekkür edilmez */
 const tesekkur=new Map();
 function tesekkurEt(u,tur,cls,alt,ms){if(typeof u==='string')u={id:u,name:u};const k=tur+':'+u.id;
-  if(Date.now()-(tesekkur.get(k)||0)<ms)return;if(tesekkur.size>3000)tesekkur.clear();tesekkur.set(k,Date.now());kose(u,cls,u.name,alt,'',5000)}
+  if(Date.now()-(tesekkur.get(k)||0)<ms)return;if(tesekkur.size>3000)tesekkur.clear();tesekkur.set(k,Date.now());kose(u,cls,u.name,alt,'',5000);yySay[tur==='f'?'takip':'paylas']++;yyEkle('tak',u,tur==='f'?'💛 takip etti':'🙌 yayını paylaştı')}
 function follow(u){tesekkurEt(u,'f','takip','💛 takip etti, teşekkürler!',600000)}
 function share(u){tesekkurEt(u,'s','paylas','🙌 paylaştı, teşekkürler!',120000)}
 
@@ -4375,7 +4404,7 @@ function guesses(t){
 function chat(u,text){
   const raw=String(text||''),t=fold(raw);if(!raw.trim())return;
   heard++;statusLine();if(!t)return;
-  if(!bad(raw)&&!reklam(raw)){const f=$('#feed');f.prepend(row(u,`${u.name}: ${raw.slice(0,40)}`));while(f.children.length>9)f.lastChild.remove()}
+  if(!bad(raw)&&!reklam(raw)){yyEkle('yor',u,raw.slice(0,160));const f=$('#feed');f.prepend(row(u,`${u.name}: ${raw.slice(0,40)}`));while(f.children.length>9)f.lastChild.remove()}
   if(!G.play)return;
   if(t==='joker'){if(jokers[u.id]>0&&!boosted.has(u.id)){jokers[u.id]--;boosted.add(u.id);openLetter();openLetter();toast(`🃏 ${u.name} JOKER kullandı! Bu turda puanı 3 kat`);burst(30,'🃏')}return}
   const tk=t.split(' '),c=guesses(t);
@@ -4409,6 +4438,7 @@ function giftCards(){
   $('#gifts').innerHTML=TIERS.map((t,i)=>`<div class="hg"><b>${hediye[i]}<u${hc[i]?'':' hidden'}>×${hc[i]}</u></b><span>${x[i]}</span></div>`).join('')}
 giftCards();
 function gift(u,name,coins,count=1){
+  yyHediye(u,name,count);
   let i=0;TIERS.forEach((t,k)=>{if(coins>=t[0])i=k});hc[i]+=count;giftCards();
   const total=coins*count,odul=Math.min(500,total*5);(fans[u.id]??={name:u.name,pic:u.pic,thumb:u.thumb,c:0}).c+=total;vip[u.id]=3;board();
   if(molaCoz)toast(`💛 Teşekkürler ${u.name}!`,'gift');
@@ -4428,7 +4458,7 @@ function note(t){const n=$('#note');n.textContent=t;n.style.right=Math.max(40,n.
 setInterval(()=>{if(G.run&&Date.now()-noteAt>40000)note(NOTES[noteI++%NOTES.length])},2000);
 /* TikTok uyarı ya da kısıtlama mesajı yollarsa saatli küçük simge yanar; dokununca kapanır */
 let sonUyari=null;
-const uyar=(neden)=>{sonUyari={z:Date.now(),neden:String(neden||'TikTok uyarısı').replace(/^Webcast|Message$/g,'')};const b=$('#bWarn');b.innerHTML='⚠️<small>'+new Date().toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})+'</small>';b.classList.add('show');document.body.classList.add('warn');
+const uyar=(neden)=>{sonUyari={z:Date.now(),neden:String(neden||'TikTok uyarısı').replace(/^Webcast|Message$/g,'')};yyEkle('uya',null,'TikTok uyarısı: '+sonUyari.neden);const b=$('#bWarn');b.innerHTML='⚠️<small>'+new Date().toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})+'</small>';b.classList.add('show');document.body.classList.add('warn');
   /* TikTok uyarı yolladı: hediye kutuları kapanır. Müzik susmaz (v20) */
   glLock=true;glAuto=false;hideGifts();$('#mola').classList.remove('destekli');muzBtn()};
 
@@ -4453,6 +4483,38 @@ const giftPic=(d,g)=>[g.image,g.giftImage,g.icon,d.giftDetails?.giftImage,g.gift
   .map(a=>typeof a==='string'?a:a&&(a.urlList||a.url_list||a.mUrls||a.urls||a.url)).flat().find(x=>typeof x==='string'&&x.startsWith('http'));
 function userOf(d){const u=d.user||d,l=picsOf(u);
   const id=String(u.uniqueId||u.displayId||u.userId||u.id||u.nickname||'?');return clean({id,name:u.nickname||id,pic:l[0],thumb:l[l.length-1]})}
+/* ---- oyun içi yayın sayfası (v23): TikTok'a çıkmadan yorum, hediye, katılan, takip ve uyarı akışı.
+   Üstteki sayaca dokununca açılır, '🎮 Oyuna dön' ile kapanır; oyun arkada sürer ---- */
+const YY=[],yySay={hediye:0,takip:0,paylas:0,katil:0};let sonKatilan=null;
+const yyAcik=()=>$('#yayin').classList.contains('show');
+function yySatir(e){const d=document.createElement('div');d.className='ya '+e.tur;
+  if(e.u)d.append(avatar(e.u));else{const a=document.createElement('div');a.className='av';a.textContent=e.tur==='uya'?'⚠️':'ℹ️';d.append(a)}
+  const t=document.createElement('div');t.className='yt';if(e.u){const b=document.createElement('b');b.textContent=e.u.name;t.append(b)}
+  t.append(document.createTextNode(e.metin));const z=document.createElement('span');z.className='yz';
+  z.textContent=new Date(e.z).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'});d.append(t,z);e.el=d;return d}
+function yyEkle(tur,u,metin,ek){const e={tur,u,metin,z:Date.now(),...ek};YY.push(e);if(YY.length>150)YY.shift();
+  if(!yyAcik())return;const f=$('#yAkis'),alt=f.scrollHeight-f.scrollTop-f.clientHeight<90;
+  f.querySelector('.bos')?.remove();f.append(yySatir(e));while(f.children.length>150)f.firstChild.remove();if(alt)f.scrollTop=f.scrollHeight}
+/* aynı kişinin art arda gelen aynı hediyesi tek satırda toplanır */
+function yyHediye(u,name,n){yySay.hediye+=n;const k=u.id+':'+name,s=YY[YY.length-1];
+  if(s&&s.tur==='hed'&&s.k===k&&Date.now()-s.z<10000){s.n+=n;s.z=Date.now();s.metin=`🎁 ${name} ×${s.n} gönderdi`;if(s.el)s.el.querySelector('.yt').lastChild.textContent=s.metin;return}
+  yyEkle('hed',u,`🎁 ${name}${n>1?' ×'+n:''} gönderdi`,{k,n})}
+function katildi(u){yySay.katil++;sonKatilan=u;if(yyAcik())yyKatilGoster()}
+function yyKatilGoster(){const k=$('#yKatil');if(sonKatilan)k.replaceChildren(avatar(sonKatilan),document.createTextNode(`👋 ${sonKatilan.name} katıldı`));else k.textContent=''}
+function yyStat(){if(!yyAcik())return;
+  $('#yDurum').textContent=live?'🔴 CANLI · bağlı':demoOn?'🤖 Demo modu':'⚪ TikTok\'a bağlı değil';
+  $('#yKim').textContent=cfg.user?'@'+cfg.user.replace(/^@/,''):'';
+  const k=[['👥',watching==null?'–':kisa(watching),'izleyici'],['❤️',kisa(hearts),'beğeni'],['💬',kisa(heard),'yorum'],['🎁',kisa(yySay.hediye),'hediye'],['💛',kisa(yySay.takip),'takip'],['👋',kisa(yySay.katil),'katılan']];
+  $('#yStat').innerHTML=k.map(([i,n,a])=>`<div>${i}<b>${n}</b>${a}</div>`).join('');
+  $('#yOyun').textContent='🎮 Oyunda: '+($('#mname').textContent||'Hazır')+(G.play&&$('#msec').textContent?' · '+$('#msec').textContent:'')}
+function yayinAc(){const p=$('#yayin'),f=$('#yAkis');
+  if(YY.length)f.replaceChildren(...YY.map(yySatir));else{const b=document.createElement('div');b.className='ya sis bos';b.textContent='Henüz bir şey yok. TikTok\'a bağlıyken yorumlar, hediyeler, takipler burada akar.';f.replaceChildren(b)}
+  yyKatilGoster();p.classList.add('show');p.setAttribute('aria-hidden','false');yyStat();requestAnimationFrame(()=>{f.scrollTop=f.scrollHeight})}
+function yayinKapat(){const p=$('#yayin');p.classList.remove('show');p.setAttribute('aria-hidden','true')}
+setInterval(yyStat,1000);
+$('#status').addEventListener('click',()=>yyAcik()?yayinKapat():yayinAc());
+$('#yKapat').onclick=yayinKapat;
+
 /* ---- TikTok sistem mesajları (v22): sohbet/hediye dışındaki mesajlar kaydedilir (⚙️ › 📋), içinde kısıtlama izi varsa ⚠️ yanar ---- */
 const SIRADAN=/^Webcast(Chat|Gift|Like|Member|Social|RoomUserSeq|Share|Emote(Chat)?|Barrage|Envelope|ImDelete|Caption|GoalUpdate|SubNotify|SubPinEvent|Poll|Question(New)?|RoomPin|OecLiveShopping|SuperFan\w*|Speaker|GiftBroadcast|Capsule|BoostCard|GameRankNotify|ViewerPicksUpdate|PartnershipDropsUpdate|LiveIntro|Intro|RankUpdate|RankText|HourlyRank|Link\w*)Message$/;
 const UYARI_TUR=/Perception|Punish|Violat|Restrict|Suspend|GiftDynamicRestriction|RoomVerify|Warning/i;
@@ -4466,11 +4528,13 @@ function yazilar(o,dr=0,out=[]){if(dr>6||out.length>30)return out;
 function sistem(type,d){const t=/^Webcast/.test(type)?yazilar(d).join(' · ').replace(/\s+/g,' ').slice(0,220):'',son=sysLog[0];
   if(son&&son.t===type&&son.s===t){son.n=(son.n||1)+1;son.z=Date.now()}else{sysLog.unshift({z:Date.now(),t:type,s:t});if(sysLog.length>40)sysLog.length=40}
   store.set('sysLog',sysLog);
-  if(UYARI_TUR.test(type)||(UYARI_SOZ.test(t)&&!KARSILAMA.test(t)))uyar(type)}
+  if(UYARI_TUR.test(type)||(UYARI_SOZ.test(t)&&!KARSILAMA.test(t))){uyar(type.replace(/^Webcast|Message$/g,'')+(t?' — '+t.slice(0,90):''));return true}return false}
 function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msgId;
   if(type!=='WebcastGiftMessage'&&mid){if(seen.has(mid))return;seen.add(mid);if(seen.size>800)seen.delete(seen.values().next().value)}
+  const uy=!SIRADAN.test(type)&&sistem(type,d);
   if(type==='WebcastRoomUserSeqMessage'||/^roomInfo$|RoomUpdate/i.test(type))viewers(type,d);
   else if(type==='WebcastChatMessage')chat(userOf(d),d.comment??d.content);
+  else if(type==='WebcastMemberMessage'){const a=d.action;if(a==null||+a===1||/enter|join/i.test(String(a)))katildi(userOf(d))}
   else if(type==='WebcastGiftMessage'){
     const u=userOf(d),g=d.gift||d.giftDetails||d.extendedGiftInfo||{},x=d.giftDetails||{};
     const coins=+(g.diamondCount||x.diamondCount||d.diamondCount||1),name=g.name||x.giftName||g.giftName||d.giftName||'hediye';
@@ -4481,8 +4545,7 @@ function handle(m){const type=m.type||'',d=m.data||{},mid=d.common?.msgId||d.msg
   }else if(type==='WebcastLikeMessage')like(+(d.likeCount||d.count||1),+(d.totalLikeCount||d.total||0));
   else if(type==='WebcastSocialMessage'){const t=JSON.stringify(d.common?.displayText||d.displayType||'');if(/follow/i.test(t))follow(userOf(d));else if(/share/i.test(t))share(userOf(d))}
   else if(type==='WebcastShareMessage')share(userOf(d));
-  else if(type==='WebcastPerceptionMessage'||(type==='WebcastControlMessage'&&(+d.action===4||/SUSPEND/i.test(d.action)))||(type==='WebcastNoticeMessage'&&(d.violationReason||d.violation_reason)))uyar(type);
-  if(!SIRADAN.test(type))sistem(type,d);
+  else if(!uy&&(type==='WebcastPerceptionMessage'||(type==='WebcastControlMessage'&&(+d.action===4||/SUSPEND/i.test(d.action)))||(type==='WebcastNoticeMessage'&&(d.violationReason||d.violation_reason))))uyar(type);
 }
 const ERR={4400:'Geçersiz ayar',4401:'API anahtarı hatalı',4403:'Bu yayın için yetki yok',4404:'Yayın kapalı',4005:'Yayın bitti',4429:'Çok fazla bağlantı',4006:'Mesaj gelmedi',4500:'TikTok bağlantıyı kesti',4555:'Bağlantı süresi doldu',4556:'Yayın verisi alınamadı',4557:'Yayın bilgisi alınamadı'};
 function connect(){
@@ -4491,10 +4554,10 @@ function connect(){
   status('🟡 Bağlanıyor');
   const s=ws=new WebSocket(`wss://ws.eulerstream.com?uniqueId=${encodeURIComponent(user)}&${auth}=${encodeURIComponent(k)}`);
   lastData=Date.now();
-  s.onopen=()=>{tries=0;live=true;lastData=Date.now();statusLine()};
+  s.onopen=()=>{tries=0;live=true;lastData=Date.now();statusLine();yyEkle('sis',null,'🟢 TikTok yayınına bağlandı')};
   s.onmessage=e=>{lastData=Date.now();staleMs=75000;let list;try{list=JSON.parse(e.data).messages||[]}catch{return}
     for(const m of list)try{handle(m)}catch(err){console.warn(err)}}; // bir mesajdaki hata diğerlerini düşürmesin
-  s.onclose=e=>{if(ws!==s)return;live=false;status('🔴 '+(ERR[e.code]||'Koptu '+e.code));toast('Bağlantı: '+(ERR[e.code]||'kod '+e.code));
+  s.onclose=e=>{if(ws!==s)return;live=false;yyEkle('sis',null,'🔴 Bağlantı: '+(ERR[e.code]||'kod '+e.code));status('🔴 '+(ERR[e.code]||'Koptu '+e.code));toast('Bağlantı: '+(ERR[e.code]||'kod '+e.code));
     if(![4400,4401,4403].includes(e.code))retry=setTimeout(connect,e.code===4404?20000:e.code===4429?60000:Math.min(30000,2000*2**tries++))};
 }
 function disconnect(){clearTimeout(retry);live=false;if(ws){const s=ws;ws=null;s.close()}status('⚪ Bağlı değil')}
