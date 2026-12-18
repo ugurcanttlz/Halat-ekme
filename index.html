@@ -337,7 +337,7 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
 <div id="son"></div>
 <div id="mola"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v18</h2>
+  <h2>⚙️ Yayın Paneli · v18.1</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
@@ -352,6 +352,7 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
   <div class="two"><button class="btn s" id="bSkip">⏭ Turu geç</button><button class="btn s" id="bReset">🗑 Skorları sıfırla</button></div>
   <div class="two"><button class="btn s" id="bFest">🖼️ LIVE Fest resmi seç</button><button class="btn s" id="bFestSil">Resmi kaldır</button></div>
   <input type="file" id="iFest" accept="image/*" hidden>
+  <button class="btn s" id="bWarnTest">⚠️ Uyarıyı dene (müzik ve liste kapanır)</button>
   <label>Tur süresi (saniye)</label><input id="iTime" type="number" inputmode="numeric">
   <label><input type="checkbox" id="iSound"> Ses efektleri</label>
   <label><input type="checkbox" id="iMusic"> 🎵 Arka plan müziği (özgün, kodla üretilir)</label>
@@ -4344,6 +4345,7 @@ $('#bGift').onclick=()=>{
 setInterval(()=>{if(cfg.gl!=='aralik'||!G.run||!G.play||glLock||glAuto||Date.now()<glNext)return;
   glAuto=true;gl();glNext=Date.now()+150000;clearTimeout(glAutoT);glAutoT=setTimeout(()=>{glAuto=false;gl()},20000)},2000);
 $('#bWarn').onclick=()=>{$('#bWarn').classList.remove('show');document.body.classList.remove('warn')};
+$('#bWarnTest').onclick=()=>{$('#set').classList.remove('show');uyar()}; // yayına çıkmadan ⚠️ simgesini ve kapanışları denemek için
 function stop(){MUZ.sus();hideSon();molaKapat();closeDrawer();hideGifts();G.run=G.play=false;gl();G.n++;queue=[];$('#splash').className='';clearWipe();$('#note').classList.remove('show');hideWin();$('#mname').textContent='Durduruldu';$('#msec').textContent=''}
 /* ---- gizli bölme: "KELİME ARENA" yazısına 1 sn basılı tut ---- */
 let holdT,drawerT;
