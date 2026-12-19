@@ -274,7 +274,7 @@ body.live #btnTravel{display:none}
   #hot{left:calc(var(--sl) + 12px);transform:none;bottom:calc(var(--sb) + 8px)} .slot{width:46px;height:46px;font-size:25px}
   #bagBox{bottom:calc(var(--sb) + 8px);width:min(36vw,300px)} #fullTip{bottom:calc(var(--sb) + 48px)}
   #side{bottom:calc(var(--sb) + 30px);flex-direction:row;right:calc(var(--sr) + 12px)} .rb{width:54px;height:54px;font-size:22px}
-  #hint{bottom:calc(var(--sb) + 70px)} #toast{top:calc(var(--st) + 56px)} .card{max-height:90vh}
+  #hint{bottom:calc(var(--sb) + 70px)} #toast{top:calc(var(--st) + 96px)} .card{max-height:90vh}
   body.live #obj{width:min(26vw,220px);padding:5px 9px 6px} body.live #zone{display:none} #legend{top:calc(var(--st) + 128px)} #combo{top:52%;left:24vw}
   #lstat{top:calc(var(--st) + 56px)} #topg{top:calc(var(--st) + 104px)} #feed{top:calc(var(--st) + 186px);width:min(30vw,240px)} #feed .fc:nth-child(n+3){display:none}
   .fc{padding:3px 7px 3px 3px} .av{width:26px;height:26px} body.live #chips{top:calc(var(--st) + 88px)}
@@ -529,7 +529,7 @@ body:not(.playing) #ctrlBtn{left:auto;right:calc(var(--sr) + 10px);top:calc(var(
 #thief small{font-size:11.5px;font-weight:700;color:#ffe0e0}
 @media (orientation:portrait){ #thief{top:auto;bottom:calc(var(--sb) + 100px);left:calc(var(--sl) + 10px);transform:scale(.8);transform-origin:left bottom;min-width:0;width:min(56vw,240px)} #thief.on{transform:none} }
 /* alt yazı şeridi */
-#ticker{white-space:nowrap;position:fixed;z-index:5;left:calc(var(--sl) + 60px);right:calc(var(--sr) + 150px);bottom:calc(var(--sb) + 66px);height:26px;border-radius:13px;background:rgba(8,12,28,.55);overflow:hidden;pointer-events:none;opacity:0;transition:opacity .4s;display:flex;align-items:center;padding:0 12px}
+#ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);white-space:nowrap;position:fixed;z-index:5;left:calc(var(--sl) + 60px);right:calc(var(--sr) + 150px);bottom:calc(var(--sb) + 66px);height:26px;border-radius:13px;background:rgba(8,12,28,.55);overflow:hidden;pointer-events:none;opacity:0;transition:opacity .4s;display:flex;align-items:center;padding:0 12px}
 #ticker.on{opacity:1}
 #ticker span{flex:none;display:inline-block;font-size:12.5px;font-weight:700;white-space:nowrap;text-shadow:0 1px 2px #000;padding-left:100%}
 #ticker span.in{animation:tkscroll linear 1 forwards}
@@ -3293,7 +3293,7 @@ function liveStart(){
   LIVE.gun=1; LIVE.top={}; LIVE.q.length=0; LIVE.open=[]; LIVE.giantT=LIVE.magT=LIVE.goldT=LIVE.freezeT=LIVE.droneT=0; LIVE.lastK=-9; gunAnim.s=0.6; gunAnim.sv=2;
   S.tool=3; vm.forEach((g,q)=>{ g.visible=q===3; }); recalc(); updateHotbar();
   buildLegend(); topHUD(); liveHUD(true);
-  if(LIVE.user&&!LIVE.ws&&LIVE.st!=='ok') liveConnect();
+  if(LIVE.user&&!LIVE.ws&&LIVE.st!=='ok'&&!(typeof MP!=='undefined'&&MP&&MP.on&&!MP.host)) liveConnect();
   setTimeout(()=>banner('CANLI MOD','Silah 1. seviyeden başlıyor · 100. seviyeye kadar büyür'),1900);
 }
 safe('setup',setupStart);
@@ -3533,7 +3533,14 @@ const setAnims=[];
 /* 1 Banka: zeminde kayan kırmızı güvenlik lazerleri, dev kasa çarkı */
 {
   const k=0, m=new THREE.MeshBasicMaterial({color:0xff2040,transparent:true,opacity:0.75,blending:THREE.AdditiveBlending,depthWrite:false});
-  const lz=[0,1].map(i=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(2*HW-0.6,0.035,0.035),m); b.position.set(0,FL[k]+0.6+i*0.5,zc(k)); scene.add(b); return b; });
+  const halo=new THREE.MeshBasicMaterial({color:0xff2040,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
+  const emM=mPhong(0x2a2f3c,60,0x8890a0), emL=new THREE.MeshBasicMaterial({color:0xff3050});
+  /* duvardan duvara güvenlik lazeri: ince çekirdek, yumuşak hale, iki duvarda yanıp sönen verici */
+  const lz=[0,1].map(i=>{ const b=new THREE.Group(); b.position.set(0,FL[k]+0.9+i*0.6,zc(k)); scene.add(b); b.material=m;
+    addMesh(new THREE.BoxGeometry(2*HW-0.6,0.018,0.018),m,0,0,0,b);
+    const hp=addMesh(new THREE.PlaneGeometry(2*HW-0.6,0.16),halo,0,0,0,b); const hp2=addMesh(new THREE.PlaneGeometry(2*HW-0.6,0.16),halo,0,0,0,b); hp2.rotation.x=Math.PI/2;
+    for(const sx of [-1,1]){ addMesh(new THREE.BoxGeometry(0.16,0.22,0.22),emM,sx*(HW-0.3),0,0,b); addMesh(new THREE.SphereGeometry(0.05,10,8),emL,sx*(HW-0.4),0,0,b); glowSprite(sx*(HW-0.45),0,0,0.7,0xff2040,0.5,b); }
+    return b; });
   const wheel=new THREE.Group(); wheel.position.set(HW-0.35,FL[k]+UPH*2+2.6,zc(k)-4); wheel.rotation.y=-Math.PI/2; scene.add(wheel);
   const gm=mPhong(0xc8d0e0,120,0xffffff); addMesh(new THREE.TorusGeometry(1.5,0.16,12,40),gm,0,0,0,wheel);
   for(let i=0;i<6;i++){ const s=addMesh(new THREE.BoxGeometry(0.12,3,0.12),gm,0,0,0,wheel); s.rotation.z=i*Math.PI/6; }
@@ -3983,28 +3990,6 @@ document.querySelectorAll('[data-q]').forEach(b=>{ b.classList.toggle('on',b.dat
 /* ---------- görsel cila: ışık huzmeleri, emme girdabı diski, hava akımıyla kıpırdayan banknotlar, iniş tozu ---------- */
 /* tavandan düşen yumuşak ışık huzmeleri (her bölüm ve kat için, kendi oda grubunda) */
 const RAYS=[];
-(function(){
-  const cv=document.createElement('canvas'); cv.width=64; cv.height=256; const g=cv.getContext('2d');
-  const gr=g.createLinearGradient(0,0,0,256); gr.addColorStop(0,'rgba(255,255,255,0.55)'); gr.addColorStop(0.6,'rgba(255,255,255,0.12)'); gr.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=gr; g.fillRect(0,0,64,256);
-  const hg=g.createLinearGradient(0,0,64,0); hg.addColorStop(0,'rgba(0,0,0,1)'); hg.addColorStop(0.5,'rgba(0,0,0,0)'); hg.addColorStop(1,'rgba(0,0,0,1)');
-  g.globalCompositeOperation='destination-out'; g.fillStyle=hg; g.fillRect(0,0,64,256);
-  const tex=new THREE.CanvasTexture(cv);
-  const geo=new THREE.PlaneGeometry(2.6,UPH*0.95); geo.translate(0,-UPH*0.95/2,0);
-  for(let k=0;k<NT;k++){
-    const col=new THREE.Color(TERR[k].col).lerp(new THREE.Color(0xffffff),0.55);
-    for(let f=0;f<NF;f++){
-      for(let q=0;q<3;q++){
-        const x=(q-1)*7.5+rand(-1.5,1.5), z=zc(k)+rand(-8,8), top=FL[k]+(f+1)*UPH-0.4;
-        if(f>0&&!onSlab(k,f,x,z,0.5)) continue;
-        const m=new THREE.MeshBasicMaterial({map:tex,color:col,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
-        const grp=new THREE.Group(); grp.position.set(x,top,z); grp.rotation.z=rand(-0.18,0.18);
-        for(let r=0;r<2;r++){ const p=new THREE.Mesh(geo,m); p.rotation.y=r*Math.PI/2+rand(0,0.5); grp.add(p); }
-        (roomGrp[k]||scene).add(grp); RAYS.push({grp,m,ph:rand(0,6.28),base:rand(0.1,0.2)});
-      }
-    }
-  }
-})();
 /* emme noktasında dönen girdap diski */
 const swirl=(function(){
   const cv=document.createElement('canvas'); cv.width=cv.height=256; const g=cv.getContext('2d');
@@ -4315,7 +4300,7 @@ function mpJoin(){
 function mpBind(c){
   MP.conn=c;
   c.on('open',()=>{ MP.on=true; MP.last=performance.now(); document.body.classList.add('mp');
-    c.send({t:'hi',name:MP.name});
+    c.send({t:'hi',name:MP.name,live:LIVE.mode==='live',rules:MP.host?LIVE.rules:null});
     if(MP.host) mpSendSnap(true); else { saveHook=()=>{}; }
     mpStatus('Bağlandı ✔','ok'); toast('👥 2 kişilik bağlantı kuruldu'); });
   c.on('data',mpRecv);
@@ -4345,11 +4330,20 @@ digAt=function(k,x,z,r,take){ const got=_digLocal(k,x,z,r,take); if(got>0&&MP.on
 const _markAllLocal=markAll;
 markAll=function(T){ _markAllLocal(T); if(MP.on&&MP.host&&!mpRemote) MP.full.add(T.i); };
 /* büyük hediye duyurularını arkadaşın ekranında da göster */
+/* oda sahibine gelen tüm canlı yayın olayları (hediye, beğeni, yorum, takip) arkadaşa da gider */
+const _liveMsgLocal=liveMsg;
+liveMsg=function(d){ const r=_liveMsgLocal(d); if(MP.on&&MP.host&&!mpRemote&&LIVE.on) mpSend({t:'lv',m:d}); return r; };
 const _bigGiftLocal=bigGift;
-bigGift=function(em,a,b,col,img){ const r=_bigGiftLocal(em,a,b,col,img); if(MP.on&&MP.host&&!mpRemote) mpSend({t:'g',em,a,b,col}); return r; };
+bigGift=function(em,a,b,col,img){ const r=_bigGiftLocal(em,a,b,col,img); if(MP.on&&MP.host&&!mpRemote&&!LIVE.on) mpSend({t:'g',em,a,b,col}); return r; };
 function mpRecv(m){
   if(!m||typeof m!=='object') return; MP.last=performance.now();
-  if(m.t==='hi'){ MP.pname=String(m.name||'Arkadaş').slice(0,16); mpTagSet(); toast('👥 '+MP.pname+' oyuna katıldı'); }
+  if(m.t==='hi'){ MP.pname=String(m.name||'Arkadaş').slice(0,16); mpTagSet(); toast('👥 '+MP.pname+' oyuna katıldı');
+    /* misafir, oda sahibinin canlı yayınına ortak olur: aynı hediye listesi, aynı hediyeler iki oyunda da çalışır */
+    if(!MP.host&&m.live){ MP.hostLive=true; LIVE.mode='live'; if(m.rules&&typeof m.rules==='object') LIVE.rules=m.rules;
+      const a=$('mLive'),b=$('mSolo'); if(a) a.classList.add('on'); if(b) b.classList.remove('on'); const pl=$('pLive'); if(pl) pl.hidden=true;
+      mpStatus('Bağlandı ✔ · '+MP.pname+'\'nin canlı yayınına ortak oldun, BAŞLA\'ya bas','ok');
+      if(playing&&!LIVE.on){ liveStart(); } } }
+  else if(m.t==='lv'&&!MP.host){ if(LIVE.on){ mpRemote=true; try{ _liveMsgLocal(m.m); } finally{ mpRemote=false; } } }
   else if(m.t==='p'){ MP.rp=m; }
   else if(m.t==='d'&&Array.isArray(m.a)){ mpRemote=true; try{ for(const d of m.a){ const T=TP[d[0]]; if(T) _digLocal(d[0],d[1],d[2],d[3],d[4]); } } finally{ mpRemote=false; } }
   else if(m.t==='snap'&&!MP.host){ mpRemote=true; try{ mpApplySnap(m); } finally{ mpRemote=false; } }
