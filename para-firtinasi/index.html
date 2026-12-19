@@ -53,6 +53,11 @@ body.turbo #fxl{opacity:1;animation:fxp .35s ease-in-out infinite alternate}
 #chips span{align-self:flex-start;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;background:rgba(62,240,224,.2);border:1px solid rgba(62,240,224,.5);color:#bffcf5}
 #topR{position:fixed;z-index:4;right:calc(var(--sr) + 10px);top:calc(var(--st) + 8px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
 #cashRow{display:flex;align-items:center;gap:6px}#cashBox{padding:3px 12px 4px;display:flex;align-items:center;gap:6px}
+#cashBox.cup{animation:cup .35s ease-out}#cashBox.cdn{animation:cdn .35s ease-out}
+@keyframes cup{0%{transform:scale(1)}40%{transform:scale(1.12);box-shadow:0 0 18px rgba(93,255,154,.7)}100%{transform:scale(1)}}
+@keyframes cdn{0%,100%{transform:none}25%{transform:translateX(-4px);box-shadow:0 0 18px rgba(255,79,79,.75)}75%{transform:translateX(4px)}}
+#vg{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 60%,rgba(0,0,0,.38) 100%)}
+body:not(.playing) #vg{display:none}
 #cash{font-family:var(--disp);font-size:clamp(20px,6.6vw,28px);color:var(--cash);text-shadow:0 2px 0 rgba(0,0,0,.4)}
 #cashBox.bump{animation:bp .18s ease-out}
 @keyframes bp{40%{transform:scale(1.08)}}
@@ -556,7 +561,7 @@ body.slowmo #gl{filter:saturate(1.35) contrast(1.06)}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.500 12 3l9 8.500h-2.500V21h-5v-6h-3v6h-5v-9.500z"/></symbol>
 </svg>
 <canvas id="gl"></canvas>
-<div id="touch"></div><div id="joy"><i></i></div><div id="vig"></div><div id="vc"></div><div id="fxl"></div><div id="xh"></div><div id="flash"></div>
+<div id="touch"></div><div id="joy"><i></i></div><div id="vig"></div><div id="vg"></div><div id="vc"></div><div id="fxl"></div><div id="xh"></div><div id="flash"></div>
 
 <div id="obj" class="glass"><div class="t">1 milyon banknot erit</div><div id="objL"><b id="objN">0</b> <small>/ 1.000.000</small></div><div class="bar"><div id="objBar"></div></div><div id="zone">LOBİ</div><div id="mis"><span class="me">🎯</span><div class="mt"><div class="mr"><b class="mn">Görev</b><span class="mp">0/1</span></div><div class="mb"><i></i></div></div></div></div>
 <div id="chips"></div>
@@ -3406,12 +3411,10 @@ const motes=(()=>{
 function stepMotes(dt,time){
   const m=motes, A=m.pos, cx=player.x, cy=player.ey-1.5, cz=player.z;
   for(let i=0;i<m.N;i++){ const j=i*3, s=m.seed[i];
-    A[j]+=Math.sin(time*0.3+s)*dt*0.15; A[j+1]+=(0.05+0.05*Math.sin(s))*dt; A[j+2]+=Math.cos(time*0.25+s)*dt*0.15;
     if(A[j]-cx>12) A[j]-=24; else if(A[j]-cx<-12) A[j]+=24;
     if(A[j+2]-cz>12) A[j+2]-=24; else if(A[j+2]-cz<-12) A[j+2]+=24;
     if(A[j+1]-cy>9) A[j+1]-=9; else if(A[j+1]-cy<0) A[j+1]+=9; }
   m.p.geometry.attributes.position.needsUpdate=true;
-  const k=roomOf(player.z); m.p.material.color.setHex(THEMES[k].lt); m.p.material.opacity=0.4+0.15*Math.sin(time*0.7);
 }
 
 function stepExtra(dt,time){
@@ -3895,7 +3898,7 @@ function stepRoomVis(){
 const QUAL={serin:{pr:1,min:0.8,fps:30},dengeli:{pr:1.3,min:0.9,fps:60},yuksek:{pr:2,min:1,fps:60}};
 let QK='dengeli'; try{ const q=localStorage.getItem('pfQ'); if(QUAL[q]) QK=q; }catch(e){}
 let PRMAX=Math.min(window.devicePixelRatio||1,QUAL[QK].pr), PRMIN=Math.min(QUAL[QK].min,PRMAX);
-function fpsCap(){ return playing?QUAL[QK].fps:30; }
+function fpsCap(){ return playing?((typeof IDLE!=='undefined'&&IDLE.on)?30:QUAL[QK].fps):30; }
 function setQual(k){ if(!QUAL[k]) return; QK=k; try{ localStorage.setItem('pfQ',k); }catch(e){}
   PRMAX=Math.min(window.devicePixelRatio||1,QUAL[k].pr); PRMIN=Math.min(QUAL[k].min,PRMAX); PR=Math.min(PRMAX,Math.max(PRMIN,PR)); if(k==='yuksek') PR=Math.min(PRMAX,1.5); resize();
   document.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',b.dataset.q===k)); }
@@ -4018,6 +4021,54 @@ function stepPolish(dt,time){
     emitV(player.x,gy+0.1,player.z,0,1.2,0,2.2,14,0xcfd6ea,0.6,2.5); iBill.instanceColor.needsUpdate=true; }
   wasAirFx=air; fallFx=player.vy||0;
 }
+
+/* ---------- ısınma: hareketsizken 30 kare · temaya göre hava efektleri · tavandan süzülen banknotlar · para sayacı canlanması ---------- */
+/* hareketsiz kalınca (yürümüyor, bakmıyor, çekmiyor, uçan banknot yok) kare hızı yarıya iner: telefon serin kalır */
+var IDLE={t:0,on:false,yaw:0,pitch:0,cash:0};
+function stepIdle(dt){
+  let busy=using||player.air||Math.hypot(player.vx||0,player.vz||0)>0.15||Math.abs(player.yaw-IDLE.yaw)>0.002||Math.abs(player.pitch-IDLE.pitch)>0.002||shake>0.02||Math.abs(S.cash-IDLE.cash)>0.5;
+  if(!busy){ for(let i=0;i<bL.length;i++) if(bL[i]>0){ busy=true; break; } }
+  IDLE.yaw=player.yaw; IDLE.pitch=player.pitch; IDLE.cash=S.cash;
+  IDLE.t=busy?0:IDLE.t+dt; IDLE.on=IDLE.t>1.2;
+}
+/* temaya göre hava: kasa altın tozu, maden kıvılcım, kumarhane simli konfeti, buz kar, uzay yıldız tozu */
+const WX=[{c:0xffd86b,vy:0.06,sway:0.15,op:0.45},{c:0xff8a2a,vy:0.9,sway:0.35,op:0.75},{c:0xff5ad7,vy:-0.55,sway:0.6,op:0.7},{c:0xf2fbff,vy:-0.9,sway:0.55,op:0.85},{c:0x9fd0ff,vy:0.02,sway:0.08,op:0.6}];
+let wxK=-1, hueT=0;
+function stepWeather(dt,time){
+  if(typeof motes==='undefined') return;
+  const k=Math.max(0,Math.min(4,roomOf(player.z))), w=WX[k], m=motes, A=m.pos, cy=player.ey-1.5;
+  for(let i=0;i<m.N;i++){ const j=i*3, s=m.seed[i];
+    A[j]+=Math.sin(time*1.3+s*3)*dt*w.sway; A[j+2]+=Math.cos(time*1.1+s*2)*dt*w.sway;
+    A[j+1]+=(w.vy*(0.7+0.6*((s*7.3)%1))-(0.05+0.05*Math.sin(s)))*dt;
+    if(A[j+1]-cy>9) A[j+1]-=9; else if(A[j+1]-cy<0) A[j+1]+=9; }
+  m.p.geometry.attributes.position.needsUpdate=true;
+  if(k===2){ hueT+=dt*0.25; m.p.material.color.setHSL(hueT%1,0.85,0.65); }
+  else if(k!==wxK) m.p.material.color.setHex(w.c);
+  wxK=k;
+  m.p.material.opacity=k===4?w.op*(0.6+0.4*Math.sin(time*3)):w.op;
+  if(m.p.material.size!==undefined) m.p.material.size=k===3?0.09:k===1?0.07:0.06;
+}
+/* oynarken tavandan arada bir banknot süzülür: oda hep canlı görünür */
+let rainAcc=0;
+function stepCeilRain(dt){
+  const k=terraceOf(player.z); if(!playing||k<0||REDUCE||IDLE.on) return;
+  if(!openT[k]) return;
+  rainAcc+=dt*1.6; if(rainAcc<1) return; rainAcc=0;
+  aimDir(fwdV); const x=clamp(player.x+fwdV.x*rand(3,8)+rand(-4,4),-12,12), z=clamp(player.z+fwdV.z*rand(3,8)+rand(-4,4),ZS[k]+1,ZN[k]-1);
+  const fy=player.ey-1.65, top=Math.min(ceilAt(x,z,fy)-0.4,fy+6);
+  if(top-groundAt(x,z,fy+0.5)<2) return;
+  spawnBill(x,top,z,rand(-0.3,0.3),-0.2,rand(-0.3,0.3),6,TERR[k].col,0); iBill.instanceColor.needsUpdate=true;
+}
+/* para sayacı: artınca yeşil zıplar, azalınca kırmızı titrer */
+let cashPrev=null, cashFxT=0;
+function stepCashPop(dt){
+  cashFxT-=dt; if(cashPrev===null){ cashPrev=S.cash; return; }
+  const d=S.cash-cashPrev; cashPrev=S.cash;
+  if(cashFxT>0||Math.abs(d)<1) return;
+  const b=$('cashBox'); if(!b) return; cashFxT=0.35;
+  b.classList.remove('cup','cdn'); void b.offsetWidth; b.classList.add(d>0?'cup':'cdn');
+}
+function stepMoreFx(dt,time){ safe('idle',stepIdle,dt); safe('wx',stepWeather,dt,time); safe('crain',stepCeilRain,dt); safe('cpop',stepCashPop,dt); }
 
 /* ---------- izleyiciyi ekrana kilitleyen eklemeler: dünyada isimler, yorum oylaması, hırsız robot, ağır çekim, alt yazı ---------- */
 var ENG={names:true,autoVote:false,ticker:true,tickerText:'',chat:[],gifts:[]};
@@ -4417,7 +4468,7 @@ function tick(dt){
   bagTarget.set(0.12,-0.34,-0.55); camera.localToWorld(bagTarget);
   pLight.position.set(player.x+1,player.ey+2.2,player.z-2); pLight2.position.set(player.x-4,player.ey+1.5,player.z+2); pLight3.position.set(player.x+4,player.ey+0.5,player.z-8);
   placeVM(time,dt); safe('gunvis',stepGunVis,dt,time);
-  safe('live',stepLive,dt,time); safe('themes',stepThemes,dt,time,player.z); safe('showgun',stepShowGun,dt,time); safe('floors',stepFloors,dt,time); safe('extra',stepExtra,dt,time); safe('more',stepMore,dt,time); safe('ctrl',stepCtrl,dt,time); safe('smeltall',stepSmeltAll,dt,time); safe('perfall',stepPerfAll,dt,time); safe('engage',stepEngage,dt,time); safe('polish',stepPolish,dt,time);
+  safe('live',stepLive,dt,time); safe('themes',stepThemes,dt,time,player.z); safe('showgun',stepShowGun,dt,time); safe('floors',stepFloors,dt,time); safe('extra',stepExtra,dt,time); safe('more',stepMore,dt,time); safe('ctrl',stepCtrl,dt,time); safe('smeltall',stepSmeltAll,dt,time); safe('perfall',stepPerfAll,dt,time); safe('engage',stepEngage,dt,time); safe('polish',stepPolish,dt,time); safe('morefx',stepMoreFx,dt,time);
   stepGame(dt,time);
   setSuck(using&&playing&&inField()&&HIT.ok?(S.tool===3?1:S.tool===2?0.45:0.2):0,S.tool===3?1:0.7);
   stepFlies(dt); stepParticles(dt); safe('bills',stepBills,dt,time); stepDust(dt,player.x,player.ey,player.z); safe('cull',cullPiles,player.z); safe('show',stepGunShow,time); refreshPiles();
