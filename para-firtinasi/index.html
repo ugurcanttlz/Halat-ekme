@@ -752,9 +752,9 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
 const ECON=(function(){
 /* 10 bölüm: her bölümde daha çok banknot, her banknot bir öncekinin 3 katı değerli */
 const TCOL=[0x7ddc92,0xf0c850,0xf070ac,0x66c3f0,0xb596ff,0x5ff0d0,0xff8a3a,0xff5ad7,0xbfe8ff,0xffd86b,0x8affc1,0xff7070];
-/* 12 bölüm · toplam 50 milyon banknot · her bölümün kendi hedefi */
-const TB=[1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,6];
-const TERR=TCOL.map((col,i)=>({n:'Bölüm '+(i+1),v:Math.pow(3,i),bills:TB[i]*1e6,col}));
+/* 12 bölüm · kapasite toplam 100 milyon banknot; her bölüm yarı dolu başlar (bills = başlangıçta ekrandaki), gerisini izleyiciler ekler */
+const TB=[3,4,5,6,7,8,9,10,11,12,13,12];
+const TERR=TCOL.map((col,i)=>({n:'Bölüm '+(i+1),v:Math.pow(3,i),cap:TB[i]*1e6,bills:TB[i]*5e5,col}));
 const TOTAL=TERR.reduce((a,t)=>a+t.bills,0);
 const TOOLS=[
   {id:'hands', n:'Eller', take:10,   cd:0.25, rad:0.55, reach:3.4},
@@ -987,7 +987,7 @@ function writeM(a,i,x,y,z,ry,rx,rz,sx,sy,sz){
 
 /* ---------- yerleşim ---------- */
 /* geniş ve uzun bölümler: 44 m genişlik, 36 m uzunluk, 10 bölüm */
-const HW=26, CEILY=24, ZBACK=24.5, RL=42;
+const HW=36, CEILY=24, ZBACK=24.5, RL=58;
 const FL=[], ZN=[]; for(let k=0;k<NT;k++){ FL.push(-1.4*k); ZN.push(-k*(RL+4)); }
 const ZS=ZN.map(z=>z-RL), ZEND=ZS[NT-1]-4.5;
 const GZ=new Array(NT).fill(0); for(let k=1;k<NT;k++) GZ[k]=ZS[k-1]-0.4;
@@ -1619,7 +1619,7 @@ const CHEST=[]; for(let k=0;k<NT;k++) CHEST.push({k,x:-9.6,z:zc(k)+5.4,y:FL[k]+2
 function nearPad(k,f,x,z,r){ for(const p of PADS) if(p.k===k&&p.f===f&&Math.hypot(x-p.x,z-p.z)<r) return true; return false; }
 
 /* ---------- para yığınları: yükseklik ızgarası + instanced deste ---------- */
-const CS=0.9, NX=Math.floor(2*(HW-0.9)/CS), NZ=Math.floor((RL-1.2)/CS), NC=NX*NZ, X0=-NX*CS/2, IPC=(()=>{ try{ const q=localStorage.getItem('pfQ'); return q==='serin'?3:q==='yuksek'?5:4; }catch(e){ return 4; } })(), NV=(NX+1)*(NZ+1);
+const CS=1.15, NX=Math.floor(2*(HW-0.9)/CS), NZ=Math.floor((RL-1.2)/CS), NC=NX*NZ, X0=-NX*CS/2, IPC=(()=>{ try{ const q=localStorage.getItem('pfQ'); return q==='serin'?3:q==='yuksek'?5:4; }catch(e){ return 4; } })(), NV=(NX+1)*(NZ+1);
 /* gerçekçi banknot çizimi (gri tonlu: renk bölgeden gelir) */
 function drawBill(g,w,h,det){
   const r=(x)=>Math.round(x);
@@ -1719,7 +1719,8 @@ function buildTerrace(k,f){
     if(nearPad(k,f,cx,cz,1.5)) h=0;
     T.h0[j*NX+i]=h; sum+=h;
   }
-  for(let c=0;c<NC;c++){ T.rem0[c]=sum>0?T.bills*T.h0[c]/sum:0; T.rem[c]=T.rem0[c]; T.hc[c]=T.h0[c]; T.left+=T.rem0[c]; }
+  /* rem0 = dolu yığın (kapasite, 2 kat); oyun yarı dolu başlar */
+  for(let c=0;c<NC;c++){ T.rem0[c]=sum>0?2*T.bills*T.h0[c]/sum:0; T.rem[c]=T.rem0[c]*0.5; T.hc[c]=T.h0[c]*0.5; T.left+=T.rem[c]; }
   for(let s=0;s<NC*IPC;s++){ T.jit[s*3]=rand(-0.3,0.3); T.jit[s*3+1]=rand(-0.3,0.3); T.jit[s*3+2]=rand(0,6.283); }
   for(let v=0;v<NV;v++) T.vj[v]=0.9+0.2*hash2(v,k,5);
   /* yüzey ağı */
@@ -1758,7 +1759,7 @@ function writeVtx(T,vi,vj){
   T.col[v*3]=((c>>16)&255)/255*br; T.col[v*3+1]=((c>>8)&255)/255*br; T.col[v*3+2]=(c&255)/255*br;
 }
 function writeCell(T,ci){
-  const fr=T.rem0[ci]>0?T.rem[ci]/T.rem0[ci]:0; T.hc[ci]=fr<0.02?0:T.h0[ci]*fr;
+  const r=T.rem0[ci]>0?T.rem[ci]/T.rem0[ci]:0, fr=r<=1.2?r:Math.min(2.2,1.2+(r-1.2)*0.3); T.hc[ci]=fr<0.02?0:T.h0[ci]*fr;   /* izleyici sınırsız ekleyebilir; yığın görüntüsü bir yerden sonra yavaş büyür */
 }
 /* tek tek banknotlar: yüzeye yatar, eğime uyar, bazıları dik saplanmış */
 /* tek tek banknotlar: üçerli küçük yığınlar halinde üst üste, kayık ve yamuk yatar; bazıları dik saplanır */
@@ -1884,18 +1885,18 @@ function digAt(k,x,z,r,take){
 const floorsOf=k=>{ const a=[]; for(let f=0;f<NF;f++) a.push(TP[k+f*NT]); return a; };
 function clearedFrac(k){ let l=0; for(let f=0;f<NF;f++) l+=TP[k+f*NT].left; return 1-l/TERR[k].bills; }
 function sweepTerrace(k){ let a=0; for(const T of floorsOf(k)){ a+=T.left; T.rem.fill(0); T.left=0; markAll(T); } return a; }
-function fillTerrace(k){ if(typeof S!=='undefined'&&S.radd) S.radd[k]=0; for(const T of floorsOf(k)){ for(let c=0;c<NC;c++) T.rem[c]=T.rem0[c]; T.left=T.bills; markAll(T); } if(CHEST[k]) CHEST[k].open=false; }
+function fillTerrace(k){ if(typeof S!=='undefined'&&S.radd) S.radd[k]=0; for(const T of floorsOf(k)){ for(let c=0;c<NC;c++) T.rem[c]=T.rem0[c]*0.5; T.left=T.bills; markAll(T); } if(CHEST[k]) CHEST[k].open=false; }
 /* kayıt: yığınları sıkıştırılmış metin olarak sakla (küçük kayıt = takılmayan otomatik kayıt) */
 const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 let pileVer=0, packVer=-1;
 function encPile(T){
   let out='', prev=-1, run=0;
   const flush=()=>{ if(prev<0) return; out+=B64[prev>>6]+B64[prev&63]; if(run>1) out+='*'+run.toString(36)+','; };
-  for(let c=0;c<NC;c++){ const v=T.rem0[c]>0?Math.min(4095,Math.round(T.rem[c]/T.rem0[c]*1000)):0; if(v===prev) run++; else { flush(); prev=v; run=1; } }
+  for(let c=0;c<NC;c++){ const v=T.rem0[c]>0?Math.min(4095,Math.round(T.rem[c]/T.rem0[c]*200)):0; if(v===prev) run++; else { flush(); prev=v; run=1; } }
   flush(); return out;
 }
 function decPile(str){
-  const a=new Array(NC).fill(1000); let p=0,c=0;
+  const a=new Array(NC).fill(100); let p=0,c=0;
   while(p<str.length&&c<NC){ const v=B64.indexOf(str[p])*64+B64.indexOf(str[p+1]); p+=2; let r=1;
     if(str[p]==='*'){ const e=str.indexOf(',',p); r=parseInt(str.slice(p+1,e),36)||1; p=e+1; }
     for(let q=0;q<r&&c<NC;q++) a[c++]=v; }
@@ -1904,7 +1905,7 @@ function decPile(str){
 function packPiles(){ if(packVer===pileVer&&Array.isArray(S.fr)&&S.fr.length===TP.length&&S.pnx===NX) return; packVer=pileVer; S.fr=TP.map(encPile); S.pnx=NX; }
 function unpackPiles(){
   if(!S.fr||S.fr.length!==TP.length||S.pnx!==NX) return;   /* harita genişlediyse eski yığın kaydı uymaz: yığınlar yeniden dolar */
-  TP.forEach((T,k)=>{ let a=S.fr[k]; if(typeof a==='string') a=decPile(a); if(!a||a.length!==NC) return; T.left=0; for(let c=0;c<NC;c++){ T.rem[c]=T.rem0[c]*clamp(a[c],0,2400)/1000; T.left+=T.rem[c]; } markAll(T); });
+  TP.forEach((T,k)=>{ let a=S.fr[k]; if(typeof a==='string') a=decPile(a); if(!a||a.length!==NC) return; T.left=0; for(let c=0;c<NC;c++){ T.rem[c]=T.rem0[c]*clamp(a[c],0,4095)/200; T.left+=T.rem[c]; } markAll(T); });
 }
 for(let f=0;f<NF;f++) for(let k=0;k<NT;k++) TP.push(buildTerrace(k,f));
 saveHook=packPiles;
@@ -3050,14 +3051,12 @@ function pileCells(T,cx,cz,R){
   return out;
 }
 function fxAddCash(v,n){
-  let N=v*n; const p=fxSpot(1), k=p.k, T=TP[p.ti], col=TERR[k].col;
-  let R=4, cells=pileCells(T,p.x,p.z,R), guard=0;
-  while(N>0.5&&guard++<6){
-    let wsum=0; for(const [ci,w] of cells){ const room=T.rem0[ci]*6-T.rem[ci]; if(room>0) wsum+=w; }
-    if(wsum<=0){ R*=1.7; cells=pileCells(T,p.x,p.z,R); continue; }
-    let put=0; for(const [ci,w] of cells){ const room=T.rem0[ci]*6-T.rem[ci]; if(room<=0) continue; const a=Math.min(room,N*w/wsum); T.rem[ci]+=a; put+=a; markCell(T,ci); }
-    T.left+=put; N-=put; R*=1.5; cells=pileCells(T,p.x,p.z,R);
-  }
+  /* sınır yok: izleyici durmadan eklerse banknotlar yığına eklenmeye devam eder */
+  const N0=v*n, p=fxSpot(1), k=p.k, T=TP[p.ti], col=TERR[k].col;
+  let R=5, cells=pileCells(T,p.x,p.z,R); if(cells.length<8){ R=12; cells=pileCells(T,p.x,p.z,R); } if(!cells.length){ R=HW*2; cells=pileCells(T,0,zc(k),R); }
+  let wsum=0; for(const [,w] of cells) wsum+=w;
+  for(const [ci,w] of cells){ const a=N0*w/wsum; T.rem[ci]+=a; markCell(T,ci); }
+  T.left+=N0; let N=0;
   if(S.clr[k]) S.clr[k]=0;
   if(!S.radd) S.radd=[]; S.radd[k]=(S.radd[k]||0)+(v*n-N);
   /* tavandan yağan banknotlar */
@@ -4658,7 +4657,7 @@ function mpSendSnap(all){
   mpSend({t:'snap',fr,open:openT.slice()});
 }
 function mpApplySnap(m){
-  for(const i in m.fr){ const T=TP[i]; if(!T) continue; const a=decPile(m.fr[i]); T.left=0; for(let c=0;c<NC;c++){ T.rem[c]=T.rem0[c]*clamp(a[c],0,4095)/1000; T.left+=T.rem[c]; } markAll(T); }
+  for(const i in m.fr){ const T=TP[i]; if(!T) continue; const a=decPile(m.fr[i]); T.left=0; for(let c=0;c<NC;c++){ T.rem[c]=T.rem0[c]*clamp(a[c],0,4095)/200; T.left+=T.rem[c]; } markAll(T); }
   if(Array.isArray(m.open)) m.open.forEach((v,k)=>{ if(v&&!openT[k]) openT[k]=true; });
 }
 /* kazma olaylarını yakala ve karşıya gönder (karşıdan gelenler geri gönderilmez) */
