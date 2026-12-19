@@ -435,6 +435,12 @@ body.storm #storm{opacity:1;animation:srn .35s linear infinite}
 .le,.gl{filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 .vhide{display:none!important}
 /* kontrol düğmesi ve paneli */
+#backBtn{position:fixed;z-index:14;left:calc(var(--sl) + 8px);bottom:calc(var(--sb) + 60px);width:44px;height:44px;border-radius:14px;font-size:30px;line-height:40px;font-weight:900;color:#fff;background:rgba(11,16,34,.55);border:1.5px solid rgba(255,255,255,.35);display:none}
+body.playing #backBtn{display:block}
+#backBtn.arm{background:rgba(255,90,79,.75);border-color:#fff}
+#talkB.on{background:rgba(93,255,154,.25);border-color:#5dff9a}
+.micm{margin-top:8px;height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.micm i{display:block;height:100%;width:0;background:#5dff9a;transition:width .08s}
 #ctrlBtn{position:fixed;z-index:14;left:calc(var(--sl) + 8px);bottom:calc(var(--sb) + 8px);width:44px;height:44px;border-radius:14px;font-size:22px;background:rgba(11,16,34,.55);border:1.5px solid rgba(255,46,110,.7);box-shadow:0 0 14px rgba(255,46,110,.35)}
 #ctrlBtn::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#ff2e6e;animation:pls 1.2s infinite}
 body:not(.playing) #ctrlBtn{left:auto;right:calc(var(--sr) + 10px);top:calc(var(--st) + 10px);bottom:auto}
@@ -469,8 +475,11 @@ body:not(.playing) #ctrlBtn{left:auto;right:calc(var(--sr) + 10px);top:calc(var(
 #ctrlSt i{width:10px;height:10px;border-radius:50%;background:#59607a;flex:none}
 #ctrlSt.ok i{background:#5dff9a;box-shadow:0 0 10px #5dff9a}#ctrlSt.wait i{background:#ffc83d}#ctrlSt.err i{background:#ff5a4f}
 /* Spotify oynatıcı */
-#spBox{position:fixed;left:calc(var(--sl) + 60px);bottom:calc(var(--sb) + 8px);z-index:13;width:min(300px,62vw);height:80px;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-#spBox iframe{width:100%;height:80px;border:0}
+#spBox{position:fixed;left:calc(var(--sl) + 60px);bottom:calc(var(--sb) + 8px);z-index:13;width:min(320px,70vw);border-radius:14px;overflow:hidden;background:#121212;box-shadow:0 6px 20px rgba(0,0,0,.5);border:1px solid rgba(30,215,96,.5)}
+#spBox iframe{display:block;width:100%;height:152px;border:0}
+.sphd{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;font-size:11.5px;font-weight:800;color:#1ed760}
+.sphd span{flex:1;min-width:0}
+.sphd button{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-size:11px;font-weight:800}
 /* spiker */
 #ann{position:fixed;z-index:6;left:50%;top:calc(var(--st) + 64px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:linear-gradient(90deg,rgba(255,46,110,.85),rgba(155,77,255,.85));font-size:13px;font-weight:800;white-space:normal;max-width:90vw;pointer-events:none;opacity:0;text-align:center;line-height:1.2}
 #ann.on{animation:an 3.6s ease-out forwards}
@@ -657,6 +666,7 @@ body.slowmo #gl{filter:saturate(1.35) contrast(1.06)}
 <div id="vote"><div class="vq">🗳️ OYLAMA</div><div class="vo"></div><div class="vbar"><i class="vt"></i></div><div class="vh">Yoruma numara yaz · hediye gönderenin oyu 3 sayılır</div></div>
 <div id="thief"><b>🤖 HIRSIZ ROBOT</b><div class="tb2"><i id="thiefHp"></i></div><small id="thiefS">Silahla nişan al ve bas!</small></div>
 <div id="ticker"><span></span></div>
+<button id="backBtn" aria-label="Ana menüye dön">‹</button>
 <button id="ctrlBtn" aria-label="Canlı yayın kontrol ekranı">📺</button>
 <div id="spBox" hidden></div>
 <div id="ann"><span>🎙️</span><b></b></div>
@@ -667,6 +677,15 @@ body.slowmo #gl{filter:saturate(1.35) contrast(1.06)}
   <div class="csec"><h4>Hızlı eylemler</h4><div id="ctrlActs"></div></div>
   <div class="csec"><h4>Hediyeleri dene</h4><div id="ctrlTests"></div></div>
   <div class="csec"><h4>Görünüm</h4><div class="seg" style="margin-bottom:8px"><button data-q="serin">🔋 Serin</button><button data-q="dengeli">⚖️ Dengeli</button><button data-q="yuksek">✨ Yüksek</button></div><div class="note" style="margin:0 0 8px">Telefon ısınırsa Serin seç: 30 kare ve düşük çözünürlükle çalışır.</div><div id="ctrlView"></div><label class="rng">Panel koyuluğu <input type="range" id="ctrlOp" min="0" max="80"></label></div>
+  <div class="csec"><h4>🎙️ Ses ve mikrofon</h4>
+    <label class="rng">Oyun sesi <input type="range" id="volR" min="0" max="100"> <b id="volV">80%</b></label>
+    <div class="cgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px">
+      <button class="cb" id="talkB"><span>🗣️</span><small>Oyun sesini kıs</small></button>
+      <button class="cb" id="muteB"><span>🔇</span><small>Oyun sesini kapat</small></button>
+      <button class="cb" id="micB"><span>🎤</span><small>Mikrofonu dene</small></button>
+    </div>
+    <div class="micm"><i id="micBar"></i></div><div class="note" id="micSt" style="margin:4px 0 0">Konuşma modu oyun sesini kısar, böylece izleyiciler sesini net duyar. Mikrofon testini yayından önce yap, yayında mikrofonu TikTok kullanır.</div>
+  </div>
   <div class="csec"><h4>🎵 Müzik (Spotify)</h4>
     <div class="inp"><input id="spIn" placeholder="Spotify çalma listesi bağlantısı" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     <div class="row"><button id="spShow" class="cbtn">OYNATICIYI GÖSTER</button><button id="spOpen" class="cbtn alt">SPOTIFY'DA AÇ</button></div>
@@ -3642,9 +3661,9 @@ function ctrlBuild(){
   const v=$('ctrlView'); v.innerHTML='';
   tg.forEach(([k,n])=>{ const l=el('label','ck'); const c=el('input'); c.type='checkbox'; c.checked=CTRL.show[k]; c.addEventListener('change',()=>{ CTRL.show[k]=c.checked; ctrlSave(); applyView(); }); l.appendChild(c); l.appendChild(document.createTextNode(' '+n)); v.appendChild(l); });
   const r=$('ctrlOp'); r.value=Math.round(CTRL.op*100); r.addEventListener('input',()=>{ CTRL.op=r.value/100; ctrlSave(); applyView(); });
-  const sp=$('spIn'); sp.value=CTRL.sp; sp.addEventListener('change',()=>{ CTRL.sp=sp.value.trim(); ctrlSave(); spLoad(); });
-  $('spOpen').addEventListener('click',()=>{ const u=spUrl(CTRL.sp); if(u) window.open(u.open,'_blank'); else window.open('https://open.spotify.com','_blank'); });
-  $('spShow').addEventListener('click',()=>{ CTRL.spOn=!CTRL.spOn; spLoad(); });
+  const sp=$('spIn'); sp.value=CTRL.sp; sp.addEventListener('change',()=>{ spSetLink(sp.value,()=>spLoad()); });
+  $('spOpen').addEventListener('click',()=>{ const u=spUrl(CTRL.sp); window.open(u?u.open:'https://open.spotify.com','_blank'); });
+  $('spShow').addEventListener('click',()=>{ if(!CTRL.spOn&&!spUrl(CTRL.sp)&&$('spIn').value.trim()){ spSetLink($('spIn').value,()=>{ CTRL.spOn=true; spLoad(); }); return; } CTRL.spOn=!CTRL.spOn; spLoad(); });
   const mx=$('spMix'); mx.checked=CTRL.mix; mx.addEventListener('change',()=>{ CTRL.mix=mx.checked; ctrlSave(); audioMix(); });
   $('ctrlConn').addEventListener('click',()=>{ audioInit(); if(LIVE.ws&&LIVE.st==='ok') liveDisconnect(); else liveConnect(); });
   $('ctrlEnd').addEventListener('click',()=>{ ctrlToggle(false); endShow(); });
@@ -3663,19 +3682,43 @@ function ctrlStats(){
 
 /* --- Spotify: bağlantıyı yapıştır, küçük oynatıcı oyunda açılır --- */
 function spUrl(s){
-  const m=String(s||'').match(/(playlist|album|track|artist|show|episode)[\/:]([A-Za-z0-9]{10,40})/);
+  const str=String(s||'').trim();
+  const m=str.match(/(playlist|album|track|artist|show|episode)[\/:]([A-Za-z0-9]{10,40})/);
   if(!m) return null;
-  return {embed:'https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?theme=0',open:'https://open.spotify.com/'+m[1]+'/'+m[2]};
+  return {embed:'https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?utm_source=generator&theme=0',open:'https://open.spotify.com/'+m[1]+'/'+m[2],type:m[1]};
+}
+/* Spotify uygulamasının "paylaş" ile verdiği kısa bağlantıyı (spotify.link / spoti.fi) uzun bağlantıya çevirir */
+function spResolve(raw,cb){
+  const str=String(raw||'').trim(); if(spUrl(str)){ cb(str); return; }
+  if(!/spotify\.link|spoti\.fi|spotify\.app\.link|open\.spotify\.com/i.test(str)){ cb(null); return; }
+  const url=(str.match(/https?:\/\/\S+/)||[str])[0];
+  toast('🎵 Spotify bağlantısı çözülüyor…');
+  fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url)).then(r=>r.ok?r.json():null).then(j=>{
+    const src=j&&((j.iframe_url)||((String(j.html||'').match(/src="([^"]+)"/)||[])[1]));
+    cb(src&&spUrl(src)?src:null);
+  }).catch(()=>cb(null));
+}
+function spSetLink(raw,then){
+  spResolve(raw,res=>{
+    if(!res){ toast('Bu bağlantı açılamadı. Spotify\'da listeyi aç → Paylaş → Bağlantıyı kopyala, sonra buraya yapıştır'); return; }
+    const u=spUrl(res); CTRL.sp=u.open; ctrlSave(); const i=$('spIn'), i0=$('spIn0'); if(i) i.value=CTRL.sp; if(i0) i0.value=CTRL.sp; if(then) then(u);
+  });
 }
 function spLoad(){
   const box=$('spBox'), u=spUrl(CTRL.sp);
-  $('spShow').textContent=CTRL.spOn?'OYNATICIYI GİZLE':'OYNATICIYI GÖSTER';
-  if(!CTRL.spOn||!u){ box.hidden=true; box.innerHTML=''; if(CTRL.spOn&&!u) toast('Önce bir Spotify çalma listesi bağlantısı yapıştır'); return; }
+  const sb=$('spShow'); if(sb) sb.textContent=CTRL.spOn?'OYNATICIYI GİZLE':'OYNATICIYI GÖSTER';
+  if(!CTRL.spOn||!u){ box.hidden=true; box.innerHTML=''; delete box.dataset.u; if(CTRL.spOn&&!u) toast('Önce bir Spotify çalma listesi bağlantısı yapıştır'); return; }
   box.hidden=false;
-  if(!box.firstChild||box.dataset.u!==u.embed){
+  if(box.dataset.u!==u.embed){
     box.innerHTML=''; box.dataset.u=u.embed;
-    const f=document.createElement('iframe'); f.src=u.embed; f.title='Spotify'; f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'; f.loading='lazy';
+    const hd=document.createElement('div'); hd.className='sphd';
+    hd.appendChild(el('span','','🎵 Oynatıcıdaki ▶ düğmesine bas'));
+    const ap=el('button','','UYGULAMADA AÇ'); ap.addEventListener('click',()=>window.open(u.open,'_blank')); hd.appendChild(ap);
+    const x=el('button','','✕'); x.setAttribute('aria-label','Oynatıcıyı kapat'); x.addEventListener('click',()=>{ CTRL.spOn=false; spLoad(); }); hd.appendChild(x);
+    box.appendChild(hd);
+    const f=document.createElement('iframe'); f.src=u.embed; f.title='Spotify'; f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
     box.appendChild(f);
+    if(!CTRL.spTip){ CTRL.spTip=1; ctrlSave(); setTimeout(()=>toast('Tam şarkı için: Spotify\'a Safari\'de giriş yap ya da müziği Spotify uygulamasından çal, oyun sesi müziği durdurmaz'),1500); }
   }
 }
 
@@ -3745,8 +3788,8 @@ safe('spstart',()=>{
   const i0=$('spIn0'); i0.value=CTRL.sp;
   const sync=v=>{ CTRL.sp=v.trim(); ctrlSave(); const i=$('spIn'); if(i) i.value=CTRL.sp; i0.value=CTRL.sp; };
   i0.addEventListener('change',()=>sync(i0.value));
-  $('spPlay0').addEventListener('click',()=>{ sync(i0.value); if(!spUrl(CTRL.sp)){ toast('Önce bir Spotify çalma listesi bağlantısı yapıştır'); return; } CTRL.spOn=true; spLoad(); });
-  $('spOpen0').addEventListener('click',()=>{ sync(i0.value); const u=spUrl(CTRL.sp); window.open(u?u.open:'https://open.spotify.com','_blank'); });
+  $('spPlay0').addEventListener('click',()=>{ if(!i0.value.trim()){ toast('Önce Spotify\'dan bir liste bağlantısı kopyalayıp buraya yapıştır'); return; } spSetLink(i0.value,()=>{ CTRL.spOn=true; spLoad(); }); });
+  $('spOpen0').addEventListener('click',()=>{ const u=spUrl(CTRL.sp)||spUrl(i0.value); window.open(u?u.open:'https://open.spotify.com','_blank'); });
   const i1=$('spIn'); if(i1) i1.addEventListener('change',()=>{ i0.value=i1.value.trim(); });
 });
 
@@ -4163,6 +4206,66 @@ function envify(root){
 }
 let envT=0;
 function stepLook(dt){ envT-=dt; if(envT>0) return; envT=2; vm.forEach(envify); if(typeof gunShow!=='undefined') envify(gunShow); if(typeof MP!=='undefined'&&MP.av) envify(MP.av.g); }
+
+/* ---------- geri tuşu (ana menüye dön) · ses ve mikrofon kontrolü ---------- */
+var SND={vol:80,talk:false};
+try{ const d=JSON.parse(localStorage.getItem('pfSnd')||'{}'); if(typeof d.vol==='number') SND.vol=d.vol; SND.talk=!!d.talk; }catch(e){}
+function sndSave(){ try{ localStorage.setItem('pfSnd',JSON.stringify(SND)); }catch(e){} }
+/* oyun sesi = ses düzeyi × (konuşma modunda %30) */
+function gameVol(){ return S.snd?(SND.vol/100)*(SND.talk?0.3:1):0; }
+function applyVol(){ if(master&&AC){ try{ master.gain.setTargetAtTime(gameVol(),AC.currentTime,0.08); }catch(e){ master.gain.value=gameVol(); } }
+  const tb=$('talkB'); if(tb){ tb.classList.toggle('on',SND.talk); tb.querySelector('small').textContent=SND.talk?'Açık: oyun sesi kısık':'Oyun sesini kıs'; }
+  const vb=$('volV'); if(vb) vb.textContent=SND.vol+'%'; }
+const _setSoundOrig=setSound;
+setSound=function(on){ _setSoundOrig(on); applyVol(); };
+const _audioInitOrig=audioInit;
+audioInit=function(){ const r=_audioInitOrig.apply(this,arguments); applyVol(); return r; };
+
+/* mikrofon testi: birkaç saniye sesini dinler, seviye çubuğu gösterir, sonra mikrofonu bırakır */
+let micT=null;
+function micTest(){
+  const bar=$('micBar'), st=$('micSt'); if(!bar) return;
+  if(micT){ micStop(); return; }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ st.textContent='Bu tarayıcı mikrofon testine izin vermiyor'; return; }
+  st.textContent='İzin bekleniyor…';
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    const C=window.AudioContext||window.webkitAudioContext, ac=new C(), src=ac.createMediaStreamSource(stream), an=ac.createAnalyser(); an.fftSize=512; src.connect(an);
+    const buf=new Uint8Array(an.fftSize); let peak=0, t0=performance.now();
+    micT={stream,ac,raf:0};
+    $('micB').querySelector('small').textContent='Testi durdur';
+    const loop=()=>{ if(!micT) return; an.getByteTimeDomainData(buf); let s=0; for(let i=0;i<buf.length;i++){ const v=(buf[i]-128)/128; s+=v*v; }
+      const lv=Math.min(1,Math.sqrt(s/buf.length)*4); peak=Math.max(peak*0.96,lv); bar.style.width=Math.round(peak*100)+'%';
+      bar.style.background=peak>0.85?'#ff5a4f':peak>0.15?'#5dff9a':'#ffc83d';
+      st.textContent=peak>0.85?'Çok yüksek, biraz uzaklaş':peak>0.15?'Sesin iyi geliyor ✔':'Konuş, sesini duyamıyorum…';
+      if(performance.now()-t0>10000){ micStop(); st.textContent='Test bitti. Mikrofon kapatıldı.'; return; }
+      micT.raf=requestAnimationFrame(loop); };
+    loop();
+  }).catch(()=>{ st.textContent='Mikrofon izni verilmedi. Ayarlar → Safari → Mikrofon\'dan izin verebilirsin.'; });
+}
+function micStop(){ if(!micT) return; cancelAnimationFrame(micT.raf); try{ micT.stream.getTracks().forEach(t=>t.stop()); }catch(e){} try{ micT.ac.close(); }catch(e){} micT=null;
+  const b=$('micBar'); if(b) b.style.width='0%'; const mb=$('micB'); if(mb) mb.querySelector('small').textContent='Mikrofonu dene'; }
+
+(function(){
+  const v=$('volR'); if(v){ v.value=SND.vol; v.addEventListener('input',()=>{ SND.vol=+v.value; applyVol(); }); v.addEventListener('change',sndSave); }
+  const tb=$('talkB'); if(tb) tb.addEventListener('click',()=>{ SND.talk=!SND.talk; sndSave(); applyVol(); toast(SND.talk?'🗣️ Konuşma modu: oyun sesi kısıldı, sesin daha net duyulur':'🔊 Oyun sesi normale döndü'); });
+  const mb=$('muteB'); if(mb) mb.addEventListener('click',()=>{ setSound(!S.snd); mb.querySelector('small').textContent=S.snd?'Oyun sesini kapat':'Oyun sesini aç'; });
+  const mc=$('micB'); if(mc) mc.addEventListener('click',micTest);
+  applyVol();
+})();
+
+/* geri tuşu: iki kez basınca ana menüye döner (yanlışlıkla basmaya karşı) */
+let backArm=0, startedOnce=false;
+function goMenu(){
+  using=false; playing=false; document.body.classList.remove('playing');
+  $('start').classList.remove('gone'); $('go').textContent='DEVAM'; persist();
+  if(CTRL&&CTRL.open&&typeof ctrlToggle==='function') ctrlToggle(false);
+}
+(function(){
+  const b=$('backBtn'); if(!b) return;
+  b.addEventListener('click',e=>{ e.stopPropagation(); const now=performance.now();
+    if(now<backArm){ backArm=0; b.classList.remove('arm'); goMenu(); return; }
+    backArm=now+2500; b.classList.add('arm'); toast('Ana menüye dönmek için tekrar bas'); setTimeout(()=>b.classList.remove('arm'),2500); });
+})();
 
 /* ---------- izleyiciyi ekrana kilitleyen eklemeler: dünyada isimler, yorum oylaması, hırsız robot, ağır çekim, alt yazı ---------- */
 var ENG={names:true,autoVote:false,ticker:true,tickerText:'',chat:[],gifts:[]};
@@ -4796,6 +4899,10 @@ function loop(now){
 /* --- açılış --- */
 $('go').addEventListener('click',()=>{
   audioInit(); $('start').classList.add('gone'); playing=true; document.body.classList.add('playing');
+  /* geri tuşuyla menüye dönüldüyse kalınan yerden devam: konum ve canlı yayın silahı sıfırlanmaz */
+  const resume=typeof startedOnce!=='undefined'&&startedOnce&&(LIVE.mode==='live')===LIVE.on;
+  if(typeof startedOnce!=='undefined') startedOnce=true;
+  if(resume){ if(!LIVE.on) banner('DEVAM','Kaldığın yerden'); persist(); return; }
   player.x=0; player.z=10.2; player.yaw=Math.PI; player.pitch=-0.05; player.vx=player.vz=0; intro.t=0;
   if(!S.intro&&LIVE.mode!=='live'){ S.intro=1; $('hint').classList.add('on'); setTimeout(()=>$('hint').classList.remove('on'),9000); }
   safe('livestart',liveStart); CTRL.t0=performance.now(); CTRL.shred0=S.shred; safe('view',applyView);
