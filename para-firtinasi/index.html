@@ -18,7 +18,7 @@
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;}
-body{position:fixed;inset:0;width:100%;height:var(--vh,100%);}
+body{position:fixed;inset:0;width:100%;height:100%;}
 html,body{background:var(--ink);color:var(--text);font-family:var(--body);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
@@ -299,7 +299,7 @@ body.live #btnTravel{display:none}
 .maps span:nth-child(2){animation-delay:.3s}.maps span:nth-child(3){animation-delay:.6s}.maps span:nth-child(4){animation-delay:.9s}.maps span:nth-child(5){animation-delay:1.2s}
 @keyframes mf{50%{transform:translateY(-3px)}}
 .maps i{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;text-align:center;line-height:1.1}
-@media (orientation:landscape){ #start{padding-right:calc(var(--sr) + 64px)} #start .box{height:100%} #start .lc{height:100%;max-height:calc(var(--vh,100vh) - var(--st) - var(--sb) - 24px);justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:2px 4px 14px;box-sizing:border-box} #start .pane{max-height:100%} .gunspot{min-height:0}
+@media (orientation:landscape){ #start{padding-right:calc(var(--sr) + 64px)} #start .box{height:100%} #start .lc{height:100%;max-height:calc(100vh - var(--st) - var(--sb) - 24px);max-height:calc(100dvh - var(--st) - var(--sb) - 24px);justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:2px 4px 14px;box-sizing:border-box} #start .pane{max-height:100%} .gunspot{min-height:0}
   #start .lc>*{flex:none} #start #go{position:sticky;top:0;z-index:3} #start .mpbtn{padding:9px;font-size:13px} #start .qst button{padding:6px 4px} }
 @media (orientation:landscape) and (max-height:500px){ .gunspot{display:none} .logo .l1{font-size:min(60px,12vh)} .logo .l2{font-size:min(46px,9vh)} #go{min-height:44px;font-size:21px} }
 @media (orientation:portrait){ #start #go{position:sticky;top:6px;z-index:3} #start{place-items:start center;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch} #start .box{max-height:none;grid-template-columns:minmax(0,1fr)} .pane{max-height:none;overflow:visible} }
@@ -4317,8 +4317,8 @@ const _setLiveStOrig=setLiveSt; setLiveSt=function(){ const r=_setLiveStOrig.app
 
 /* --- iPhone ekran boşluğu düzeltmesi: klavye kapanınca ya da ekran dönünce iOS sayfayı kısaltıp kaydırılmış bırakabiliyor;
    sayfayı en üste alır, gerçek ekran yüksekliğini ölçer ve 3D görüntüyü yeniden boyutlar --- */
-function fixVP(){
-  const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+function fixVP(force){
+  const a=document.activeElement; if(!force&&a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
   try{ window.scrollTo(0,0); document.documentElement.scrollTop=0; document.body.scrollTop=0; }catch(e){}
   const h=Math.round((window.visualViewport&&window.visualViewport.height>200?Math.max(window.visualViewport.height,window.innerHeight):window.innerHeight));
   const key=window.innerWidth+'x'+h; if(key===fixVP.k) return; fixVP.k=key;
@@ -4327,7 +4327,7 @@ function fixVP(){
 }
 const fixLater=()=>{ setTimeout(fixVP,60); setTimeout(fixVP,350); setTimeout(fixVP,900); };
 document.addEventListener('focusout',fixLater);
-addEventListener('orientationchange',fixLater);
+addEventListener('orientationchange',()=>{ const a=document.activeElement; if(a&&a.blur) a.blur(); [80,400,1000].forEach(t=>setTimeout(()=>fixVP(true),t)); });
 addEventListener('pageshow',fixLater);
 addEventListener('resize',()=>setTimeout(fixVP,60));
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) fixLater(); });
