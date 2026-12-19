@@ -34,6 +34,13 @@ body.emoji{--a:#f50057;--b:#ff9100;--c:#ffea00}
 #vb.off{pointer-events:none;filter:grayscale(1)}
 #vb.off #vbM{opacity:.3}
 #vb.gizle{display:none}
+/* v25: ekranda hediye listesi yok (hediye karşılığı ödül gösterilmez) */
+#gifts,#bGift,#iGl,label:has(+#iGl){display:none!important}
+/* v25: sunucu modu: tur bitince yeni tur yayıncı basınca başlar */
+#bSonraki{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 72px);z-index:28;display:none;transform:translateX(-50%);border:3px solid #fff;border-radius:999px;padding:14px 26px;font:900 19px/1 inherit;color:#fff;white-space:nowrap;background:linear-gradient(90deg,#00c853,#00b0ff);box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 22px rgba(0,230,118,.5);animation:sonrakiNabiz 1.3s ease-in-out infinite}
+#bSonraki.show{display:block}
+@keyframes sonrakiNabiz{50%{transform:translateX(-50%) scale(1.07)}}
+#yayin .yo.bekle{background:rgba(0,230,118,.2);border-color:#00e676;cursor:pointer;animation:yUyar 1.3s ease-in-out infinite}
 /* v22: ses motoru takılınca altta beliren kırmızı uyarı */
 #sesYok{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:36;display:none;transform:translateX(-50%);padding:9px 15px;border-radius:999px;background:#c4001d;color:#fff;font-weight:900;font-size:13px;white-space:nowrap;border:2px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.55);animation:sesNabiz 1.2s ease-in-out infinite}
 #sesYok.show{display:block}
@@ -437,13 +444,14 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
 <div id="yayin" aria-hidden="true"><div class="yh"><div class="yhost"><span id="yHostAv"></span><div><b id="yHostAd"></b><small id="yCanli"></small></div></div><button id="yKapat" type="button">🎮 Oyuna dön</button></div><div class="yhub"><div class="ycol" id="ySol"></div><div class="ymerkez"><div class="yhalka"><span style="--yo:0deg"><i>🎁</i></span><span style="--yo:60deg"><i>❤️</i></span><span style="--yo:120deg"><i>💬</i></span><span style="--yo:180deg"><i>👥</i></span><span style="--yo:240deg"><i>⭐</i></span><span style="--yo:300deg"><i>🏆</i></span></div><div class="ylogo"><small>🔴 CANLI</small><b>KELİME</b><b>ARENA</b></div></div><div class="ycol" id="ySag"></div></div><div class="yd" id="yDurumK"><div class="ydm"><b id="yDB"></b><small id="yDA"></small></div><button id="yGor" type="button" hidden>✓ Gördüm</button></div><div class="ysatir"><div class="ykart" id="yHedef"></div><div class="ykart" id="yTop"></div></div><div class="yo" id="yOyun"></div><div class="yince" id="yPin" hidden></div><div class="yince" id="ySira" hidden></div><div class="yk" id="yKatil"></div><div class="yf" id="yAkis"></div><div id="yBan"></div></div>
 <div id="toast"></div>
 <div id="vb"><div id="vbM"><i id="vbMi"></i></div><div id="vbP"><button id="vbI" type="button">🔊</button><div id="vbT"><i id="vbF"></i><b id="vbK"></b></div><span id="vbN">60</span></div></div>
+<button id="bSonraki" type="button">▶ Sonraki tur</button>
 <div id="sesYok">🔇 Ses durdu · geri açmak için ekrana bir kez dokun</div>
 <div id="wipe"></div>
 <div id="splash"></div>
 <div id="son"></div>
 <div id="mola"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v24</h2>
+  <h2>⚙️ Yayın Paneli · v25</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelsi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="note">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
@@ -469,6 +477,7 @@ body.short::after{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-
   <label>Efekt sesi (müziğe göre): <b id="vSfx"></b></label><input id="iSfx" type="range" min="0" max="150" step="5">
   <label><input type="checkbox" id="iVb"> 🔊 Kenarda dikey ses çubuğu (konuşurken müziği kısmak için)</label>
   <label><input type="checkbox" id="iPics"> 🖼️ İzleyici profil fotoğraflarını göster</label>
+  <label><input type="checkbox" id="iSunucu"> ▶ Yeni turu ben başlatayım (önerilen, oyun kendi kendine dönmez)</label>
   <label>🎁 Hediye listesi (ekranda küçük çubuk)</label><select id="iGl"><option value="aralik">Arada bir görünsün (20 sn, 2,5 dk arayla)</option><option value="hep">Hep görünsün</option><option value="elle">Yalnızca 🎁 düğmesine basınca</option></select>
   <label><input type="checkbox" id="iSafe"> TikTok üst çubuğu için boşluk bırak</label>
   <label>Kendi soruların (her satır: kelime | ipucu | emoji)</label><textarea id="iWords" rows="5" placeholder="deniz | Yazın içine girilir | 🌊"></textarea>
@@ -3369,6 +3378,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('ka_'+k))??d}ca
 const cfg=Object.assign({user:'happyreelsi',key:'',time:60,sound:true,music:true,vol:60,sfx:100,vb:true,pics:true,gl:'aralik',safe:true,words:'',goal:100,ban:''},store.get('cfg',{}));
 /* v20: güncellemeden sonra bir kez müzik ve efektler açılır, ses en yükseğe alınır */
 if(!cfg.v20){Object.assign(cfg,{v20:1,music:true,sound:true,vol:100,sfx:Math.max(100,+cfg.sfx||0)});try{store.set('cfg',cfg)}catch{}}
+/* v25: müzik varsayılan kapalı (arka plan müziği 'özgün olmayan içerik' uyarısına yol açabiliyor), sunucu modu açık; ⚙️'dan değiştirilebilir */
+if(!cfg.v25){Object.assign(cfg,{v25:1,music:false,sunucu:true});try{store.set('cfg',cfg)}catch{}}
 let scores=store.get('scores',{}), used=new Set(store.get('used',[]));
 /* lider her 5.000 puanı geçtiğinde (5, 10, 15, 20 bin…) tur bitince zafer turu gelir */
 const MOLA_ADIM=5000,MOLA_SN=30;
@@ -4429,7 +4440,14 @@ async function finish(winner,pts,notes=[]){
   await sleep(wait);if(!(G.run&&G.n===id))return;
   if(enYuksek()>=molaHedef){const h=molaHedef;molaKur();board();
     if(!await zaferTuru(`🎉 ${h.toLocaleString('tr')} PUAN AŞILDI`)||!(G.run&&G.n===id))return}
+  if(!await sunucuBekle(id)||!(G.run&&G.n===id))return;
   nextRound()}
+/* ---- sunucu modu (v25): yeni tur, yayıncı '▶ Sonraki tur'a basınca başlar; oyun kendi kendine dönmez ---- */
+let sunucuCoz=null;
+function sunucuBekle(id){if(cfg.sunucu===false)return Promise.resolve(true);
+  return new Promise(res=>{const b=$('#bSonraki');b.classList.add('show');let iv;
+    const bitir=ok=>{clearInterval(iv);sunucuCoz=null;b.classList.remove('show');res(ok)};
+    sunucuCoz=()=>bitir(true);iv=setInterval(()=>{if(!(G.run&&G.n===id))bitir(false)},500)})}
 setInterval(()=>{if(!G.play)return;const left=Math.max(0,(G.end-Date.now())/1000),r=Math.min(1,left/G.dur),s=Math.ceil(left);
   $('#bar i').style.transform=`scaleX(${r})`;$('#msec').textContent=(G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`);
   const plan=G.type!=='word'?[.65,.52,.42,.32,.24,.16,.08]:G.mode==='zor'?[.3]:[.5,.25];
@@ -4490,19 +4508,13 @@ function giftCards(){
   x.push('3 kat puan','altın tur');
   $('#gifts').innerHTML=TIERS.map((t,i)=>`<div class="hg"><b>${hediye[i]}<u${hc[i]?'':' hidden'}>×${hc[i]}</u></b><span>${x[i]}</span></div>`).join('')}
 giftCards();
+/* v25 (TikTok kurallarına uygun): hediye oyunda hiçbir şey açmaz, puan vermez; yalnızca teşekkür, konfeti ve destekçi listesine adı yazılır.
+   Hediye karşılığı avantaj (harf, ipucu, süre, joker, VIP, altın tur) LIVE kısıtlamalarının bilinen sebeplerinden */
 function gift(u,name,coins,count=1){
   yyHediye(u,name,count);
-  let i=0;TIERS.forEach((t,k)=>{if(coins>=t[0])i=k});hc[i]+=count;giftCards();
-  const total=coins*count,odul=Math.min(500,total*5);(fans[u.id]??={name:u.name,pic:u.pic,thumb:u.thumb,c:0}).c+=total;vip[u.id]=3;board();
-  if(molaCoz)toast(`💛 Teşekkürler ${u.name}!`,'gift');
-  const apply=()=>{if(!G.play){queue.push(apply);return}
-    G.odul=Math.min(1500,G.odul+odul);
-    let msg;for(let k=0;k<Math.min(count,5);k++)msg=TIERS[i][2](u)||msg;
-    if(!msg){addScore(u,total*10);msg=`+${total*10} bonus puan`}
-    toast(`💛 Teşekkürler ${u.name}!${count>1?' ×'+count:''}\n${TIERS[i][1]} ${msg}`,'gift');
-    const c=$('#gifts').querySelectorAll('.hg')[i];c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');burst(10+Math.min(total,60)/2,TIERS[i][1]);sfx('hediye',i)};
-  apply()}
-function like(n,total){yyKalp();const before=Math.floor(likes/300);likes+=n;hearts=total>0?Math.max(hearts,total):hearts+n;statusLine();if(Math.floor(likes/300)>before&&openLetter())toast('✨ Bedava harf açıldı')}
+  const total=coins*count;(fans[u.id]??={name:u.name,pic:u.pic,thumb:u.thumb,c:0}).c+=total;
+  toast(`💛 Teşekkürler ${u.name}!${count>1?' ×'+count:''}`,'gift');burst(10+Math.min(total,60)/2,'💛');sfx('hediye',Math.min(3,Math.floor(Math.log10(Math.max(1,coins)))))}
+function like(n,total){yyKalp();likes+=n;hearts=total>0?Math.max(hearts,total):hearts+n;statusLine()} // v25: beğeni oyunda harf açmaz
 
 /* ---- arada çıkan küçük yazılar (logonun üstünde) ---- */
 const NOTES=['✍️ Cevabı yoruma yazın, lider tablosuna girin','👋 Hoş geldiniz canlar!','🧩 Sırada her türden bulmaca var','🏆 En çok puanı toplayan zafer basamağına çıkar','💛 Katılan herkese teşekkürler','🙏 Yazan, oynayan herkese teşekkürler'];
@@ -4654,7 +4666,8 @@ function yyStat(){if(!yyAcik())return;
   $('#yHostAd').textContent=cfg.user?'@'+cfg.user.replace(/^@/,''):'Kelime Arena';
   $('#yCanli').textContent=(live?'🔴 CANLI':demoOn?'🤖 Demo':'⚪ Bağlı değil')+' · '+(yyBas?'⏱ '+yySure(Date.now()-yyBas):yySaat(Date.now()));
   const av=$('#yHostAv'),hk=(yyHost?.pic||'')+(yyHost?.name||cfg.user);if(av.dataset.k!==hk){av.dataset.k=hk;av.replaceChildren(avatar(yyHost||{name:(cfg.user||'K').replace(/^@/,'')}))}
-  $('#yOyun').textContent='🎮 Oyunda: '+($('#mname').textContent||'Hazır')+(G.play&&$('#msec').textContent?' · '+$('#msec').textContent:'');
+  const yo=$('#yOyun');yo.classList.toggle('bekle',!!sunucuCoz);
+  yo.textContent=sunucuCoz?'▶ Sıradaki tur seni bekliyor · başlatmak için dokun':'🎮 Oyunda: '+($('#mname').textContent||'Hazır')+(G.play&&$('#msec').textContent?' · '+$('#msec').textContent:'');
   yyDurum();yyHedefCiz();yyTopCiz();yyPinCiz()}
 function yayinAc(){yyKur();const p=$('#yayin'),f=$('#yAkis');p.classList.add('show');p.setAttribute('aria-hidden','false');
   if(YY.length)f.replaceChildren(...YY.map(yySatir));else{const b=document.createElement('div');b.className='ya sis bos';b.textContent='Yorumlar, hediyeler ve takipler burada akar.';f.replaceChildren(b)}
@@ -4663,6 +4676,8 @@ function yayinKapat(){const p=$('#yayin');p.classList.remove('show');p.setAttrib
 setInterval(yyStat,1000);
 $('#status').addEventListener('click',()=>yyAcik()?yayinKapat():yayinAc());
 $('#yKapat').onclick=yayinKapat;
+$('#bSonraki').onclick=()=>{sunucuCoz?.()};
+$('#yOyun').onclick=()=>{if(sunucuCoz)sunucuCoz()};
 $('#yGor').onclick=()=>{if(sonUyari)sonUyari.gor=true;$('#bWarn').classList.remove('show');document.body.classList.remove('warn');yyDurum()};
 
 /* ---- TikTok sistem mesajları (v22): sohbet/hediye dışındaki mesajlar kaydedilir (⚙️ › 📋), içinde kısıtlama izi varsa ⚠️ yanar ---- */
@@ -4758,9 +4773,9 @@ function yeniSes(){
 ['touchend','click'].forEach(t=>document.addEventListener(t,()=>{if(!ac)return;if(sesKirik)yeniSes();else if(ac.state!=='running')ac.resume()?.catch?.(()=>{})},{passive:true}));
 addEventListener('pageshow',()=>{acW0=0;try{ac?.resume()?.catch?.(()=>{})}catch{}});
 addEventListener('resize',()=>{fit();if(G.run&&G.type){G.type==='word'?tiles(!G.play):renderPuzzle()}});
-function load(){$('#iUser').value=cfg.user;$('#iKey').value=cfg.key;$('#iTime').value=cfg.time;$('#iSound').checked=cfg.sound;$('#iMusic').checked=cfg.music;$('#iGl').value=cfg.gl;$('#iVol').value=cfg.vol;$('#vVol').textContent=cfg.vol+'%';$('#iSfx').value=cfg.sfx;$('#vSfx').textContent=cfg.sfx+'%';$('#iPics').checked=cfg.pics;$('#iVb').checked=cfg.vb;muzBtn();$('#iSafe').checked=cfg.safe;$('#iWords').value=cfg.words;$('#iBan').value=cfg.ban;
+function load(){$('#iUser').value=cfg.user;$('#iKey').value=cfg.key;$('#iTime').value=cfg.time;$('#iSound').checked=cfg.sound;$('#iMusic').checked=cfg.music;$('#iGl').value=cfg.gl;$('#iVol').value=cfg.vol;$('#vVol').textContent=cfg.vol+'%';$('#iSfx').value=cfg.sfx;$('#vSfx').textContent=cfg.sfx+'%';$('#iPics').checked=cfg.pics;$('#iSunucu').checked=cfg.sunucu!==false;$('#iVb').checked=cfg.vb;muzBtn();$('#iSafe').checked=cfg.safe;$('#iWords').value=cfg.words;$('#iBan').value=cfg.ban;
   document.body.classList.toggle('safe',cfg.safe)}
-function save(){Object.assign(cfg,{user:$('#iUser').value,key:$('#iKey').value,time:+$('#iTime').value||60,sound:$('#iSound').checked,music:$('#iMusic').checked,gl:$('#iGl').value,vol:+$('#iVol').value,sfx:+$('#iSfx').value,vb:$('#iVb').checked,pics:$('#iPics').checked,safe:$('#iSafe').checked,words:$('#iWords').value,ban:$('#iBan').value});store.set('cfg',cfg);document.body.classList.toggle('safe',cfg.safe);WORDS=words();board();MUZ.ayar();muzBtn();gl()}
+function save(){Object.assign(cfg,{user:$('#iUser').value,key:$('#iKey').value,time:+$('#iTime').value||60,sound:$('#iSound').checked,music:$('#iMusic').checked,gl:$('#iGl').value,vol:+$('#iVol').value,sfx:+$('#iSfx').value,vb:$('#iVb').checked,pics:$('#iPics').checked,sunucu:$('#iSunucu').checked,safe:$('#iSafe').checked,words:$('#iWords').value,ban:$('#iBan').value});store.set('cfg',cfg);document.body.classList.toggle('safe',cfg.safe);WORDS=words();board();MUZ.ayar();muzBtn();gl()}
 function go(){save();try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}keepAwake();vbUyan();$('#set').classList.remove('show');if(!G.run){MUZ.sifirla();glLock=false;glHid=false;glManual=false;glAuto=false;glNext=Date.now()+25000;hc.fill(0);giftCards();molaKur();board();G.run=true;gl();noteAt=Date.now()-32000;nextRound()}}
 /* hediye tablosu ekranda sürekli durmaz: 🎁 düğmesine basınca 20 saniye görünür */
 let giftT;
@@ -4864,7 +4879,7 @@ function zaferTuru(baslik){
   const gorsel=store.get('festResim','')||store.get('festPic',''),kutu=destek.querySelector('.one b');
   if(gorsel&&kutu){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onload=()=>kutu.replaceChildren(i);i.src=gorsel} // açılmazsa emoji kalır
   const alt=el('div'),bar=el('div','m-bar'),dolu=el('i'),sure=el('div','m-sure'),dugme=el('div','m-dugme'),devam=el('button','','▶ Devam'),sev=el('button','','💜 Destek');
-  bar.append(dolu);devam.id='bDevam';devam.onclick=()=>molaKapat(true);sev.id='bSev';dugme.append(devam,sev);alt.append(bar,sure,dugme);m.append(destek,alt);
+  bar.append(dolu);devam.id='bDevam';devam.onclick=()=>molaKapat(true);sev.id='bSev';dugme.append(devam);alt.append(bar,sure,dugme);m.append(alt); // v25: hediye isteyen destek ekranı yok
   const bas=Date.now();let son=bas+MOLA_SN*1000;
   sev.onclick=()=>{clearTimeout(destekT);if(m.classList.toggle('destekli')){son=Math.max(son,Date.now()+20000);destekT=setTimeout(()=>m.classList.remove('destekli'),20000)}};
   const say=()=>{const kalan=son-Date.now(),k=Math.max(0,Math.ceil(kalan/1000));sure.textContent=`Oyun ${k} sn sonra devam ediyor`;dolu.style.transform=`scaleX(${Math.max(0,kalan/(son-bas))})`;if(k<=0)return molaKapat(true);molaT.push(setTimeout(say,250))};
