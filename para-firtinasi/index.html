@@ -73,6 +73,10 @@ body.turbo #fxl{opacity:1;animation:fxp .35s ease-in-out infinite alternate}
 .mpst.ok{color:#5dff9a}.mpst.bad{color:#ff6b6b}.mpst.wait{color:#ffd24a}
 #mpChip{display:none;position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:calc(var(--st) + 54px);padding:5px 12px;border-radius:20px;background:rgba(20,40,110,.62);border:1px solid rgba(110,150,255,.6);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}
 body.mp.playing #mpChip{display:block}
+#depArr{display:none;position:fixed;z-index:6;left:50%;top:calc(var(--st) + 84px);transform:translateX(-50%);align-items:center;gap:8px;padding:5px 12px 5px 8px;border-radius:20px;background:rgba(10,40,24,.55);border:1px solid rgba(93,255,154,.6);color:#d8ffe6;font-size:12.5px;font-weight:900;pointer-events:none;text-shadow:0 1px 2px #000;animation:dap 1s ease-in-out infinite}
+#depArr.on{display:flex}
+#depArr i{font-style:normal;display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#5dff9a;color:#052;font-size:13px;transition:transform .12s linear}
+@keyframes dap{0%,100%{box-shadow:0 0 0 rgba(93,255,154,0)}50%{box-shadow:0 0 14px rgba(93,255,154,.55)}}
 #vg{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 60%,rgba(0,0,0,.38) 100%)}
 body:not(.playing) #vg{display:none}
 #cash{font-family:var(--disp);font-size:clamp(20px,6.6vw,28px);color:var(--cash);text-shadow:0 2px 0 rgba(0,0,0,.4)}
@@ -615,7 +619,7 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.500 12 3l9 8.500h-2.500V21h-5v-6h-3v6h-5v-9.500z"/></symbol>
 </svg>
 <canvas id="gl"></canvas>
-<div id="touch"></div><div id="joy"><i></i></div><div id="vig"></div><div id="vg"></div><div id="mpChip"></div><div id="vc"></div><div id="fxl"></div><div id="xh"></div><div id="flash"></div>
+<div id="touch"></div><div id="joy"><i></i></div><div id="vig"></div><div id="vg"></div><div id="depArr"><i>▲</i><b>ÖĞÜTÜCÜ</b></div><div id="mpChip"></div><div id="vc"></div><div id="fxl"></div><div id="xh"></div><div id="flash"></div>
 
 <div id="obj" class="glass"><div class="t">50 milyon banknot erit</div><div id="objL"><b id="objN">0</b> <small id="objT">/ 50.000.000</small></div><div class="bar"><div id="objBar"></div></div><div id="zone">LOBİ</div><div id="mis"><span class="me">🎯</span><div class="mt"><div class="mr"><b class="mn">Görev</b><span class="mp">0/1</span></div><div class="mb"><i></i></div></div></div></div>
 <div id="chips"></div>
@@ -633,7 +637,7 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
 <div id="pops"></div>
 <div id="hint" class="glass">Sol başparmak: yürü. Sağ başparmak: bas, tut ve para yığınını kaz. Çanta dolunca LOBİ düğmesiyle eritme fırınına git.</div>
 
-<div id="fullTip" role="button">ÇANTA DOLU · LOBİ'YE GİT</div>
+<div id="fullTip" role="button">ÇANTA DOLU · ÖĞÜTÜCÜYE GİT</div>
 <div id="bagBox" class="glass"><div id="bagFill"></div><svg class="ic"><use href="#i-sack"/></svg><div id="bagTxt">0 / 0</div></div>
 <div id="hot"></div>
 <div id="side">
@@ -1617,6 +1621,10 @@ for(let k=0;k<NT;k++){
   PADS.push({k,f:2,x:-9.6,z:zc(k)+0.6,vy:11.5,px:0,pz:5.2});
 }
 const CHEST=[]; for(let k=0;k<NT;k++) CHEST.push({k,x:-9.6,z:zc(k)+5.4,y:FL[k]+2*UPH+3.0,r:1.9,open:false});
+/* boşaltma istasyonları: lobideki öğütücü + her bölümün girişinde bir öğütücü ağzı; yerde yuvarlak alan */
+const DEPS=[{k:-1,x:SHX,z:SHFRONT-2.2,y:0,r:2.4,mx:SHX,my:2.1,mz:SHZ-2.42}];
+for(let k=0;k<NT;k++) DEPS.push({k,x:-9,z:ZN[k]-7,y:FL[k],r:2.6,mx:-9,my:FL[k]+1.75,mz:ZN[k]-2.9});
+function nearDep(k,f,x,z,r){ if(f!==0) return false; const d=DEPS[k+1]; if(!d) return false; return Math.hypot(x-d.x,z-d.z)<d.r+r||(Math.abs(x-d.mx)<2.4+r&&z>d.mz-1.6-r); }
 function nearPad(k,f,x,z,r){ for(const p of PADS) if(p.k===k&&p.f===f&&Math.hypot(x-p.x,z-p.z)<r) return true; return false; }
 
 /* ---------- para yığınları: yükseklik ızgarası + instanced deste ---------- */
@@ -1717,7 +1725,7 @@ function buildTerrace(k,f){
     const cx=X0+(i+0.5)*CS, cz=ZS[k]+0.6+(j+0.5)*CS;
     let h=(0.2+edge*(0.7+1.9*n))*FH[f];
     if(f&&!onSlab(k,f,cx,cz,0.35)) h=0;
-    if(nearPad(k,f,cx,cz,1.5)) h=0;
+    if(nearPad(k,f,cx,cz,1.5)||nearDep(k,f,cx,cz,0.9)) h=0;
     T.h0[j*NX+i]=h; sum+=h;
   }
   /* rem0 = dolu yığın (kapasite, 2 kat); oyun yarı dolu başlar */
@@ -2337,7 +2345,7 @@ const turbo={t:0,cd:0};
 const camFx={roll:0,kick:0,kickV:0,dip:0,dipV:0,wasAir:false,fallV:0};         /* kamera yayları: yalpa, geri tepme */
 let gunSpin=0.05, ST=E.stats(S), stT=0, using=false, swP=0, swV=0, combo=0, comboT=0, actT=0, bagFlash=0, vaView=1;
 const openT=[true,false,false,false,false];
-function recalc(){ ST=E.stats(S,{turbo:turbo.t>0,bDig:bt.dig>0,bShred:bt.shred>0,bMoney:bt.money>0}); safe('gun',applyGun,ST); safe('ov',applyOv,ST); safe('storm',applyStorm,ST); }
+function recalc(){ ST=E.stats(S,{turbo:turbo.t>0,bDig:bt.dig>0,bShred:bt.shred>0,bMoney:bt.money>0}); safe('gun',applyGun,ST); safe('ov',applyOv,ST); safe('storm',applyStorm,ST); safe('bag',applyBag,ST); }
 
 /* --- el aletleri (kamerada durur) --- */
 const vmRoot=new THREE.Group(); vmRoot.position.set(0,0,0); camera.add(vmRoot);
@@ -2603,14 +2611,8 @@ function moveBag(toHopper){
   S.qN+=n; S.qV+=S.bagV; S.bagN=0; S.bagV=0; return n;
 }
 function stepShredder(dt,time){
-  /* otomatik boru: çantadaki banknotlar nerede olursan ol sürekli fırına akar, elde para kalmaz */
-  if(S.bagN>0.5){
-    const mv=Math.max(S.bagN*Math.min(1,dt*(inLobby()?4:2.5)),Math.min(S.bagN,1)), f=mv/S.bagN, vv=S.bagV*f;
-    S.qN+=mv; S.qV+=vv; S.bagN-=mv; S.bagV-=vv;
-    if(S.bagN<1){ S.qN+=S.bagN; S.qV+=S.bagV; S.bagN=0; S.bagV=0; }
-    depT-=dt; if(depT<=0){ depT=inLobby()?0.06:0.25; if(inLobby()) flyN(bagTarget.x,bagTarget.y,bagTarget.z,1,0x7ddc92,true); }
-    if(!wasDep&&inLobby()){ wasDep=true; sfx('dump'); }
-  } else wasDep=false;
+  /* çanta yalnızca öğütücünün önündeki yuvarlak alanda, hortumla boşalır (u_bag.js) */
+  if(!depositStep(dt)) wasDep=false;
   if(ST.autoLv>0){
     autoT=Math.max(0,autoT-dt);
     if(autoT<=0&&S.bagN>=ST.bagCap*0.9){
@@ -2902,7 +2904,7 @@ var LIVE={on:false,mode:'live',ws:null,st:'off',user:'',key:'',auto:false,retry:
 function liveSave(){ try{ localStorage.setItem('pfLive',JSON.stringify({rv:4,autoUp:!!LIVE.autoUp,user:LIVE.user,key:LIVE.key,rules:LIVE.rules,showLeg:LIVE.showLeg,mode:LIVE.mode})); }catch(e){} }
 /* parayla silah geliştirme: her seviye biraz daha pahalı */
 /* silah fiyatı bulunduğun bölümün banknot değeriyle büyür: her bölümde kendi parasıyla ~40 seviye alınabilir */
-const gunCost=L=>Math.round(250*TERR[Math.max(0,LIVE.maxK|0)].v*Math.pow(1.1,L-1));
+const gunCost=L=>Math.round(400*TERR[Math.max(0,LIVE.maxK|0)].v*Math.pow(1.13,L-1));
 function gunCost5(L){ let s=0; for(let i=0;i<5&&L+i<GMAX;i++) s+=gunCost(L+i); return s; }
 function buyGun(n){
   if(LIVE.gun>=GMAX){ sfx('no'); return false; }
@@ -2914,7 +2916,7 @@ const gunLv=()=>Math.min(GMAX,LIVE.gun+(LIVE.giantT>0?30:0));
 /* --- silah seviyesi: tüm değerler buradan --- */
 function applyGun(st){
   if(!LIVE||!LIVE.on||S.tool!==3) return;
-  const L=gunLv(), f=0.06*Math.pow(1.021,L-1);            /* SV1: 12 banknot/hamle · SV100: ~10 kat hız · SV200: ~110 kat hız */
+  const L=gunLv(), f=0.035*Math.pow(1.021,L-1);            /* SV1: 12 banknot/hamle · SV100: ~10 kat hız · SV200: ~110 kat hız */
   st.take*=f; st.rad*=0.42+0.006*(L-1); st.cd*=1.35-0.003*(L-1); st.reach=Math.max(4.6,st.reach*(0.6+0.003*L));
   if(LIVE.magT>0){ st.rad*=2.2; st.take*=3; st.reach+=3; }
   if(LIVE.goldT>0) st.valMul*=5;
@@ -4371,6 +4373,129 @@ function mkBanner(k){
   }
 })();
 
+/* ---------- çanta sınırı, otomatik çanta güçlendirme, öğütücü istasyonları ve hortum ---------- */
+/* çanta: güncel silah gücüyle kaç saniyelik emiş alır. Para geldikçe kendiliğinden güçlenir, ama sınırı var */
+const BAGMAX=15;
+const bagSec=()=>10+2*Math.min(BAGMAX,S.bagLv|0);
+const bagCost=()=>Math.round(600*TERR[Math.max(0,(LIVE&&LIVE.on?LIVE.maxK:deepOpen())|0)].v*Math.pow(1.45,S.bagLv|0));
+function deepOpen(){ let d=0; for(let k=0;k<NT;k++) if(openT[k]) d=k; return d; }
+function applyBag(st){ const base=st.take/st.cd; st.bagCap=Math.max(120,base*bagSec()); }
+let bagUpT=0;
+function stepBagUp(dt){
+  bagUpT-=dt; if(bagUpT>0||!playing) return; bagUpT=0.6;
+  if((S.bagLv|0)>=BAGMAX) return;
+  const c=bagCost(); if(S.cash<c) return;
+  S.cash-=c; S.bagLv=(S.bagLv|0)+1; recalc(); sfx('buy');
+  toast('🎒 Çanta güçlendi · '+bagSec()+' saniyelik emiş'+(S.bagLv>=BAGMAX?' (en büyük çanta)':''));
+}
+
+/* --- istasyonların görünümü: lobide halka; her bölümde öğütücü ağzı + tavana giden boru + halka --- */
+const texDepRing=mkTex(256,256,(g,w,h)=>{
+  g.clearRect(0,0,w,h); const c=w/2;
+  g.strokeStyle='#fff'; g.lineWidth=10; g.beginPath(); g.arc(c,c,c-8,0,6.283); g.stroke();
+  g.setLineDash([22,16]); g.lineWidth=6; g.beginPath(); g.arc(c,c,c-30,0,6.283); g.stroke(); g.setLineDash([]);
+  const rg=g.createRadialGradient(c,c,0,c,c,c-30); rg.addColorStop(0,'rgba(255,255,255,.18)'); rg.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=rg; g.beginPath(); g.arc(c,c,c-30,0,6.283); g.fill();
+  g.fillStyle='#fff'; g.font='bold 30px "Baloo 2",Arial,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('BOŞALT',c,c+4);
+  g.lineWidth=7; g.lineCap='round'; g.strokeStyle='#fff'; g.beginPath(); g.moveTo(c-22,c-52); g.lineTo(c,c-34); g.lineTo(c+22,c-52); g.stroke();
+});
+const DEPV=DEPS.map(d=>{
+  const parent=d.k<0?scene:(roomGrp[d.k]||scene), col=0x5dff9a;
+  const ring=new THREE.Mesh(new THREE.PlaneGeometry(d.r*2,d.r*2),new THREE.MeshBasicMaterial({map:texDepRing,color:col,transparent:true,opacity:0.75,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2; ring.position.set(d.x,d.y+0.035,d.z); ring.renderOrder=4; parent.add(ring);
+  const holo=new THREE.Sprite(new THREE.SpriteMaterial({map:texDropArrow,color:col,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  holo.scale.set(2,2,1); holo.position.set(d.x,d.y+3.4,d.z); parent.add(holo);
+  let mouth=null;
+  if(d.k>=0){
+    const g=new THREE.Group(); g.position.set(d.mx,d.y,d.mz+1.1); parent.add(g);
+    const body=mPhong(0x3b4b7c,70,0x8899cc), dark=mPhong(0x1b2036,30);
+    addMesh(new THREE.BoxGeometry(4.2,0.36,3),dark,0,0.18,0,g);
+    addMesh(new THREE.BoxGeometry(3.6,2.9,2.4),body,0,1.8,0,g);
+    addMesh(new THREE.BoxGeometry(2.6,1.2,0.1),mBasic(0x06080f),0,1.75,-1.22,g);
+    addMesh(new THREE.BoxGeometry(2.8,0.1,0.16),mBasic(0xff9d2e),0,2.42,-1.25,g);
+    addMesh(new THREE.BoxGeometry(2.8,0.1,0.16),mBasic(0xff9d2e),0,1.08,-1.25,g);
+    for(const sx of [-1,1]) addMesh(new THREE.BoxGeometry(0.14,2.5,0.1),mBasic(0x3ef0e0),sx*1.72,1.8,-1.22,g);
+    mouth=glowSprite(0,1.75,-1.4,3.4,0xff8a1c,0.3,g);
+    /* fırına giden kalın boru */
+    const pipe=mPhong(0x8a96b4,90,0xffffff);
+    addMesh(new THREE.CylinderGeometry(0.42,0.42,CEILY-d.y-3.2,16),pipe,0.9,3.2+(CEILY-d.y-3.2)/2,0.4,g);
+    addMesh(new THREE.TorusGeometry(0.5,0.08,8,18),mBasic(0x5dff9a),0.9,3.4,0.4,g).rotation.x=Math.PI/2;
+    const t=labelTex('ÖĞÜTÜCÜ',256,72,'#5dff9a','#fff',46);
+    const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.6,0.74),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
+    sign.position.set(0,3.55,-1.21); sign.rotation.y=Math.PI; g.add(sign);
+  }
+  return {d,ring,holo,mouth};
+});
+
+/* --- hortum: çantadan (oyuncunun belinden) öğütücünün ağzına sarkan şeffaf boru, içinde akan banknotlar --- */
+const HN=28, HR=8;
+const hose=(function(){
+  const pos=new Float32Array((HN+1)*HR*3), idx=[];
+  for(let i=0;i<HN;i++) for(let j=0;j<HR;j++){ const a=i*HR+j, b=i*HR+(j+1)%HR, c=(i+1)*HR+j, e=(i+1)*HR+(j+1)%HR; idx.push(a,c,b,b,c,e); }
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setIndex(idx);
+  const m=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({color:0x7dffb0,emissive:0x0d3a1c,transparent:true,opacity:0.5,shininess:120,specular:0xffffff,side:THREE.DoubleSide,depthWrite:false}));
+  m.frustumCulled=false; m.visible=false; m.renderOrder=7; m.userData.keep=1; scene.add(m);
+  const bills=new THREE.InstancedMesh(geoBill,matBill(0x8be89a),14); bills.frustumCulled=false; bills.visible=false; bills.userData.keep=1; scene.add(bills);
+  return {m,pos,geo,bills,on:0};
+})();
+const _p0=new THREE.Vector3(), _p1=new THREE.Vector3(), _p2=new THREE.Vector3(), _q=new THREE.Vector3(), _t=new THREE.Vector3(), _n=new THREE.Vector3(), _b=new THREE.Vector3(), _up=new THREE.Vector3(0,1,0);
+function bez(u,o){ const a=(1-u)*(1-u), b=2*(1-u)*u, c=u*u; return o.set(a*_p0.x+b*_p1.x+c*_p2.x, a*_p0.y+b*_p1.y+c*_p2.y, a*_p0.z+b*_p1.z+c*_p2.z); }
+function bezT(u,o){ return o.set(2*(1-u)*(_p1.x-_p0.x)+2*u*(_p2.x-_p1.x), 2*(1-u)*(_p1.y-_p0.y)+2*u*(_p2.y-_p1.y), 2*(1-u)*(_p1.z-_p0.z)+2*u*(_p2.z-_p1.z)).normalize(); }
+function drawHose(d,time){
+  aimDir(fwdV); const fx=fwdV.x, fz=fwdV.z, fl=Math.hypot(fx,fz)||1;
+  _p0.set(camera.position.x-fx/fl*0.35+(-fz/fl)*0.28, camera.position.y-1.25, camera.position.z-fz/fl*0.35+(fx/fl)*0.28);
+  _p2.set(d.mx,d.my,d.mz);
+  _p1.set((_p0.x+_p2.x)/2+Math.sin(time*2.3)*0.25,Math.min(_p0.y,_p2.y)-0.9+Math.sin(time*3.1)*0.12,(_p0.z+_p2.z)/2);
+  const P=hose.pos;
+  for(let i=0;i<=HN;i++){ const u=i/HN; bez(u,_q); bezT(u,_t);
+    _n.crossVectors(_t,_up); if(_n.lengthSq()<1e-4) _n.set(1,0,0); _n.normalize(); _b.crossVectors(_n,_t).normalize();
+    const r=0.085*(1+0.12*Math.sin(u*30-time*14));                 /* hortum emerken dalgalanır */
+    for(let j=0;j<HR;j++){ const a=j/HR*6.2832, ca=Math.cos(a)*r, sa=Math.sin(a)*r, o=(i*HR+j)*3;
+      P[o]=_q.x+_n.x*ca+_b.x*sa; P[o+1]=_q.y+_n.y*ca+_b.y*sa; P[o+2]=_q.z+_n.z*ca+_b.z*sa; } }
+  hose.geo.attributes.position.needsUpdate=true; hose.geo.computeVertexNormals();
+  const A=hose.bills.instanceMatrix.array;
+  for(let i=0;i<14;i++){ const u=(time*1.4+i/14)%1; bez(u,_q); writeM(A,i,_q.x,_q.y,_q.z,time*5+i,time*3+i*2,i,0.32,1,0.32); }
+  hose.bills.instanceMatrix.needsUpdate=true;
+}
+
+/* --- boşaltma: halkanın içindeyken çanta hortumla öğütücüye akar --- */
+let depSndT=0, depNow=null;
+function depAt(){
+  const k=terraceOf(player.z), fy=player.ey-1.65, d=player.z>ZN[0]+0.5?DEPS[0]:(k>=0?DEPS[k+1]:null);
+  if(!d) return null;
+  if(Math.abs(fy-d.y)>1.6||Math.hypot(player.x-d.x,player.z-d.z)>d.r+0.25) return null;
+  return d;
+}
+function depositStep(dt){
+  const d=playing?depAt():null; depNow=d;
+  if(!d||S.bagN<=0.5){ if(hose.on){ hose.on=0; hose.m.visible=false; hose.bills.visible=false; } return false; }
+  const mv=Math.min(S.bagN,Math.max(S.bagN*Math.min(1,dt*2),ST.bagCap*dt*0.3,1)), f=mv/S.bagN, vv=S.bagV*f;
+  S.qN+=mv; S.qV+=vv; S.bagN-=mv; S.bagV-=vv;
+  if(S.bagN<1){ S.qN+=S.bagN; S.qV+=S.bagV; S.bagN=0; S.bagV=0; }
+  if(!hose.on){ hose.on=1; hose.m.visible=true; hose.bills.visible=true; sfx('dump'); }
+  drawHose(d,time);
+  depSndT-=dt; if(depSndT<=0){ depSndT=0.22; burst(260+Math.random()*120,0.7,0.18,0.05,'lowpass'); }
+  return true;
+}
+
+/* --- yön oku: çanta dolarken ekranın üstünde öğütücünün yönünü ve mesafesini gösterir --- */
+function stepDepGuide(dt,time){
+  const full=playing&&ST&&S.bagN>=ST.bagCap*0.9;
+  for(const v of DEPV){ const hot=full&&v.ring.parent&&v.ring.parent.visible;
+    v.ring.material.opacity=hot?0.75+0.25*Math.sin(time*7):0.55; v.ring.scale.setScalar(hot?1+0.06*Math.sin(time*7):1);
+    v.holo.material.opacity+=((hot?0.85:0)-v.holo.material.opacity)*Math.min(1,dt*5); v.holo.position.y=v.d.y+3.4+Math.sin(time*2.4)*0.3;
+    if(v.mouth) v.mouth.material.opacity=(depNow===v.d?0.85:0.3)+(depNow===v.d?0.1*Math.sin(time*20):0); }
+  const el=$('depArr'); if(!el) return;
+  const show=full&&!depNow;
+  el.classList.toggle('on',show); if(!show) return;
+  const k=terraceOf(player.z), d=player.z>ZN[0]+0.5?DEPS[0]:(k>=0?DEPS[k+1]:DEPS[0]);
+  aimDir(fwdV); const fl=Math.hypot(fwdV.x,fwdV.z)||1, fx=fwdV.x/fl, fz=fwdV.z/fl, dx=d.x-player.x, dz=d.z-player.z, dl=Math.hypot(dx,dz)||1;
+  const ang=Math.atan2((fx*dz-fz*dx)/dl,(fx*dx+fz*dz)/dl);
+  el.querySelector('i').style.transform='rotate('+ang.toFixed(3)+'rad)';
+  const up=k>=0&&floorOf(k,player.x,player.z,player.ey-1.65)>0;
+  el.querySelector('b').textContent=(up?'AŞAĞI İN · ':'')+'ÖĞÜTÜCÜ '+Math.round(dl)+' m';
+}
+function stepBagAll(dt,time){ safe('bagup',stepBagUp,dt); safe('depguide',stepDepGuide,dt,time); }
+
 /* ---------- geri tuşu (ana menüye dön) · ses ve mikrofon kontrolü ---------- */
 var SND={vol:80,talk:false};
 try{ const d=JSON.parse(localStorage.getItem('pfSnd')||'{}'); if(typeof d.vol==='number') SND.vol=d.vol; SND.talk=!!d.talk; }catch(e){}
@@ -5064,7 +5189,7 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) persist(); });
 $('btnTurbo').addEventListener('click',()=>{ audioInit(); useTurbo(); });
 $('btnTravel').addEventListener('click',()=>{ audioInit(); inLobby()?toField():toLobby(); });
-$('fullTip').addEventListener('click',()=>{ audioInit(); toLobby(); });
+$('fullTip').addEventListener('click',()=>{ audioInit(); toast('Yerdeki yeşil halkaya gir: hortum çantayı öğütücüye boşaltır'); });
 $('btnRefill').addEventListener('click',()=>{ audioInit(); refillVault(); });
 [['tabUp',0],['tabProf',1],['tabPerk',2]].forEach(p=>$(p[0]).addEventListener('click',()=>{ audioInit(); $(p[0]).classList.remove('nudge'); openSheet(p[1]); }));
 [0,1,2].forEach(i=>$('st'+i).addEventListener('click',()=>{ sheetTab=i; buildSheet(); }));
@@ -5103,7 +5228,7 @@ function tick(dt){
   bagTarget.set(0.12,-0.34,-0.55); camera.localToWorld(bagTarget);
   pLight.position.set(player.x+1,player.ey+2.2,player.z-2); pLight2.position.set(player.x-4,player.ey+1.5,player.z+2); pLight3.position.set(player.x+4,player.ey+0.5,player.z-8);
   placeVM(time,dt); safe('gunvis',stepGunVis,dt,time);
-  safe('live',stepLive,dt,time); safe('themes',stepThemes,dt,time,player.z); safe('showgun',stepShowGun,dt,time); safe('floors',stepFloors,dt,time); safe('extra',stepExtra,dt,time); safe('more',stepMore,dt,time); safe('ctrl',stepCtrl,dt,time); safe('smeltall',stepSmeltAll,dt,time); safe('perfall',stepPerfAll,dt,time); safe('engage',stepEngage,dt,time); safe('polish',stepPolish,dt,time); safe('morefx',stepMoreFx,dt,time); safe('multi',stepMulti,dt,time); safe('look',stepLook,dt); safe('broad',stepBroad,dt);
+  safe('live',stepLive,dt,time); safe('themes',stepThemes,dt,time,player.z); safe('showgun',stepShowGun,dt,time); safe('floors',stepFloors,dt,time); safe('extra',stepExtra,dt,time); safe('more',stepMore,dt,time); safe('ctrl',stepCtrl,dt,time); safe('smeltall',stepSmeltAll,dt,time); safe('perfall',stepPerfAll,dt,time); safe('engage',stepEngage,dt,time); safe('polish',stepPolish,dt,time); safe('morefx',stepMoreFx,dt,time); safe('multi',stepMulti,dt,time); safe('look',stepLook,dt); safe('broad',stepBroad,dt); safe('bagall',stepBagAll,dt,time);
   stepGame(dt,time);
   setSuck(using&&playing&&inField()&&HIT.ok?(S.tool===3?1:S.tool===2?0.45:0.2):0,S.tool===3?1:0.7);
   stepFlies(dt); stepParticles(dt); safe('bills',stepBills,dt,time); stepDust(dt,player.x,player.ey,player.z); safe('cull',cullPiles,player.z); safe('show',stepGunShow,time); refreshPiles();
