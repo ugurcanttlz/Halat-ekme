@@ -77,6 +77,9 @@ body.mp.playing #mpChip{display:block}
 #depArr.on{display:flex}
 #depArr i{font-style:normal;display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#5dff9a;color:#052;font-size:13px;transition:transform .12s linear}
 @keyframes dap{0%,100%{box-shadow:0 0 0 rgba(93,255,154,0)}50%{box-shadow:0 0 14px rgba(93,255,154,.55)}}
+.rstbtn{margin:6px auto 0;padding:7px 14px;border-radius:12px;font-size:12.5px;font-weight:800;color:#ffb3a8;background:rgba(255,90,79,.1);border:1px solid rgba(255,90,79,.35);flex:none}
+.rstbtn.arm,.cbtn.rst.arm{background:#d6362f;color:#fff;border-color:#fff}
+.cbtn.rst{width:100%;background:rgba(255,90,79,.14);color:#ffb3a8;border:1px solid rgba(255,90,79,.45)}
 #vg{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 60%,rgba(0,0,0,.38) 100%)}
 body:not(.playing) #vg{display:none}
 #cash{font-family:var(--disp);font-size:clamp(20px,6.6vw,28px);color:var(--cash);text-shadow:0 2px 0 rgba(0,0,0,.4)}
@@ -657,7 +660,7 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
   <div class="lc">
     <div class="logo"><span class="l1">PARA</span><span class="l2">FIRTINASI</span></div>
     <div class="tag">CANLI YAYIN PARA SİLAHI</div>
-    <div class="feat"><span>🔫 100 seviyeli silah</span><span>🗺️ 5 harita · 3 kat</span><span>🚀 jetpack ve rampalar</span><span>🎁 hediyeyle değişen oyun</span></div>
+    <div class="feat"><span>🔫 200 seviyeli silah</span><span>🗺️ 12 bölüm · 3 kat</span><span>🚀 jetpack ve rampalar</span><span>🎁 hediyeyle değişen oyun</span></div>
     <div class="gunspot" id="gunspot"><i class="ped"></i><span id="sgL">SİLAH SV 1 · PASLI</span></div>
     <div class="seg2" role="tablist"><button id="mLive" class="on">📡 CANLI YAYIN</button><button id="mSolo">🎮 TEK OYUNCU</button></div>
     <button id="go">BAŞLA</button>
@@ -671,6 +674,7 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
       <div class="mprow"><span id="mpSt" class="mpst">Biri oda kurar, diğeri o kodla katılır. Bağlanınca oyun kendiliğinden başlar.</span><button id="mpOff" class="mpb mpx" aria-label="Geri / bağlantıyı kapat">‹ Geri</button></div>
     </div>
     <div class="spst"><span class="spl">🎵</span><input id="spIn0" placeholder="Spotify listesi bağlantısı" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="spPlay0" aria-label="Oyunda çal">ÇAL</button><button id="spOpen0" aria-label="Spotify uygulamasında aç">AÇ</button></div>
+    <button id="resetB" class="rstbtn">🔄 Oyunu sıfırla</button>
   </div>
   <div class="pane glass" id="pLive">
     <h3>Hesabını bağla</h3>
@@ -678,7 +682,7 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
     <label>Euler Stream API anahtarı<div class="inp"><input id="iKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="eulerstream.com panelinden"><button id="eye" aria-label="Anahtarı göster">👁</button></div></label>
     <div class="row"><button id="bConn">BAĞLAN</button><span id="lst"><i></i><b>Bağlı değil</b></span></div>
     <p class="note">Önce TikTok'ta canlı yayını aç, sonra BAĞLAN'a bas. Anahtar yalnızca bu telefonda saklanır.</p>
-<div class="maps"><b>🗺️ 5 HARİTA</b><div><span style="--m:#7ddc92">🏦<i>Banka Kasası</i></span><span style="--m:#f0c850">⛏️<i>Altın Madeni</i></span><span style="--m:#f070ac">🎰<i>Kumarhane</i></span><span style="--m:#66c3f0">❄️<i>Buz Mağarası</i></span><span style="--m:#b596ff">🚀<i>Uzay Hazinesi</i></span></div></div>
+<div class="maps"><b>🗺️ 12 BÖLÜM · 5 TEMA</b><div><span style="--m:#7ddc92">🏦<i>Banka Kasası</i></span><span style="--m:#f0c850">⛏️<i>Altın Madeni</i></span><span style="--m:#f070ac">🎰<i>Kumarhane</i></span><span style="--m:#66c3f0">❄️<i>Buz Mağarası</i></span><span style="--m:#b596ff">🚀<i>Uzay Hazinesi</i></span></div></div>
     <details><summary>🎁 Hediye → etki ayarları</summary><div id="gRules"></div><label class="ck"><input type="checkbox" id="cLeg"> Oyunda hediye etkileri listesini göster</label></details>
     <details><summary>❓ Nasıl çalışır?</summary><ol>
       <li>eulerstream.com'da ücretsiz hesap aç, panelden API anahtarını kopyala.</li>
@@ -734,6 +738,7 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
   <div class="csec"><h4>Son yorumlar</h4><div id="engChat" class="lgl"></div></div>
   <div class="csec"><h4>Son hediyeler</h4><div id="engGifts" class="lgl"></div></div>
   <div class="csec"><button id="ctrlEnd" class="cbtn end">🏁 YAYINI BİTİR · KÜRSÜYÜ GÖSTER</button></div>
+  <div class="csec"><button id="resetB2" class="cbtn rst">🔄 OYUNU SIFIRLA</button><div class="note" style="margin:6px 0 0">Para, silah, çanta ve bütün bölümler baştan başlar. Ayarların ve hediye listen kalır.</div></div>
 </div></div>
 <div id="endS" hidden><div class="ein">
   <div class="etl">YAYIN BİTTİ · TEŞEKKÜRLER!</div>
@@ -4842,6 +4847,8 @@ function mpBind(c){
   MP.conn=c;
   c.on('open',()=>{ MP.on=true; MP.last=performance.now(); document.body.classList.add('mp');
     c.send({t:'hi',name:MP.name,live:LIVE.mode==='live',rules:MP.host?LIVE.rules:null});
+    /* çoklu oyun kaldığın yerden devam etmez: ikiniz de sıfırdan başlarsınız, tek oyunculu kayıt korunur */
+    if(typeof freshState==='function'){ NOSAVE=true; freshState(); toast('👥 Yeni oyun: ikiniz de sıfırdan başlıyorsunuz'); }
     if(MP.host) mpSendSnap(true); else { saveHook=()=>{}; }
     mpStatus('Bağlandı ✔','ok'); toast('👥 2 kişilik bağlantı kuruldu'); });
   c.on('data',mpRecv);
@@ -4852,7 +4859,7 @@ function mpLost(){
   if(!MP.on) return; MP.on=false; document.body.classList.remove('mp');
   if(MP.av) MP.av.g.visible=false;
   if(!MP.host) saveHook=packPiles;
-  mpStatus('Bağlantı koptu','bad'); toast('👥 Arkadaşınla bağlantı koptu');
+  mpStatus('Bağlantı koptu','bad'); toast(typeof NOSAVE!=='undefined'&&NOSAVE?'👥 Çoklu oyun bitti · tek oyunculu kaydın korunuyor, BAŞLA ile ona dönersin':'👥 Arkadaşınla bağlantı koptu');
 }
 function mpClose(){ try{ MP.conn&&MP.conn.close(); }catch(e){} try{ MP.peer&&MP.peer.destroy(); }catch(e){} MP.conn=null; MP.peer=null; if(MP.on) mpLost(); }
 function mpSend(o){ if(MP.on&&MP.conn&&MP.conn.open){ try{ MP.conn.send(o); }catch(e){} } }
@@ -5011,6 +5018,35 @@ function mpView(v){ const p=$('mpPick'), hv=$('mpHostV'), jv=$('mpJoinV'); if(!p
   $('mpJoinB').addEventListener('click',mpJoin);
   $('mpOff').addEventListener('click',()=>{ mpClose(); MP.host=false; mpView('pick'); mpStatus('Biri oda kurar, diğeri o kodla katılır. Bağlanınca oyun kendiliğinden başlar.'); const c=$('mpCode'); if(c) c.textContent='----'; });
 })();
+
+/* ---------- sıfırlama ve çoklu oyunda sıfırdan başlama ---------- */
+/* çoklu oyun sırasında kayıt yazılmaz: tek oyunculu kaydın olduğu gibi korunur */
+var NOSAVE=false;
+const _persistSolo=persist;
+persist=function(){ if(NOSAVE) return; _persistSolo(); };
+/* yepyeni oyun durumu: para 0, silah 1, çanta 0, bütün bölümler yarı dolu, lobide başla (ayarlar ve başarımlar kalır) */
+function freshState(){
+  const keep={snd:S.snd,ach:Array.isArray(S.ach)?S.ach.slice():[],st:Object.assign({},S.st||{}),tips:S.tips,intro:1};
+  S=JSON.parse(JSON.stringify(DEF)); Object.assign(S,keep); S.bagLv=0;
+  for(let k=0;k<NT;k++) fillTerrace(k);
+  S.clr=new Array(NT).fill(0); S.radd=[];
+  LIVE.open=[]; LIVE.gun=1; LIVE.maxK=0; LIVE.lastK=-9; LIVE.giantT=0; LIVE.top={};
+  vaultDone=false; turbo.t=0; S.ov=0;
+  player.x=0; player.z=10.2; player.yaw=Math.PI; player.pitch=-0.05; player.vx=player.vz=0; player.px=player.pz=0; player.air=false; player.vy=0; player.ey=1.65;
+  if(typeof cashShown!=='undefined') cashShown=0;
+  recalc(); checkTerraces(); safe('hud',refreshHUD);
+}
+/* tam sıfırlama: kaydı siler ve oyunu baştan açar */
+function hardReset(){ NOSAVE=true; try{ localStorage.removeItem('pf2'); }catch(e){} try{ mpClose(); }catch(e){} location.reload(); }
+function armReset(btn,label){
+  let armT=0;
+  btn.addEventListener('click',e=>{ e.stopPropagation(); const now=performance.now();
+    if(now<armT){ btn.textContent='Sıfırlanıyor…'; hardReset(); return; }
+    armT=now+3000; btn.classList.add('arm'); btn.textContent='⚠️ Emin misin? Tüm ilerleme silinir · tekrar bas';
+    setTimeout(()=>{ if(performance.now()>=armT){ btn.classList.remove('arm'); btn.textContent=label; } },3100); });
+}
+(function(){ const a=$('resetB'), b=$('resetB2'); if(a) armReset(a,a.textContent); if(b) armReset(b,b.textContent); })();
+/* çoklu oyun: bağlantı açılınca p_multi.js freshState() çağırır; bitince tek oyunculu kayda dönülür (BAŞLA sayfayı kayıttan açar) */
 
 /* ---------- arayüz ---------- */
 let playing=false,toastTO=0,bannerTO=0,sheetTab=0,sheetOpen=false,uiT=0,cashShown=0,time=0,last=0,resetArm=0,lastShredShown=-1;
@@ -5258,6 +5294,8 @@ function loop(now){
 
 /* --- açılış --- */
 $('go').addEventListener('click',()=>{
+  /* çoklu oyun bittiyse tek oyunculu kayda dön (sayfa kayıttan yeniden açılır) */
+  if(typeof NOSAVE!=='undefined'&&NOSAVE&&!(typeof MP!=='undefined'&&MP.on)){ location.reload(); return; }
   audioInit(); $('start').classList.add('gone'); playing=true; document.body.classList.add('playing');
   /* geri tuşuyla menüye dönüldüyse kalınan yerden devam: konum ve canlı yayın silahı sıfırlanmaz */
   const resume=typeof startedOnce!=='undefined'&&startedOnce&&(LIVE.mode==='live')===LIVE.on;
