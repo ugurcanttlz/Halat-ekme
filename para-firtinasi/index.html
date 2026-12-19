@@ -435,6 +435,8 @@ body.storm #storm{opacity:1;animation:srn .35s linear infinite}
 .le,.gl{filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 .vhide{display:none!important}
 /* kontrol düğmesi ve paneli */
+.cbtn.broad{width:100%;padding:13px;font-size:15px;background:linear-gradient(135deg,#ff2e5e,#ff7a2e);color:#fff;box-shadow:0 4px 0 #a01838}
+.cbtn.broad.on{background:linear-gradient(135deg,#3a3f52,#22273a);box-shadow:0 4px 0 #111;border:1.5px solid #ff5a7a}
 #backBtn{position:fixed;z-index:14;left:calc(var(--sl) + 8px);bottom:calc(var(--sb) + 60px);width:44px;height:44px;border-radius:14px;font-size:30px;line-height:40px;font-weight:900;color:#fff;background:rgba(11,16,34,.55);border:1.5px solid rgba(255,255,255,.35);display:none}
 body.playing #backBtn{display:block}
 #backBtn.arm{background:rgba(255,90,79,.75);border-color:#fff}
@@ -672,7 +674,7 @@ body.slowmo #gl{filter:saturate(1.35) contrast(1.06)}
 <div id="ann"><span>🎙️</span><b></b></div>
 <div id="ctrl" hidden><div class="cin glass">
   <div class="chd"><div class="clogo"><span class="cl1">PARA</span><span class="cl2">FIRTINASI</span><small>📺 CANLI YAYIN KONTROL EKRANI</small></div><button id="ctrlClose" aria-label="Kapat">✕</button></div>
-  <div class="csec"><div class="row"><span id="ctrlSt"><i></i><b>Bağlı değil</b></span><button id="ctrlConn" class="cbtn">BAĞLAN</button></div></div>
+  <div class="csec"><button id="ctrlBroad" class="cbtn broad">🔴 YAYINI BAŞLAT</button><div class="note" style="margin:6px 0 8px">TikTok'u açar. Orada CANLI'yı başlatıp oyuna dönünce oyun yayını kendisi bulup bağlanır. Bitirince kürsü çıkar ve bağlantı kesilir.</div><div class="row"><span id="ctrlSt"><i></i><b>Bağlı değil</b></span><button id="ctrlConn" class="cbtn">BAĞLAN</button></div></div>
   <div class="csec"><h4>Canlı durum</h4><div id="ctrlStats"></div></div>
   <div class="csec"><h4>Hızlı eylemler</h4><div id="ctrlActs"></div></div>
   <div class="csec"><h4>Hediyeleri dene</h4><div id="ctrlTests"></div></div>
@@ -4267,6 +4269,37 @@ function goMenu(){
     backArm=now+2500; b.classList.add('arm'); toast('Ana menüye dönmek için tekrar bas'); setTimeout(()=>b.classList.remove('arm'),2500); });
 })();
 
+/* --- yayın aç / kapat: TikTok'u açar, yayın başlayınca oyunu kendiliğinden bağlar; kapatınca kürsüyü gösterip bağlantıyı keser --- */
+var BROAD={want:false,t:0};
+function broadBtn(){ const b=$('ctrlBroad'); if(!b) return;
+  b.classList.toggle('on',BROAD.want);
+  b.textContent=BROAD.want?(LIVE.st==='ok'?'⏹ YAYINI BİTİR':'⏳ YAYIN BEKLENİYOR · İPTAL'):'🔴 YAYINI BAŞLAT'; }
+function broadStart(){
+  if(!LIVE.user||!LIVE.key){ toast('Önce başlangıç ekranında TikTok kullanıcı adını ve Euler Stream anahtarını gir'); return; }
+  audioInit(); BROAD.want=true; BROAD.t=0; LIVE.auto=true;
+  if(LIVE.mode!=='live'){ LIVE.mode='live'; try{ liveSave(); }catch(e){} }
+  if(playing&&!LIVE.on) liveStart();
+  if(!LIVE.ws) liveConnect();
+  broadBtn();
+  toast('TikTok açılıyor: CANLI\'yı başlat, sonra oyuna geri dön. Oyun yayını kendisi bulup bağlanacak.');
+  setTimeout(()=>{ try{ window.location.href='tiktok://'; }catch(e){} },900);
+}
+function broadStop(){
+  BROAD.want=false; broadBtn();
+  if(playing) { ctrlToggle(false); endShow(); }
+  setTimeout(()=>{ liveDisconnect(); broadBtn(); },400);
+  toast('Oyun yayından ayrıldı. TikTok\'ta da "Bitir"e basarak yayını kapat.');
+}
+/* yayın beklenirken her 8 saniyede bir yeniden dener */
+function stepBroad(dt){
+  if(!BROAD.want) return;
+  BROAD.t+=dt; if(BROAD.t<8) return; BROAD.t=0;
+  if(LIVE.st!=='ok'&&!LIVE.ws){ LIVE.retry=0; liveConnect(); }
+  broadBtn();
+}
+(function(){ const b=$('ctrlBroad'); if(!b) return; b.addEventListener('click',()=>{ if(BROAD.want) broadStop(); else broadStart(); }); broadBtn(); })();
+const _setLiveStOrig=setLiveSt; setLiveSt=function(){ const r=_setLiveStOrig.apply(this,arguments); try{ broadBtn(); }catch(e){} return r; };
+
 /* ---------- izleyiciyi ekrana kilitleyen eklemeler: dünyada isimler, yorum oylaması, hırsız robot, ağır çekim, alt yazı ---------- */
 var ENG={names:true,autoVote:false,ticker:true,tickerText:'',chat:[],gifts:[]};
 (function(){ try{ const d=JSON.parse(localStorage.getItem('pfEng')||'{}'); if(d.names===false) ENG.names=false; if(d.ticker===false) ENG.ticker=false; ENG.tickerText=d.tickerText||''; }catch(e){} })();
@@ -4868,7 +4901,7 @@ function tick(dt){
   bagTarget.set(0.12,-0.34,-0.55); camera.localToWorld(bagTarget);
   pLight.position.set(player.x+1,player.ey+2.2,player.z-2); pLight2.position.set(player.x-4,player.ey+1.5,player.z+2); pLight3.position.set(player.x+4,player.ey+0.5,player.z-8);
   placeVM(time,dt); safe('gunvis',stepGunVis,dt,time);
-  safe('live',stepLive,dt,time); safe('themes',stepThemes,dt,time,player.z); safe('showgun',stepShowGun,dt,time); safe('floors',stepFloors,dt,time); safe('extra',stepExtra,dt,time); safe('more',stepMore,dt,time); safe('ctrl',stepCtrl,dt,time); safe('smeltall',stepSmeltAll,dt,time); safe('perfall',stepPerfAll,dt,time); safe('engage',stepEngage,dt,time); safe('polish',stepPolish,dt,time); safe('morefx',stepMoreFx,dt,time); safe('multi',stepMulti,dt,time); safe('look',stepLook,dt);
+  safe('live',stepLive,dt,time); safe('themes',stepThemes,dt,time,player.z); safe('showgun',stepShowGun,dt,time); safe('floors',stepFloors,dt,time); safe('extra',stepExtra,dt,time); safe('more',stepMore,dt,time); safe('ctrl',stepCtrl,dt,time); safe('smeltall',stepSmeltAll,dt,time); safe('perfall',stepPerfAll,dt,time); safe('engage',stepEngage,dt,time); safe('polish',stepPolish,dt,time); safe('morefx',stepMoreFx,dt,time); safe('multi',stepMulti,dt,time); safe('look',stepLook,dt); safe('broad',stepBroad,dt);
   stepGame(dt,time);
   setSuck(using&&playing&&inField()&&HIT.ok?(S.tool===3?1:S.tool===2?0.45:0.2):0,S.tool===3?1:0.7);
   stepFlies(dt); stepParticles(dt); safe('bills',stepBills,dt,time); stepDust(dt,player.x,player.ey,player.z); safe('cull',cullPiles,player.z); safe('show',stepGunShow,time); refreshPiles();
