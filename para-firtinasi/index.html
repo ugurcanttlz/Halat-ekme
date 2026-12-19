@@ -582,7 +582,12 @@ body.live #lvlChip{display:none}
 #bagBox,body.live #bagBox{transform:translateX(-50%) scale(.88);transform-origin:bottom center}
 #toast{font-size:12.5px;padding:5px 12px;background:rgba(8,12,28,.45)!important;border:0!important}
 #ticker{display:none!important}
-#backBtn,#ctrlBtn{opacity:.75}
+#backBtn,#ctrlBtn{opacity:.8}
+/* oyun sırasında 📺 ve geri tuşu sağ üstte ses düğmesinin yanında: sol alttaki hediye listesi açıkta kalır */
+body.playing #ctrlBtn,body.playing #backBtn{left:auto;bottom:auto;top:calc(var(--st) + 52px);width:36px;height:36px;border-radius:11px;font-size:17px;line-height:32px;padding:0}
+body.playing #ctrlBtn{right:calc(var(--sr) + 56px)}
+body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30px}
+@media (orientation:portrait){ body.playing #ctrlBtn,body.playing #backBtn{right:calc(var(--sr) + 14px)} body.playing #ctrlBtn{top:calc(var(--st) + 96px)} body.playing #backBtn{top:calc(var(--st) + 138px)} }
 #feed{transform:scale(.78);transform-origin:right center}
 #topg{transform:scale(.78);transform-origin:top right}
 .fc{border-width:1px!important;box-shadow:none!important}
