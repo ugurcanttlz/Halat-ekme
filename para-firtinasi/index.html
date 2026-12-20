@@ -790,7 +790,7 @@ body.playing #backBtn{right:calc(var(--sr) + 98px);font-size:24px;line-height:30
 /* ---------- ekonomi (saf hesap: ekran ve 3D yok) ---------- */
 const ECON=(function(){
 /* 10 bölüm: her bölümde daha çok banknot, her banknot bir öncekinin 3 katı değerli */
-const TCOL=[0x6cc644,0xf0c850,0xf070ac,0x66c3f0,0xb596ff,0x5ff0d0,0xff8a3a,0xff5ad7,0xbfe8ff,0xffd86b,0x8affc1,0xff7070];
+const TCOL=[0x6cc644,0x55bb4c,0x8ccf4e,0x41b16e,0x5cc98c,0x33a663,0xa4c94a,0x66c3a0,0xc4cf4a,0xe0b83a,0xecc54c,0xffd86b]; const TCOL_OLD=[0x6cc644,0xf0c850,0xf070ac,0x66c3f0,0xb596ff,0x5ff0d0,0xff8a3a,0xff5ad7,0xbfe8ff,0xffd86b,0x8affc1,0xff7070];
 /* 12 bölüm · kapasite toplam 100 milyon banknot; her bölüm yarı dolu başlar (bills = başlangıçta ekrandaki), gerisini izleyiciler ekler */
 const TB=[3,4,5,6,7,8,9,10,11,12,13,12];
 const TERR=TCOL.map((col,i)=>({n:'Bölüm '+(i+1),v:Math.pow(3,i),cap:TB[i]*1e6,bills:TB[i]*5e5,col}));
@@ -1715,18 +1715,17 @@ const texBill=mkTex(512,232,(g,w,h)=>{ g.translate(w/2,h/2); drawBill(g,w,h,true
 texBill.wrapS=texBill.wrapT=THREE.ClampToEdgeWrapping;
 /* yığın yüzeyi: üst üste, karışık yatmış banknotlar (kesintisiz döşenir) */
 const texPile=mkTex(512,512,(g,w,h)=>{
+  /* yığın yüzeyi: sık dizilmiş para desteleri (orijinaldeki gibi), kesintisiz döşenir */
   let sd=11; const rn=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
-  const one=document.createElement('canvas'); one.width=96; one.height=44; const og=one.getContext('2d'); og.translate(48,22); drawBill(og,96,44,false);
-  g.fillStyle='#8c8d88'; g.fillRect(0,0,w,h);
-  for(let i=0;i<300;i++){
-    const x=rn()*w,y=rn()*h,a=rn()*Math.PI*2,sc=0.86+rn()*0.3,v=0.55+0.45*(i/300);
+  const one=document.createElement('canvas'); one.width=88; one.height=40; drawBundleTop(one.getContext('2d'),88,40);
+  g.fillStyle='#8f938a'; g.fillRect(0,0,w,h);
+  for(let i=0;i<520;i++){
+    const x=rn()*w,y=rn()*h,a=rn()*Math.PI*2,sc=0.9+rn()*0.25;
     for(const ox of [-w,0,w]) for(const oy of [-h,0,h]){
       const px=x+ox,py=y+oy; if(px<-60||px>w+60||py<-60||py>h+60) continue;
-      g.save(); g.translate(px,py); g.rotate(a); g.scale(sc,sc*(0.85+rn()*0.3));
-      g.shadowColor='rgba(0,0,0,.45)'; g.shadowBlur=6; g.shadowOffsetY=2;
-      g.globalAlpha=1; g.drawImage(one,-48,-22);
-      g.shadowColor='transparent';
-      g.fillStyle='rgba(0,0,0,'+(1-v)*0.55+')'; g.fillRect(-48,-22,96,44);
+      g.save(); g.translate(px,py); g.rotate(a); g.scale(sc,sc);
+      g.fillStyle='rgba(40,46,40,.35)'; g.fillRect(-44,-17,88,40);
+      g.drawImage(one,-44,-20);
       g.restore();
     }
   }
@@ -1743,6 +1742,41 @@ const geoBill=billGeo(0.42,0.19);
 function billGeoLite(w,d){ const g=new THREE.PlaneGeometry(w,d,4,1); g.rotateX(-Math.PI/2); const p=g.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i)/(w/2), z=p.getZ(i)/(d/2); p.setY(i,0.022*Math.cos(x*Math.PI/2)+0.008*x*z); } g.computeVertexNormals(); return g; }
 const geoBillLite=billGeoLite(0.42,0.19);
 const matBill=(col)=>new THREE.MeshLambertMaterial({map:texBill,color:col,side:THREE.DoubleSide});
+/* orijinal oyundaki gibi tombul, bantlı para desteleri: üstte banknot yüzü, yanlarda üst üste kâğıt kenarları */
+function drawBundleTop(g,w,h){
+  const pg=g.createLinearGradient(0,0,w,h); pg.addColorStop(0,'#fbfcf6'); pg.addColorStop(1,'#e6e9df'); g.fillStyle=pg; g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(55,62,55,.55)'; g.lineWidth=Math.max(2,w*0.018); g.strokeRect(w*0.04,h*0.08,w*0.92,h*0.84);
+  g.strokeStyle='rgba(55,62,55,.25)'; g.lineWidth=Math.max(1,w*0.008); g.strokeRect(w*0.075,h*0.16,w*0.85,h*0.68);
+  g.fillStyle='rgba(60,68,60,.28)'; g.beginPath(); g.ellipse(w*0.25,h*0.5,h*0.24,h*0.24,0,0,7); g.fill();
+  g.fillStyle='rgba(60,68,60,.42)'; g.beginPath(); g.ellipse(w*0.25,h*0.5,h*0.13,h*0.13,0,0,7); g.fill();
+  g.fillStyle='rgba(50,58,50,.55)'; g.font='bold '+Math.round(h*0.2)+'px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText('100',w*0.8,h*0.3); g.fillText('100',w*0.8,h*0.72);
+  /* kâğıt bant */
+  g.fillStyle='#f3d27a'; g.fillRect(w*0.46,0,w*0.1,h); g.fillStyle='rgba(120,90,20,.35)'; g.fillRect(w*0.46,0,w*0.008,h); g.fillRect(w*0.552,0,w*0.008,h);
+  g.fillStyle='rgba(120,90,20,.45)'; for(let i=0;i<4;i++) g.fillRect(w*0.48,h*(0.3+i*0.12),w*0.06,h*0.03);
+}
+const texBundle=mkTex(256,160,(g,w,h)=>{
+  const top=124; g.save(); g.beginPath(); g.rect(0,0,w,top); g.clip(); drawBundleTop(g,w,top); g.restore();
+  g.fillStyle='#c9cdc2'; g.fillRect(0,top,w,h-top);
+  for(let y=top+2;y<h;y+=3){ g.fillStyle=(y%2)?'rgba(255,255,255,.55)':'rgba(70,78,70,.35)'; g.fillRect(0,y,w,1); }
+  g.fillStyle='#e8c870'; g.fillRect(w*0.45,top,w*0.1,h-top);
+});
+texBundle.wrapS=texBundle.wrapT=THREE.ClampToEdgeWrapping;
+/* deste geometrisi: üst + 4 yan (alt yüz görünmez), alt kenar y=0 */
+function bundleGeo(w,t,d){
+  const P=[],N=[],U=[],I=[]; const x=w/2, z=d/2, V0=0.225, S1=0.18;
+  const quad=(a,b,c,e,n,uv)=>{ const o=P.length/3; P.push(...a,...b,...c,...e); for(let i=0;i<4;i++) N.push(...n); U.push(...uv); I.push(o,o+1,o+2,o,o+2,o+3); };
+  quad([-x,t,z],[x,t,z],[x,t,-z],[-x,t,-z],[0,1,0],[0,V0, 1,V0, 1,1, 0,1]);
+  quad([-x,0,z],[x,0,z],[x,t,z],[-x,t,z],[0,0,1],[0,0, 1,0, 1,S1, 0,S1]);
+  quad([x,0,-z],[-x,0,-z],[-x,t,-z],[x,t,-z],[0,0,-1],[0,0, 1,0, 1,S1, 0,S1]);
+  quad([x,0,z],[x,0,-z],[x,t,-z],[x,t,z],[1,0,0],[0,0, 1,0, 1,S1, 0,S1]);
+  quad([-x,0,-z],[-x,0,z],[-x,t,z],[-x,t,-z],[-1,0,0],[0,0, 1,0, 1,S1, 0,S1]);
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3)); g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(N),3));
+  g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(U),2)); g.setIndex(I); return g;
+}
+const geoBundle=bundleGeo(0.42,0.075,0.19);
+const matBundle=(col)=>new THREE.MeshLambertMaterial({map:texBundle,color:col});
+
 
 /* gürültü (deterministik) */
 function hash2(i,j,s){ let h=(i*374761393+j*668265263+s*2147483647)|0; h=(h^(h>>>13))*1274126177|0; return ((h^(h>>>16))>>>0)/4294967296; }
@@ -1761,10 +1795,12 @@ function buildTerrace(k,f){
   let sum=0;
   for(let j=0;j<NZ;j++) for(let i=0;i<NX;i++){
     const u=(i+0.5)/NX,v=(j+0.5)/NZ;
-    const edge=Math.min(smooth(0,0.12,u),smooth(0,0.12,1-u))*Math.min(smooth(0,0.10,v),smooth(0,0.10,1-v));
-    const n=0.55*vnoise(i/5.6,j/5.6,k+1)+0.30*vnoise(i/2.6,j/2.6,k+11)+0.15*vnoise(i/1.2,j/1.2,k+23);
+    /* orijinaldeki gibi: para yan duvarlara yaslanır (kenarda biraz yüksek), içerisi geniş, yumuşak dalgalı tepeler; giriş/çıkış kapılarının önü alçak */
+    const zEdge=Math.min(smooth(0,0.10,v),smooth(0,0.10,1-v)), wallUp=1-smooth(0,0.16,Math.min(u,1-u));
+    const n=0.6*vnoise(i/9,j/9,k+1)+0.28*vnoise(i/4,j/4,k+11)+0.12*vnoise(i/1.8,j/1.8,k+23);
+    const edge=zEdge*(0.75+0.25*wallUp);
     const cx=X0+(i+0.5)*CS, cz=ZS[k]+0.6+(j+0.5)*CS;
-    let h=(0.2+edge*(0.7+1.9*n))*FH[f];
+    let h=(0.25+edge*(0.85+0.45*wallUp+1.5*n))*FH[f];
     if(f&&!onSlab(k,f,cx,cz,0.35)) h=0;
     if(nearPad(k,f,cx,cz,1.5)||nearDep(k,f,cx,cz,0.9)) h=0;
     T.h0[j*NX+i]=h; sum+=h;
@@ -1785,7 +1821,7 @@ function buildTerrace(k,f){
   T.mesh=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,map:texPile,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
   T.mesh.position.y=T.fl; T.mesh.frustumCulled=false; scene.add(T.mesh);
   /* destelerin kendisi */
-  const m=new THREE.InstancedMesh(geoBillLite,matBill(TERR[k].col),NC*IPC);
+  const m=new THREE.InstancedMesh(geoBundle,matBundle(TERR[k].col),NC*IPC);
   m.frustumCulled=false; m.position.y=T.fl; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); T.inst=m;
   for(let s=0;s<NC*IPC;s++){ const b=0.68+0.42*hash2(s,k+f*7,9), w=hash2(s,k,4), v=hash2(s,k+f*7,21);
     /* karışık banknotlar: çoğu normal, bazıları yeni basılmış (canlı), bazıları eskimiş (sarımsı), çok azı parlak */
@@ -2423,19 +2459,19 @@ const mGlove=mPhong(0xf6f6fb,30,0x999999), mCuff=mPhong(0xff4f8b,30), mRed=mPhon
 /* para emme silahı: girdap namlusu, pervane, cam hazne (çanta doluluğunu gösterir), bobinler, hortum */
 function mkGun(withHands){
   const g=new THREE.Group(), u=g.userData;
-  const mMetal=mPhong(0x353e54,90,0x9aa8cc), mDark=mPhong(0x161a26,40,0x40485e), mAcc=mPhong(0xff4f8b,70,0xffffff), mGold=mPhong(0xf0c850,100,0xfff0c0);
+  const mMetal=mPhong(0x2f47a8,35,0x6677aa), mDark=mPhong(0x1b1d28,25,0x40485e), mAcc=mPhong(0xf2c230,40,0xfff0c0), mGold=mPhong(0xf2c230,60,0xfff0c0);   /* orijinaldeki makineler gibi mavi-sarı */
   const rx=(m,a)=>{ m.rotation.x=a; return m; };
   g.add(rx(new THREE.Mesh(new THREE.CylinderGeometry(0.068,0.078,0.36,22),mMetal),Math.PI/2));
   const cap=new THREE.Mesh(new THREE.SphereGeometry(0.078,18,10,0,Math.PI*2,0,Math.PI/2),mDark); cap.rotation.x=Math.PI/2; cap.position.z=0.18; g.add(cap);
   const bar=rx(new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.056,0.22,18),mDark),Math.PI/2); bar.position.z=-0.28; g.add(bar);
   u.coils=[];
-  const coilM=new THREE.MeshBasicMaterial({color:0x3ef0e0});
+  const coilM=new THREE.MeshLambertMaterial({color:0xf2c230});
   for(let i=0;i<3;i++){ const t=new THREE.Mesh(new THREE.TorusGeometry(0.06,0.011,8,26),coilM); t.position.z=-0.2-i*0.055; g.add(t); u.coils.push(t); }
   u.coilM=coilM;
-  const noz=rx(new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.058,0.22,30,1,true),new THREE.MeshPhongMaterial({color:0xff4f8b,shininess:80,specular:0xffffff,side:THREE.DoubleSide})),-Math.PI/2); noz.position.z=-0.48; g.add(noz); u.noz=noz;
+  const noz=rx(new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.058,0.22,30,1,true),new THREE.MeshPhongMaterial({color:0xf2c230,shininess:40,specular:0x666655,side:THREE.DoubleSide})),-Math.PI/2); noz.position.z=-0.48; g.add(noz); u.noz=noz;
   const inn=rx(new THREE.Mesh(new THREE.CylinderGeometry(0.158,0.05,0.215,30,1,true),new THREE.MeshPhongMaterial({color:0x0b0e16,shininess:10,side:THREE.BackSide})),-Math.PI/2); inn.position.z=-0.48; g.add(inn);
   const lip=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.017,10,36),mGold); lip.position.z=-0.59; g.add(lip);
-  const glowRing=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.008,8,36),new THREE.MeshBasicMaterial({color:0x3ef0e0,transparent:true,opacity:0.8})); glowRing.position.z=-0.585; g.add(glowRing); u.ring=glowRing;
+  const glowRing=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.008,8,36),new THREE.MeshBasicMaterial({color:0x1b1d28,transparent:true,opacity:0.8})); glowRing.position.z=-0.585; g.add(glowRing); u.ring=glowRing;
   const fan=new THREE.Group(); fan.position.z=-0.43; g.add(fan); u.fan=fan;
   fan.add(rx(new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.03,12),mGold),Math.PI/2));
   for(let i=0;i<6;i++){ const bl=new THREE.Mesh(new THREE.BoxGeometry(0.018,0.1,0.004),mSteel); const a=i/6*Math.PI*2; bl.position.set(Math.sin(a)*0.06,Math.cos(a)*0.06,0); bl.rotation.set(0,0.5,-a); fan.add(bl); }
@@ -2526,7 +2562,7 @@ function placeVM(time,dt){
     u.fan.rotation.z-=d*(4+46*gunSpin);
     const pu=0.5+0.5*Math.sin(time*(6+18*gunSpin));
     u.coils.forEach((c,i)=>{ const q=0.5+0.5*Math.sin(time*(8+20*gunSpin)-i*1.4); c.scale.setScalar(1+0.12*q*gunSpin); });
-    u.coilM.color.setRGB(0.25+0.4*pu*gunSpin,0.75+0.25*pu,0.85+0.15*pu);
+    u.coilM.color.setRGB(0.85+0.15*pu*gunSpin,0.68+0.2*pu,0.16+0.2*pu);
     u.ring.material.opacity=0.35+0.6*gunSpin*pu;
     u.glow.material.opacity=0.08+0.55*jit*(0.75+0.25*pu); u.glow.scale.setScalar(0.4+0.25*jit*pu);
     const f=clamp(S.bagN/Math.max(1,ST.bagCap),0.03,1);
