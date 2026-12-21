@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toplantı odası</title>
+<meta name="claude:search" content="Toplantı odası: Claude, GPT ve Gemini'yi tek ekranda toplayan sohbet uygulaması. Bir mesaj yazarsın; yapay zekâlar sırayla ya da aynı anda cevap verir ve birbirinin söylediğine tepki verir, istersen yalnızca birine sorarsın. Telefona göre tasarlandı, açık ve koyu temayla çalışır. Çoklu yapay zekâ sohbeti ya da yuvarlak masa toplantısı gibi.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toplantı">
+<meta name="theme-color" content="#EEF1F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Düzen: üstte masa şeridi (koltuklar), ortada konuşma akışı, altta yazma alanı. Telefon önce. */
+:root{--bg:#EEF1F5;--surface:#fff;--surface-2:#F4F6F9;--ink:#14181F;--muted:#586272;--line:#D8DEE6;--me:#1B2A41;--on-me:#fff;--claude:#B84A22;--gpt:#0B7A68;--gemini:#4F5BD5;--on-c:#fff;--bad:#B3261E;--good:#17784A;--font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font-display:"Bricolage Grotesque",var(--font-ui);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1116;--surface:#171B22;--surface-2:#1D222B;--ink:#E9ECF1;--muted:#9AA3B2;--line:#2A313C;--me:#2C3E5E;--on-me:#fff;--claude:#F2905F;--gpt:#46CDB0;--gemini:#959EFF;--on-c:#10141A;--bad:#FF8A80;--good:#6FD3A0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1116;--surface:#171B22;--surface-2:#1D222B;--ink:#E9ECF1;--muted:#9AA3B2;--line:#2A313C;--me:#2C3E5E;--on-me:#fff;--claude:#F2905F;--gpt:#46CDB0;--gemini:#959EFF;--on-c:#10141A;--bad:#FF8A80;--good:#6FD3A0;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--font-ui);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--gemini);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+#app{height:var(--vvh,100%);max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+@media (min-width:800px){#app{border-inline:1px solid var(--line)}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 2px 14px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand svg{width:27px;height:27px;flex:none;color:var(--ink)}
+.brand h1{margin:0;font:700 18px/1.1 var(--font-display);letter-spacing:-.01em;white-space:nowrap}
+.acts{display:flex}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib:active{background:var(--surface-2)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.table{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:2px 10px 6px;padding:9px 4px 8px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.seat{--c:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.seat.me{--c:var(--me);cursor:default}
+.seat b{font:600 13px/1.2 var(--font-display)}
+.seat i{font-style:normal;font-size:11.5px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.av{width:42px;height:42px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;font:700 13px/1 var(--font-display);flex:none;transition:opacity .2s}
+.seat.me .av{color:var(--on-me)}
+.seat[data-state="typing"] .av{animation:ring 1.3s ease-out infinite}
+.seat[data-state="off"] .av{opacity:.3}
+.seat[data-state="manual"] .av{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--c)}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 13px transparent}}
+.s-claude{--c:var(--claude)}.s-gpt{--c:var(--gpt)}.s-gemini{--c:var(--gemini)}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="3.9" r="2.4" fill="var(--claude)"/><circle cx="22.8" cy="19.1" r="2.4" fill="var(--gpt)"/><circle cx="5.2" cy="19.1" r="2.4" fill="var(--gemini)"/></svg>
+    <h1>Toplantı odası</h1>
+  </div>
+  <div class="acts">
+    <button class="ib" id="btn-copy" type="button" aria-label="Konuşmayı kopyala" title="Konuşmayı kopyala"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button>
+    <button class="ib" id="btn-new" type="button" aria-label="Yeni toplantı" title="Yeni toplantı"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib" id="btn-settings" type="button" aria-label="Ayarlar" title="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+  </div>
+</header>
+<section class="table" id="table" aria-label="Toplantıdakiler">
+  <div class="seat me" data-state="idle"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></span><b>Sen</b><i>hazır</i></div>
+  <button class="seat s-claude" type="button" data-seat="claude" data-state="idle" aria-label="Claude koltuğunu ayarla"><span class="av">Cla</span><b>Claude</b><i>hazır</i></button>
+  <button class="seat s-gpt" type="button" data-seat="gpt" data-state="idle" aria-label="GPT koltuğunu ayarla"><span class="av">GPT</span><b>GPT</b><i>elle</i></button>
+  <button class="seat s-gemini" type="button" data-seat="gemini" data-state="idle" aria-label="Gemini koltuğunu ayarla"><span class="av">Gem</span><b>Gemini</b><i>elle</i></button>
+</section>
+
+<style>
+.log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.me{justify-content:flex-end}
+.msg .av{width:30px;height:30px;font-size:10px;margin-top:2px}
+.col{min-width:0;max-width:calc(100% - 38px)}
+.who{display:flex;align-items:center;gap:6px;margin:0 0 3px 2px;font:600 12.5px/1.2 var(--font-display);color:var(--c)}
+.tag{font:500 10.5px/1 var(--font-ui);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 6px}
+.bubble{padding:10px 13px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.msg.ai .bubble{position:relative;overflow:hidden;border-top-left-radius:5px;padding-left:16px}
+.msg.ai .bubble::before,.sys.err::before,.mcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--bad))}
+.msg.me .bubble{max-width:86%;background:var(--me);color:var(--on-me);border-color:transparent;border-bottom-right-radius:5px;white-space:pre-wrap}
+.bubble p{margin:0}
+.bubble p+p,.bubble p+ul,.bubble p+ol,.bubble ul+p,.bubble ol+p,.bubble pre,.bubble .tw,.bubble hr{margin-top:8px}
+.bubble p.h{font-weight:700}
+.bubble ul,.bubble ol{margin:0;padding-left:20px}
+.bubble li+li{margin-top:3px}
+.bubble code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+.bubble pre{margin:0;padding:10px;background:var(--surface-2);border-radius:10px;overflow-x:auto}
+.bubble pre code{background:none;padding:0}
+.bubble a{color:inherit;text-decoration:underline}
+.bubble hr{border:0;border-top:1px solid var(--line)}
+.tw{overflow-x:auto}
+.tw table{border-collapse:collapse;font-size:14px}
+.tw th,.tw td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.tw th{background:var(--surface-2)}
+.dots{display:inline-flex;gap:4px;padding:6px 2px}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.3;animation:bl 1.1s infinite}
+.dots span:nth-child(2){animation-delay:.18s}.dots span:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.sys{align-self:center;max-width:92%;text-align:center;font-size:12.5px;color:var(--muted)}
+.sys.err,.mcard{position:relative;overflow:hidden;align-self:stretch;max-width:none;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px 11px 17px;color:var(--ink);font-size:14.5px}
+.sys.err p,.mcard p{margin:0}
+.errd{margin-top:4px!important;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.sys.err .btn{margin-top:9px}
+.mcard{border-style:dashed;display:flex;flex-direction:column;gap:10px}
+.mhead{display:flex;align-items:center;gap:8px;font:600 14px var(--font-display);color:var(--c)}
+.mhead .av{width:26px;height:26px;font-size:9px}
+.mcard ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px}
+.mcard .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.mcard textarea{width:100%;font:16px/1.4 var(--font-ui);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical;margin-top:6px}
+.mcard summary{font-size:13px;color:var(--muted);cursor:pointer}
+.mcard textarea.prompt{font-size:13px;min-height:120px}
+.mcard a{color:var(--ink)}
+.welcome{margin:auto 0;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;gap:9px}
+.welcome h2{margin:0;font:700 20px/1.2 var(--font-display)}
+.welcome p{margin:0;color:var(--muted);font-size:14.5px}
+.welcome .lbl{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:4px}
+.ready{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.ready li{display:flex;align-items:center;gap:6px;font-size:14px}
+.ready .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.ready span{color:var(--muted)}
+.starter{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:14.5px/1.35 var(--font-ui);cursor:pointer}
+.starter:active{background:var(--surface-2)}
+</style>
+<main class="log" id="log" role="log" aria-label="Konuşma"></main>
+
+<style>
+.more{display:flex;justify-content:center;padding:0 12px 8px}
+.more[hidden]{display:none}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 15px;font:600 13.5px var(--font-ui);cursor:pointer}
+.pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.composer{padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid var(--line);background:var(--bg)}
+.chips{display:flex;gap:5px;overflow-x:auto;padding:1px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{--c:var(--ink);flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 10px;font:600 13px/1 var(--font-ui);cursor:pointer}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.chip[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[class*="s-"][aria-checked="true"]{background:var(--c);color:var(--on-c);border-color:var(--c)}
+.chip[aria-checked="true"] .dot{background:currentColor}
+.chip.dim{opacity:.5}
+.chip.ghost{background:transparent;border-style:dashed;color:var(--muted)}
+.inputrow{display:flex;gap:8px;align-items:flex-end}
+#msg{flex:1;min-width:0;resize:none;max-height:140px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:22px;padding:11px 16px;font:16px/1.4 var(--font-ui)}
+#msg::placeholder{color:var(--muted)}
+.send{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer}
+.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.send .i-stop{display:none}
+.send[data-busy="true"]{background:var(--bad);color:#fff}
+.send[data-busy="true"] .i-send{display:none}
+.send[data-busy="true"] .i-stop{display:block}
+</style>
+<div class="more" id="more" hidden><button class="pill" id="btn-more" type="button"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Bir tur daha</button></div>
+<footer class="composer">
+  <div class="chips" id="targets" role="radiogroup" aria-label="Kime soruyorsun">
+    <button class="chip" type="button" role="radio" aria-checked="true" data-target="all">Herkes</button>
+    <button class="chip s-claude" type="button" role="radio" aria-checked="false" data-target="claude"><i class="dot"></i>Claude</button>
+    <button class="chip s-gpt" type="button" role="radio" aria-checked="false" data-target="gpt"><i class="dot"></i>GPT</button>
+    <button class="chip s-gemini" type="button" role="radio" aria-checked="false" data-target="gemini"><i class="dot"></i>Gemini</button>
+    <button class="chip ghost" type="button" id="btn-rounds" aria-label="Her mesajdan sonra kaç tur konuşulsun">1 tur</button>
+  </div>
+  <div class="inputrow">
+    <textarea id="msg" rows="1" placeholder="Odaya bir şey yaz…" enterkeyhint="send" aria-label="Mesaj"></textarea>
+    <button class="send" id="send" type="button" aria-label="Gönder"><svg class="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg><svg class="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</footer>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(8,10,14,.55)}
+.panel{position:relative;width:100%;max-width:640px;max-height:92%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;padding:0 14px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 -12px 40px rgba(0,0,0,.28)}
+.panel-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px;background:var(--bg)}
+.panel-head h2{margin:0;font:700 19px var(--font-display)}
+.panel h3{margin:18px 0 8px;font:700 13px var(--font-display);letter-spacing:.02em;color:var(--muted)}
+.card{display:flex;flex-direction:column;gap:10px;margin:0 0 10px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.card header{display:flex;align-items:center;gap:10px}
+.card header .av{width:34px;height:34px;font-size:11px}
+.card h4{margin:0;font:700 16px/1.2 var(--font-display)}
+.card .st{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;background:var(--surface-2);border-radius:12px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg button{border:0;background:none;color:var(--muted);border-radius:9px;padding:9px 4px;font:600 13.5px var(--font-ui);cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.35 var(--font-ui)}
+.field textarea{resize:vertical;min-height:64px}
+.keybox{display:flex;gap:8px}
+.keybox input{flex:1;min-width:0}
+.key{-webkit-text-security:disc;text-security:disc}
+.key.reveal{-webkit-text-security:none;text-security:none}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 14px;font:600 14px var(--font-ui);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{padding:8px 11px;font-size:13px}
+.btn:active{opacity:.75}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.hint a{color:var(--ink)}
+.auto-only,.manual-only{display:flex;flex-direction:column;gap:10px}
+.auto-only[hidden],.manual-only[hidden]{display:none}
+.adv{border-top:1px solid var(--line);padding-top:10px}
+.adv summary{font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:10px}
+.adv[open] summary{margin-bottom:12px}
+.adv>*+*{margin-top:10px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 10px;font:500 12.5px ui-monospace,Menlo,monospace;cursor:pointer}
+.mchips button.on{border-color:var(--c);color:var(--c)}
+.result{margin:0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.result.ok{color:var(--good)}.result.bad{color:var(--bad)}
+.group{display:flex;flex-direction:column;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.opt{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.opt>span b{color:var(--ink)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--ink)}
+.switch input{width:22px;height:22px;accent-color:var(--ink)}
+.env{margin:0 0 6px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.env[hidden]{display:none}
+.modal textarea{width:100%;min-height:200px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:14px/1.4 var(--font-ui);resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);z-index:50;max-width:88%;padding:10px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font:600 13.5px var(--font-ui);box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none;text-align:center}
+.toast[hidden]{display:none}
+</style>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="panel-head"><h2 id="sheet-title">Ayarlar</h2><button class="ib" type="button" data-close aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="env" id="env-note" hidden></p>
+    <h3>KOLTUKLAR</h3>
+    <div id="seat-cards"></div>
+    <h3>KONUŞMA</h3>
+    <div class="group">
+      <label class="field"><span>Adın (yapay zekâlar sana böyle seslenir)</span><input id="s-name" type="text" maxlength="40" placeholder="Kullanıcı" autocomplete="off"></label>
+      <div class="opt"><span><b>Konuşma düzeni</b></span><div class="seg two" id="s-order" role="radiogroup" aria-label="Konuşma düzeni"><button type="button" role="radio" data-v="seq">Sırayla</button><button type="button" role="radio" data-v="par">Aynı anda</button></div><span>Sırayla: herkes öncekinin söylediğini duyar. Aynı anda: daha hızlı, ama o turda birbirini duymaz.</span></div>
+      <div class="opt"><span><b>Cevap uzunluğu</b></span><div class="seg" id="s-length" role="radiogroup" aria-label="Cevap uzunluğu"><button type="button" role="radio" data-v="short">Kısa</button><button type="button" role="radio" data-v="mid">Orta</button><button type="button" role="radio" data-v="long">Uzun</button></div></div>
+      <div class="opt"><span><b>Her mesajdan sonra tur sayısı</b></span><div class="seg" id="s-rounds" role="radiogroup" aria-label="Tur sayısı"><button type="button" role="radio" data-v="1">1 tur</button><button type="button" role="radio" data-v="2">2 tur</button><button type="button" role="radio" data-v="3">3 tur</button></div><span>Birden fazla turda yapay zekâlar birbirine cevap verir.</span></div>
+      <label class="switch"><span>Canlı yazma</span><input type="checkbox" id="s-stream"></label>
+      <label class="field"><span>Toplantı gündemi (isteğe bağlı)</span><textarea id="s-agenda" maxlength="500" placeholder="Örn. Yeni bir video serisi için fikir toplantısı"></textarea></label>
+    </div>
+    <h3>VERİ</h3>
+    <div class="group">
+      <p class="hint" id="data-note">Anahtarlar ve konuşma yalnızca bu cihazdaki tarayıcıda saklanır. Anahtar sadece ilgili şirketin sunucusuna gönderilir.</p>
+      <button class="btn" type="button" id="btn-wipe">Anahtarları ve konuşmayı sil</button>
+    </div>
+  </div>
+</div>
+<div class="sheet modal" id="modal" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="panel-head"><h2 id="modal-title">Metin</h2><button class="ib" type="button" data-close aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="hint">Otomatik kopyalama çalışmadı. Metne dokunup tümünü seç ve kopyala.</p>
+    <p></p>
+    <textarea id="modal-text" readonly></textarea>
+    <p></p>
+    <button class="btn primary" type="button" id="modal-select">Hepsini seç</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- yardımcılar ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms);};};
+const IN_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
+const ORDER=['claude','gpt','gemini'];
+const STORE='toplanti-odasi:v1';
+
+const SEATS={
+  claude:{name:'Claude',dat:'Claude’a',mono:'Cla',app:'Claude',appUrl:'https://claude.ai/',keyUrl:'https://console.anthropic.com/settings/keys',model:'claude-sonnet-5-5',models:['claude-sonnet-5-5','claude-opus-5-5','claude-haiku-5-5'],note:'Claude API, Claude aboneliğinden ayrı faturalanır.'},
+  gpt:{name:'GPT',dat:'GPT’ye',mono:'GPT',app:'ChatGPT',appUrl:'https://chatgpt.com/',keyUrl:'https://platform.openai.com/api-keys',model:'gpt-6.2-sol',models:['gpt-6.2-sol','gpt-6.2-astra','gpt-6.3-astra','gpt-6.1-terra','gpt-6-luna'],note:'OpenAI API, ChatGPT aboneliğinden ayrı faturalanır.'},
+  gemini:{name:'Gemini',dat:'Gemini’ye',mono:'Gem',app:'Gemini',appUrl:'https://gemini.google.com/app',keyUrl:'https://aistudio.google.com/apikey',model:'gemini-3.8-flash',models:['gemini-3.8-flash','gemini-3.7-flash','gemini-3.5-flash','gemini-3.1-pro-preview','gemini-2.5-flash'],note:'Anahtar Google AI Studio’dan alınır; ücretsiz kullanım sınırı olabilir.'}
+};
+const STARTERS=[
+  'Bir kısa video serisi için üçünüz de birer fikir önerin, sonra birbirinizin fikrini eleştirin.',
+  'Yapay zekâ günlük işlerin çoğunu devralır mı? Her biri farklı bir görüş savunsun.',
+  'Sırayla tek cümleyle bir hikâye yazalım; ilk cümle Claude’dan.'
+];
+
+/* ---------- durum ---------- */
+const defaults=()=>({name:'',order:'seq',length:'mid',rounds:1,stream:true,agenda:'',target:'all',
+  seats:{
+    claude:{mode:IN_CLAUDE?'auto':'manual',key:'',model:SEATS.claude.model},
+    gpt:{mode:'manual',key:'',model:SEATS.gpt.model},
+    gemini:{mode:'manual',key:'',model:SEATS.gemini.model}
+  }});
+let S=defaults(),LOG=[],RUN=null,pinned=true,sampleFn=null,samplePromise=null,sampleDone=false,memStore=null;
+const waiters=new Map(),nodes=new Map(),seatState={},fetched={};
+const logEl=$('#log');
+
+function mergeSettings(d){
+  if(!d||typeof d!=='object')return;
+  if(typeof d.name==='string')S.name=d.name.slice(0,40);
+  if(d.order==='seq'||d.order==='par')S.order=d.order;
+  if(['short','mid','long'].includes(d.length))S.length=d.length;
+  if([1,2,3].includes(d.rounds))S.rounds=d.rounds;
+  if(typeof d.stream==='boolean')S.stream=d.stream;
+  if(typeof d.agenda==='string')S.agenda=d.agenda.slice(0,500);
+  if(d.target==='all'||ORDER.includes(d.target))S.target=d.target;
+  for(const id of ORDER){
+    const c=d.seats&&d.seats[id];if(!c)continue;
+    if(['auto','manual','off'].includes(c.mode))S.seats[id].mode=c.mode;
+    if(typeof c.key==='string'&&c.key)S.seats[id].key=c.key;
+    if(typeof c.model==='string'&&c.model.trim())S.seats[id].model=c.model.trim();
+  }
+}
+function cleanLog(arr){
+  const out=[];
+  for(const e of (Array.isArray(arr)?arr:[])){
+    if(!e||typeof e.id!=='string'||typeof e.text!=='string')continue;
+    if(!(e.who==='me'||e.who==='sys'||ORDER.includes(e.who)))continue;
+    const x=Object.assign({},e);delete x.live;
+    if(x.pending&&typeof x.prompt!=='string')continue;
+    if(x.typing){if(!x.text.trim())continue;delete x.typing;}
+    out.push(x);
+  }
+  return out.slice(-200);
+}
+function persist(){
+  let d;try{d=JSON.stringify({s:S,log:LOG.slice(-200)});}catch(e){return;}
+  try{localStorage.setItem(STORE,d);}catch(e){memStore=d;}
+}
+const persistSoon=debounce(persist,300);
+function restore(){
+  let raw=null;try{raw=localStorage.getItem(STORE);}catch(e){}
+  raw=raw||memStore;if(!raw)return;
+  try{const d=JSON.parse(raw);mergeSettings(d.s);LOG=cleanLog(d.log);}catch(e){}
+}
+function snapshotState(){
+  const s=JSON.parse(JSON.stringify(S));ORDER.forEach(id=>{s.seats[id].key='';});
+  return {s,log:LOG.slice(-200),draft:$('#msg').value};
+}
+
+/* ---------- koltuk durumu ---------- */
+function canAuto(id){
+  const key=S.seats[id].key.trim();
+  if(id==='claude')return IN_CLAUDE?!!sampleFn:!!key;
+  return !IN_CLAUDE&&!!key;
+}
+function effMode(id){
+  const m=S.seats[id].mode;
+  if(m==='off')return 'off';
+  return (m==='auto'&&canAuto(id))?'auto':'manual';
+}
+function paintSeat(id){
+  const el=$('.seat[data-seat="'+id+'"]');if(!el)return;
+  const st=seatState[id]||'idle',m=effMode(id);
+  el.dataset.state=st==='idle'?(m==='off'?'off':'idle'):st;
+  el.querySelector('i').textContent=st==='typing'?'yazıyor…':st==='manual'?'sıra sende':(m==='off'?'kapalı':m==='manual'?'elle':'hazır');
+}
+function setSeatState(id,st){seatState[id]=st;paintSeat(id);}
+function paintChips(){
+  $$('#targets [data-target]').forEach(b=>{
+    const t=b.dataset.target;
+    b.setAttribute('aria-checked',String(S.target===t));
+    b.classList.toggle('dim',t!=='all'&&effMode(t)==='off');
+  });
+  $('#btn-rounds').textContent=S.rounds+' tur';
+  $('#msg').placeholder=S.target==='all'?'Odaya bir şey yaz…':'Yalnızca '+SEATS[S.target].dat+' yaz…';
+}
+function refreshSeats(){ORDER.forEach(paintSeat);paintChips();}
+
+/* ---------- küçük biçimlendirici (güvenli) ---------- */
+function inline(s){
+  const codes=[];
+  s=s.replace(/`([^`\n]+)`/g,(m,c)=>{codes.push('<code>'+c+'</code>');return '\u0001'+(codes.length-1)+'\u0001';});
+  s=s.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+     .replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>')
+     .replace(/(^|[^*\w])\*([^*\n]+)\*(?![*\w])/g,'$1<em>$2</em>');
+  return s.replace(/\u0001(\d+)\u0001/g,(m,i)=>codes[+i]);
+}
+function md(src){
+  src=String(src||'').replace(/[\u0000\u0001]/g,'');
+  const fences=[];
+  src=src.replace(/```[^\n]*\n([\s\S]*?)(?:```|$)/g,(m,code)=>{fences.push('<pre><code>'+esc(code.replace(/\n$/,''))+'</code></pre>');return '\n\u0000'+(fences.length-1)+'\u0000\n';});
+  const lines=src.split('\n'),out=[];let para=[],list=null;
+  const flushP=()=>{if(para.length){out.push('<p>'+para.join('<br>')+'</p>');para=[];}};
+  const closeL=()=>{if(list){out.push('</'+list+'>');list=null;}};
+  const isRow=l=>/^\s*\|.*\|\s*$/.test(l);
+  for(let i=0;i<lines.length;i++){
+    const raw=lines[i];let m;
+    if((m=raw.match(/^\u0000(\d+)\u0000$/))){flushP();closeL();out.push(fences[+m[1]]);continue;}
+    if(isRow(raw)&&i+1<lines.length&&/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i+1])){
+      flushP();closeL();
+      const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>inline(esc(c.trim())));
+      const head=cells(raw);i+=2;const rows=[];
+      while(i<lines.length&&isRow(lines[i])){rows.push(cells(lines[i]));i++;}
+      i--;
+      out.push('<div class="tw"><table><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+      continue;
+    }
+    const line=esc(raw);
+    if((m=line.match(/^\s*[-*•]\s+(.*)$/))){flushP();if(list!=='ul'){closeL();out.push('<ul>');list='ul';}out.push('<li>'+inline(m[1])+'</li>');continue;}
+    if((m=line.match(/^\s*(\d+)[.)]\s+(.*)$/))){flushP();if(list!=='ol'){closeL();out.push('<ol>');list='ol';}out.push('<li>'+inline(m[2])+'</li>');continue;}
+    if((m=line.match(/^\s*#{1,6}\s+(.*)$/))){flushP();closeL();out.push('<p class="h">'+inline(m[1])+'</p>');continue;}
+    if(/^\s*([-*_])\1{2,}\s*$/.test(raw)){flushP();closeL();out.push('<hr>');continue;}
+    if(!raw.trim()){flushP();closeL();continue;}
+    closeL();para.push(inline(line));
+  }
+  flushP();closeL();
+  return out.join('');
+}
+
+/* ---------- konuşma akışı (ekran) ---------- */
+logEl.addEventListener('scroll',()=>{pinned=logEl.scrollHeight-logEl.scrollTop-logEl.clientHeight<140;},{passive:true});
+const toBottom=()=>{logEl.scrollTop=logEl.scrollHeight;};
+
+function setBubble(b,e){
+  if(e.typing&&!e.text)b.innerHTML='<span class="dots" role="img" aria-label="yazıyor"><span></span><span></span><span></span></span>';
+  else b.innerHTML=md(e.text);
+}
+function manualHTML(e){
+  const s=SEATS[e.who];
+  return '<div class="mhead"><span class="av">'+s.mono+'</span><span>'+esc(s.name)+'’nin sırası</span><span class="tag">elle</span></div>'
+   +'<ol><li><p>İstemi kopyala ve '+esc(s.app)+' uygulamasına yapıştır.</p><div class="row"><button type="button" class="btn primary sm" data-act="copyprompt">İstemi kopyala</button><a href="'+s.appUrl+'" target="_blank" rel="noopener noreferrer">'+esc(s.app)+'’yi aç</a></div></li>'
+   +'<li><p>Gelen cevabı kopyalayıp buraya yapıştır:</p><textarea class="paste" rows="3" placeholder="'+esc(s.name)+' cevabı" aria-label="'+esc(s.name)+' cevabı"></textarea></li></ol>'
+   +'<div class="row"><button type="button" class="btn primary" data-act="addreply">Cevabı ekle</button><button type="button" class="btn" data-act="skip">Pas geç</button></div>'
+   +'<details><summary>İstemi göster</summary><textarea class="prompt" readonly>'+esc(e.prompt)+'</textarea></details>';
+}
+function fill(el,e){
+  el.innerHTML='';
+  if(e.who==='me'){el.className='msg me';el.append(mk('div','bubble',e.text));return;}
+  if(e.who==='sys'){
+    if(e.kind==='error'){
+      el.className='sys err s-'+e.seat;
+      el.append(mk('p',null,e.text));
+      if(e.detail)el.append(mk('p','errd',e.detail));
+      if(e.retry){const b=mk('button','btn','Tekrar dene');b.type='button';b.dataset.act='retry';el.append(b);}
+    }else{el.className='sys';el.textContent=e.text;}
+    return;
+  }
+  const s=SEATS[e.who];
+  if(e.kind==='manual'&&e.pending){el.className='mcard s-'+e.who;el.innerHTML=manualHTML(e);return;}
+  el.className='msg ai s-'+e.who;
+  const col=mk('div','col'),who=mk('div','who'),b=mk('div','bubble');
+  who.append(s.name);
+  if(e.via==='manual')who.append(mk('span','tag','elle eklendi'));
+  if(e.stopped)who.append(mk('span','tag','durduruldu'));
+  setBubble(b,e);
+  col.append(who,b);
+  el.append(mk('span','av',s.mono),col);
+}
+function buildNode(e){const el=document.createElement('div');el.dataset.id=e.id;fill(el,e);return el;}
+function addEntry(e){
+  LOG.push(e);
+  const w=$('#welcome');if(w)w.remove();
+  const stick=pinned||e.who==='me';
+  const n=buildNode(e);nodes.set(e.id,n);logEl.append(n);
+  if(stick){pinned=true;toBottom();}
+  updateMore();persistSoon();
+}
+function removeEntry(id){
+  const i=LOG.findIndex(x=>x.id===id);if(i>=0)LOG.splice(i,1);
+  const n=nodes.get(id);if(n)n.remove();nodes.delete(id);
+  if(!LOG.length)showWelcome();
+  updateMore();persistSoon();
+}
+function refreshEntry(e){
+  const n=nodes.get(e.id);
+  if(n){fill(n,e);if(pinned)toBottom();}
+  updateMore();persistSoon();
+}
+function paintBubble(e){
+  const n=nodes.get(e.id),b=n&&n.querySelector('.bubble');
+  if(b){setBubble(b,e);if(pinned)toBottom();}
+}
+function addSys(text){addEntry({id:uid(),who:'sys',kind:'note',text,t:Date.now()});}
+
+function welcomeNode(){
+  const w=mk('div','welcome');w.id='welcome';
+  w.append(mk('h2',null,'Odada üç koltuk var'));
+  w.append(mk('p',null,'Bir şey yaz; açık koltuklar sırayla cevap verir ve birbirinin söylediğine tepki verir. Alttan birini seçersen yalnızca ona sorarsın.'));
+  const ul=mk('ul','ready');
+  ORDER.forEach(id=>{
+    const m=effMode(id),li=mk('li','s-'+id);
+    li.append(mk('i','dot'),mk('b',null,SEATS[id].name),
+      mk('span',null,m==='auto'?'otomatik':m==='manual'?'elle':'kapalı'));
+    ul.append(li);
+  });
+  w.append(ul);
+  w.append(mk('p',null,IN_CLAUDE
+    ?(sampleDone&&!sampleFn
+      ?'Bu sayfa Claude içinde açık ama bu görünümde Claude’a bağlantı yok: üç koltuk da elle çalışır (istemi kopyalar, cevabı yapıştırırsın). Tam otomatik için sayfayı kendi adresinde aç.'
+      :'Bu sayfa Claude içinde açık: Claude kendi başına konuşur, GPT ve Gemini elle çalışır (istemi kopyalar, cevabı yapıştırırsın). Tam otomatik için sayfayı kendi adresinde aç.')
+    :'Anahtar girersen o koltuk otomatik konuşur. Girmezsen elle çalışır: istemi kopyalayıp ilgili uygulamaya yapıştırır, cevabı buraya getirirsin.'));
+  const sb=mk('button','btn','Koltukları ayarla');sb.type='button';sb.dataset.act='openset';w.append(sb);
+  w.append(mk('p','lbl','Başlamak için'));
+  STARTERS.forEach(t=>{const b=mk('button','starter',t);b.type='button';b.dataset.act='starter';w.append(b);});
+  return w;
+}
+function showWelcome(){if(!LOG.length&&!$('#welcome')){logEl.append(welcomeNode());logEl.scrollTop=0;}}
+function rewelcome(){const w=$('#welcome');if(w){w.replaceWith(welcomeNode());}}
+function renderAll(){
+  logEl.innerHTML='';nodes.clear();
+  LOG.forEach(e=>{const n=buildNode(e);nodes.set(e.id,n);logEl.append(n);});
+  showWelcome();pinned=true;if(LOG.length)toBottom();else logEl.scrollTop=0;updateMore();
+}
+function updateMore(){
+  const items=LOG.filter(e=>e.who!=='sys'&&!e.pending),last=items[items.length-1];
+  const show=!RUN&&S.target==='all'&&last&&ORDER.includes(last.who)&&activeSeatsFor('all').length>0;
+  $('#more').hidden=!show;
+}
+
+/* ---------- istem (prompt) ---------- */
+const WORDS={short:70,mid:140,long:280};
+function transcriptText(me){
+  const items=LOG.filter(e=>(e.who==='me'||ORDER.includes(e.who))&&e.text.trim()&&!e.pending&&!e.live);
+  const lines=[];let total=0,cut=false;
+  for(let i=items.length-1;i>=0;i--){
+    const e=items[i];let t=e.text.trim();if(t.length>3000)t=t.slice(0,3000)+' …';
+    const line='['+(e.who==='me'?me:SEATS[e.who].name)+']: '+t;
+    if(total+line.length>14000&&lines.length){cut=true;break;}
+    lines.unshift(line);total+=line.length+2;
+  }
+  return '=== Toplantı kaydı ===\n'+(cut?'(Daha eski mesajlar kısaltıldı.)\n':'')+(lines.join('\n\n')||'(Henüz kimse konuşmadı.)')+'\n=== Kayıt sonu ===';
+}
+function buildPrompt(id,ctx){
+  const seat=SEATS[id],me=(S.name||'').trim()||'Kullanıcı';
+  const others=ORDER.filter(x=>x!==id&&effMode(x)!=='off').map(x=>SEATS[x].name);
+  const respond=ctx.kind==='user'&&ctx.round===1;
+  const sys=[
+    'Sen "'+seat.name+'" adlı yapay zekâsın ve çok katılımcılı bir toplantı odasındasın.',
+    'Odadakiler: '+me+' (insan)'+(others.length?', '+others.join(', ')+' (yapay zekâ)':'')+'. Herkes aynı konuşmayı görüyor.',
+    '',
+    'Kurallar:',
+    '1. Yalnızca kendi adına konuş. Başkalarının cümlelerini yazma; cevabının başına "['+seat.name+']:" gibi bir etiket koyma.',
+    ctx.dm
+      ?'2. '+me+' bu mesajı doğrudan sana yöneltti; bu turda yalnızca sen cevap veriyorsun.'
+      :'2. Önce '+me+' kişisinin son isteğine cevap ver. Diğer yapay zekâlar senden önce konuştuysa onlara da değin: nereye katıldığını, neye itiraz ettiğini ya da neyi eklediğini söyle. Aynı şeyi baştan anlatma.',
+    '3. En fazla '+WORDS[S.length]+' kelime yaz. Gerekirse kısa madde işaretleri kullan; başlık ve uzun giriş yazma.',
+    '4. Kullanıcı hangi dilde yazdıysa o dilde cevap ver (varsayılan Türkçe).',
+    '5. Emin olmadığın bilgiyi uydurma; bilmiyorsan söyle. Katılmadığın görüşe saygılı ama net biçimde itiraz et.'
+  ];
+  if(S.agenda.trim())sys.push('','Toplantı gündemi: '+S.agenda.trim());
+  const task=respond
+    ?'Şimdi söz sende, '+seat.name+'. '+me+' kişisinin son mesajına cevap ver.'
+    :'Şimdi söz sende, '+seat.name+'. Tartışma sürüyor: diğerlerinin son söylediklerine tepki ver. Yeni bir şey katmayacaksan en fazla iki cümleyle katıldığını belirt.';
+  return {sys:sys.join('\n'),user:transcriptText(me)+'\n\n'+task};
+}
+const stripLabel=(t,id)=>String(t||'').replace(new RegExp('^\\s*[\\[(*]*'+SEATS[id].name+'[\\])*]*\\s*[:：]\\s*','i'),'');
+
+/* ---------- sağlayıcılar ---------- */
+async function apiError(r){
+  let t='';try{t=await r.text();}catch(e){}
+  let m=t;try{const j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||j.message||t;}catch(e){}
+  const e=new Error(String(typeof m==='string'?m:JSON.stringify(m)||r.statusText||('HTTP '+r.status)).slice(0,400));
+  e.status=r.status;return e;
+}
+async function readSSE(r,onData){
+  if(!r.body||!r.body.getReader)throw new Error('Tarayıcı canlı yazmayı desteklemiyor. Ayarlardan canlı yazmayı kapat.');
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+  const flush=blk=>{
+    const data=blk.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).replace(/^ /,'')).join('\n');
+    if(data&&data.trim()!=='[DONE]')onData(data);
+  };
+  for(;;){
+    const {value,done}=await rd.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});buf=buf.replace(/\r\n/g,'\n');
+    let i;while((i=buf.indexOf('\n\n'))>=0){flush(buf.slice(0,i));buf=buf.slice(i+2);}
+  }
+  buf+=dec.decode();if(buf.trim())flush(buf.replace(/\r\n/g,'\n'));
+}
+async function viaStream(go){
+  if(!S.stream)return go(false);
+  try{return await go(true);}
+  catch(e){if(e&&[400,403,422].includes(e.status)&&/stream/i.test(e.message))return go(false);throw e;}
+}
+async function askOpenAI(cfg,sys,user,signal,onText){
+  const headers={'Content-Type':'application/json',Authorization:'Bearer '+cfg.key};
+  const base={model:cfg.model,messages:[{role:'system',content:sys},{role:'user',content:user}]};
+  return viaStream(async stream=>{
+    const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers,signal,body:JSON.stringify(stream?Object.assign({stream:true},base):base)});
+    if(!r.ok)throw await apiError(r);
+    if(!stream){const j=await r.json();const c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;return typeof c==='string'?c:'';}
+    let acc='';
+    await readSSE(r,d=>{
+      let j;try{j=JSON.parse(d);}catch(e){return;}
+      if(j.error)throw new Error(j.error.message||'Akış hatası');
+      const t=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+      if(t){acc+=t;onText(acc);}
+    });
+    return acc;
+  });
+}
+async function askGemini(cfg,sys,user,signal,onText){
+  const root='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.model);
+  const headers={'Content-Type':'application/json','x-goog-api-key':cfg.key};
+  const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:user}]}]});
+  const txt=j=>{const c=j.candidates&&j.candidates[0];return ((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('');};
+  const why=j=>{
+    if(j.promptFeedback&&j.promptFeedback.blockReason)return 'Gemini isteği güvenlik filtresi nedeniyle durdurdu ('+j.promptFeedback.blockReason+').';
+    const c=j.candidates&&j.candidates[0];
+    if(c&&c.finishReason&&!['STOP','MAX_TOKENS'].includes(c.finishReason))return 'Gemini cevabı tamamlamadı ('+c.finishReason+').';
+    return '';
+  };
+  return viaStream(async stream=>{
+    const r=await fetch(root+(stream?':streamGenerateContent?alt=sse':':generateContent'),{method:'POST',headers,signal,body});
+    if(!r.ok)throw await apiError(r);
+    if(!stream){const j=await r.json();const t=txt(j);if(!t)throw new Error(why(j)||'Boş cevap geldi.');return t;}
+    let acc='',last=null;
+    await readSSE(r,d=>{
+      let j;try{j=JSON.parse(d);}catch(e){return;}
+      if(j.error)throw new Error(j.error.message||'Akış hatası');
+      last=j;const t=txt(j);if(t){acc+=t;onText(acc);}
+    });
+    if(!acc)throw new Error((last&&why(last))||'Boş cevap geldi.');
+    return acc;
+  });
+}
+async function askAnthropic(cfg,sys,user,signal,onText){
+  const headers={'Content-Type':'application/json','x-api-key':cfg.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
+  const base={model:cfg.model,max_tokens:1500,system:sys,messages:[{role:'user',content:user}]};
+  return viaStream(async stream=>{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers,signal,body:JSON.stringify(stream?Object.assign({stream:true},base):base)});
+    if(!r.ok)throw await apiError(r);
+    if(!stream){const j=await r.json();return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');}
+    let acc='';
+    await readSSE(r,d=>{
+      let j;try{j=JSON.parse(d);}catch(e){return;}
+      if(j.type==='error')throw new Error((j.error&&j.error.message)||'Akış hatası');
+      if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta'){acc+=j.delta.text;onText(acc);}
+    });
+    return acc;
+  });
+}
+async function askSample(sys,user,signal,onText){
+  if(!sampleFn)throw Object.assign(new Error('Claude bağlantısı hazır değil.'),{code:'not_granted'});
+  const r=await sampleFn(sys+'\n\n'+user,{signal,cache:false,onText:o=>{if(o&&o.text)onText(o.text);}});
+  return (r&&r.text)||'';
+}
+function askSeat(id,sys,user,signal,onText){
+  const c=S.seats[id];
+  if(id==='claude'&&IN_CLAUDE)return askSample(sys,user,signal,onText);
+  const key=c.key.trim(),cfg={key,model:(c.model||SEATS[id].model).trim()};
+  if(!key)return Promise.reject(Object.assign(new Error('Anahtar girilmemiş.'),{status:401}));
+  if(id==='claude')return askAnthropic(cfg,sys,user,signal,onText);
+  if(id==='gpt')return askOpenAI(cfg,sys,user,signal,onText);
+  return askGemini(cfg,sys,user,signal,onText);
+}
+function friendly(err,id){
+  const n=SEATS[id].name,st=err&&err.status,code=err&&err.code;
+  if(code==='not_granted')return n+' için izin verilmedi. Ayarlardan “Elle” moda geçebilirsin.';
+  if(code==='rate_limited'||st===429)return n+' şu an sınıra takıldı (çok fazla istek ya da kota doldu). Biraz bekleyip tekrar dene.';
+  if(st===401||st===403)return n+' anahtarı kabul edilmedi. Ayarlardan anahtarı kontrol et.';
+  if(st===404)return n+' için bu model bulunamadı. Ayarlarda “Modelleri getir” ile geçerli bir model seç.';
+  if(st>=500)return n+' sunucusu şu an cevap vermiyor. Biraz sonra tekrar dene.';
+  if(err&&err.name==='TypeError')return n+' sunucusuna bağlanılamadı. İnternetini kontrol et; sayfa dışarıya bağlanmaya izin vermeyen bir yerde açılmış olabilir.';
+  return n+' cevap veremedi.';
+}
+const detail=err=>String((err&&err.message)||err||'').slice(0,300);
+
+async function fetchModels(id){
+  const key=S.seats[id].key.trim();if(!key)throw new Error('Önce anahtarı gir.');
+  if(id==='gpt'){
+    const r=await fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+key}});
+    if(!r.ok)throw await apiError(r);const j=await r.json();
+    return (j.data||[]).map(m=>m.id).filter(n=>/^(gpt|chatgpt|o\d)/.test(n)&&!/(audio|realtime|tts|transcribe|whisper|embed|moderation|image|dall|search|instruct|computer|diarize|codex)/.test(n)).sort().reverse();
+  }
+  if(id==='gemini'){
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key}});
+    if(!r.ok)throw await apiError(r);const j=await r.json();
+    return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace(/^models\//,'')).filter(n=>/^gemini/.test(n)&&!/(tts|image|live|embed|audio|robotics|computer|omni|transcribe|translate)/.test(n)).sort().reverse();
+  }
+  const r=await fetch('https://api.anthropic.com/v1/models?limit=100',{headers:{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});
+  if(!r.ok)throw await apiError(r);const j=await r.json();
+  return (j.data||[]).map(m=>m.id);
+}
+
+/* ---------- toplantıyı yürütme ---------- */
+function setBusy(b){
+  const s=$('#send');s.dataset.busy=String(!!b);s.setAttribute('aria-label',b?'Durdur':'Gönder');
+}
+async function withRun(fn){
+  if(RUN)return;
+  const ctrl=new AbortController();RUN={ctrl};setBusy(true);updateMore();
+  try{await fn(ctrl.signal);}
+  catch(e){if(!ctrl.signal.aborted)addSys('Beklenmeyen bir hata oldu: '+detail(e));}
+  finally{RUN=null;setBusy(false);refreshSeats();updateMore();persist();}
+}
+function activeSeatsFor(target){return (target==='all'?ORDER:[target]).filter(id=>effMode(id)!=='off');}
+
+async function speak(id,ctx){
+  const mode=effMode(id);if(mode==='off')return;
+  const p=buildPrompt(id,ctx);
+  const e={id:uid(),who:id,text:'',via:mode,t:Date.now()};
+  if(mode==='manual'){
+    e.kind='manual';e.pending=true;e.prompt=p.sys+'\n\n'+p.user;
+    addEntry(e);setSeatState(id,'manual');
+    const res=await new Promise(resolve=>{
+      waiters.set(e.id,resolve);
+      ctx.signal.addEventListener('abort',()=>{if(waiters.delete(e.id))resolve({abort:true});},{once:true});
+    });
+    setSeatState(id,'idle');
+    if(res.abort){removeEntry(e.id);return;}
+    finishManual(e,res);return;
+  }
+  e.live=true;e.typing=true;addEntry(e);setSeatState(id,'typing');
+  try{
+    const text=await askSeat(id,p.sys,p.user,ctx.signal,t=>{e.text=stripLabel(t,id);e.typing=false;paintBubble(e);});
+    e.text=stripLabel(text,id).trim();
+    if(!e.text)throw new Error('Boş cevap geldi.');
+    e.typing=false;delete e.live;refreshEntry(e);
+  }catch(err){
+    if(ctx.signal.aborted){
+      if(e.text.trim()){e.stopped=true;e.typing=false;delete e.live;refreshEntry(e);}else removeEntry(e.id);
+    }else{
+      removeEntry(e.id);
+      addEntry({id:uid(),who:'sys',kind:'error',seat:id,text:friendly(err,id),detail:detail(err),retry:true,ctx:{kind:ctx.kind,round:ctx.round},t:Date.now()});
+    }
+  }finally{setSeatState(id,'idle');persistSoon();}
+}
+function finishManual(e,res){
+  if(res.skip){removeEntry(e.id);addSys(SEATS[e.who].name+' pas geçti.');return;}
+  delete e.kind;delete e.pending;delete e.prompt;
+  e.text=stripLabel(res.text,e.who).trim();refreshEntry(e);
+}
+function resolveManual(eid,res){
+  const w=waiters.get(eid);
+  if(w){waiters.delete(eid);w(res);return;}
+  const e=LOG.find(x=>x.id===eid);if(e&&e.pending)finishManual(e,res);
+}
+function runRoom(kind){
+  return withRun(async signal=>{
+    if(IN_CLAUDE&&!sampleFn&&samplePromise){await Promise.race([samplePromise,new Promise(r=>setTimeout(r,2500))]);refreshSeats();}
+    const seats=activeSeatsFor(S.target);
+    if(!seats.length){addSys('Seçtiğin koltuk kapalı. Ayarlardan açabilirsin.');return;}
+    const dm=S.target!=='all',rounds=dm?1:S.rounds;
+    for(let r=1;r<=rounds&&!signal.aborted;r++){
+      const ctx={kind,round:r,rounds,dm,signal};
+      if(S.order==='par'&&seats.length>1)await Promise.all(seats.map(id=>speak(id,ctx)));
+      else for(const id of seats){if(signal.aborted)break;await speak(id,ctx);}
+    }
+  });
+}
+function retry(e){
+  if(RUN||!e)return;
+  const id=e.seat,c=e.ctx||{kind:'user',round:1};
+  removeEntry(e.id);
+  return withRun(signal=>speak(id,{kind:c.kind,round:c.round,rounds:1,dm:false,signal}));
+}
+function sendMessage(){
+  const ta=$('#msg'),text=ta.value.trim();
+  if(!text||RUN)return;
+  ta.value='';autosize();
+  addEntry({id:uid(),who:'me',text,t:Date.now()});
+  persist();runRoom('user');
+}
+function newMeeting(){
+  if(RUN)RUN.ctrl.abort();
+  LOG=[];waiters.clear();renderAll();persist();refreshSeats();toast('Yeni toplantı hazır.');
+}
+
+/* ---------- panoya kopyalama, bildirim ---------- */
+async function copyText(t){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);return true;}}catch(e){}
+  try{
+    const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(ta);
+    ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();return ok;
+  }catch(e){return false;}
+}
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},2400);}
+function plainText(){
+  const me=(S.name||'').trim()||'Kullanıcı';
+  return LOG.filter(e=>(e.who==='me'||ORDER.includes(e.who))&&e.text.trim()&&!e.pending)
+    .map(e=>(e.who==='me'?me:SEATS[e.who].name)+': '+e.text.trim()).join('\n\n');
+}
+function showText(title,text){
+  $('#modal-title').textContent=title;$('#modal-text').value=text;$('#modal').hidden=false;
+  const ta=$('#modal-text');ta.focus();ta.select();
+}
+
+/* ---------- ayarlar paneli ---------- */
+function seatCardHTML(id){
+  const s=SEATS[id];
+  let body;
+  if(IN_CLAUDE){
+    body=id==='claude'
+      ?'<div class="auto-only"><p class="hint claude-hint">Bu sayfada Claude, senin Claude hesabın üzerinden anahtarsız konuşur. İlk mesajda izin isteyebilir.</p><div class="row"><button type="button" class="btn" data-act="test">Bağlantıyı sına</button></div><p class="result" role="status"></p></div>'
+      :'<div class="auto-only"><p class="hint">Bu sayfa Claude içinde güvenli bir kutuda çalıştığı için '+s.name+' servisine doğrudan bağlanamaz. “Elle” modunu kullan ya da sayfayı kendi adresinde aç.</p></div>';
+  }else{
+    body='<div class="auto-only">'
+      +'<label class="field"><span>API anahtarı</span><span class="keybox"><input class="key" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Anahtarı buraya yapıştır" aria-label="'+s.name+' API anahtarı"><button type="button" class="btn sm" data-act="eye">Göster</button></span></label>'
+      +'<p class="hint">'+s.note+' <a href="'+s.keyUrl+'" target="_blank" rel="noopener noreferrer">Anahtarı nereden alırım?</a></p>'
+      +'<div class="row"><button type="button" class="btn" data-act="test">Bağlantıyı sına</button></div>'
+      +'<p class="result" role="status"></p>'
+      +'<details class="adv"><summary>Model</summary>'
+      +'<label class="field"><span>Model adı</span><input class="model" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="'+s.name+' model adı"></label>'
+      +'<div class="mchips"></div>'
+      +'<div class="row"><button type="button" class="btn" data-act="models">Modelleri getir</button></div>'
+      +'</details></div>';
+  }
+  return '<article class="card s-'+id+'" data-seat="'+id+'">'
+    +'<header><span class="av">'+s.mono+'</span><div><h4>'+s.name+'</h4><p class="st"></p></div></header>'
+    +'<div class="seg" role="radiogroup" aria-label="'+s.name+' koltuğu"><button type="button" role="radio" data-m="auto">Otomatik</button><button type="button" role="radio" data-m="manual">Elle</button><button type="button" role="radio" data-m="off">Kapalı</button></div>'
+    +body
+    +'<div class="manual-only"><p class="hint">Elle modda sıra gelince istemi kopyalar, '+s.app+' uygulamasına yapıştırır ve cevabı buraya getirirsin.</p></div>'
+    +'</article>';
+}
+function renderModelChips(id){
+  const card=$('.card[data-seat="'+id+'"]'),box=card&&card.querySelector('.mchips');if(!box)return;
+  const list=(fetched[id]&&fetched[id].length?fetched[id]:SEATS[id].models).slice(0,8),cur=S.seats[id].model;
+  box.innerHTML='';
+  list.forEach(m=>{const b=mk('button',m===cur?'on':'',m);b.type='button';b.dataset.act='pick';b.dataset.model=m;box.append(b);});
+}
+function syncSheet(){
+  $('#env-note').hidden=!IN_CLAUDE;
+  const noClaude=IN_CLAUDE&&sampleDone&&!sampleFn;
+  if(IN_CLAUDE)$('#env-note').textContent=noClaude
+    ?'Bu sayfa Claude içinde açık ama bu görünümde Claude’a bağlantı yok; dış servislere de doğrudan bağlanamaz. Üç koltuk da elle çalışır. Tam otomatik için sayfayı kendi adresinde aç.'
+    :'Bu sayfa Claude içinde açık: dış servislere doğrudan bağlanamaz. Claude anahtarsız konuşur; GPT ve Gemini elle çalışır. Tam otomatik için sayfayı kendi adresinde aç.';
+  const ch=$('.card[data-seat="claude"] .claude-hint');
+  if(ch)ch.textContent=noClaude
+    ?'Bu görünümde Claude bağlantısı kullanılamıyor (izin verilmemiş ya da desteklenmiyor). Bu koltuk elle çalışır.'
+    :'Bu sayfada Claude, senin Claude hesabın üzerinden anahtarsız konuşur. İlk mesajda izin isteyebilir.';
+  $('#data-note').textContent=IN_CLAUDE?'Konuşma yalnızca bu cihazdaki tarayıcıda saklanır.':'Anahtarlar ve konuşma yalnızca bu cihazdaki tarayıcıda saklanır. Anahtar sadece ilgili şirketin sunucusuna gönderilir.';
+  ORDER.forEach(id=>{
+    const card=$('.card[data-seat="'+id+'"]'),c=S.seats[id],m=effMode(id);
+    $$('.seg button',card).forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===c.mode)));
+    card.querySelector('.st').textContent=
+      m==='off'?'Kapalı'
+      :m==='auto'?(id==='claude'&&IN_CLAUDE?'Otomatik, anahtarsız':'Otomatik'+(c.model?' · '+c.model:''))
+      :(c.mode==='auto'?(IN_CLAUDE&&id==='claude'?(sampleDone?'Elle (Claude bağlantısı yok)':'Elle (Claude bağlantısı bekleniyor)'):'Elle (anahtar girilmedi)'):'Elle');
+    const au=card.querySelector('.auto-only'),mo=card.querySelector('.manual-only');
+    if(au)au.hidden=IN_CLAUDE?c.mode!=='auto':c.mode==='off';
+    mo.hidden=c.mode!=='manual';
+    const key=card.querySelector('.key'),model=card.querySelector('.model');
+    if(key&&document.activeElement!==key)key.value=c.key;
+    if(model&&document.activeElement!==model)model.value=c.model;
+    const sm=card.querySelector('.adv summary');if(sm)sm.textContent='Model: '+c.model;
+    renderModelChips(id);
+  });
+  const set=(sel,val)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===String(val))));
+  set('#s-order',S.order);set('#s-length',S.length);set('#s-rounds',S.rounds);
+  if(document.activeElement!==$('#s-name'))$('#s-name').value=S.name;
+  if(document.activeElement!==$('#s-agenda'))$('#s-agenda').value=S.agenda;
+  $('#s-stream').checked=S.stream;
+}
+let lastFocus=null;
+function openSheet(seat){
+  lastFocus=document.activeElement;
+  $('#sheet').hidden=false;syncSheet();
+  $('#sheet .panel').scrollTop=0;
+  if(seat){const c=$('.card[data-seat="'+seat+'"]');if(c)c.scrollIntoView({block:'start'});}
+  const x=$('#sheet [data-close].ib');if(x)x.focus({preventScroll:true});
+}
+function closeSheets(){
+  const was=!$('#sheet').hidden||!$('#modal').hidden;
+  $('#sheet').hidden=true;$('#modal').hidden=true;
+  if(was){refreshSeats();rewelcome();persist();if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}
+}
+async function testSeat(id,out){
+  out.className='result';out.textContent='Deneniyor…';
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),40000);
+  try{
+    if(IN_CLAUDE&&id==='claude'&&!sampleFn&&samplePromise)await Promise.race([samplePromise,new Promise(r=>setTimeout(r,3000))]);
+    const t=await askSeat(id,'Kısa cevap ver.','Sadece "tamam" yaz.',ctrl.signal,()=>{});
+    out.textContent='Çalışıyor: “'+String(t).trim().slice(0,40)+'”';out.className='result ok';
+  }catch(err){
+    out.textContent=(ctrl.signal.aborted?'Cevap gelmedi (zaman aşımı).':friendly(err,id)+' ('+detail(err)+')');out.className='result bad';
+  }finally{clearTimeout(to);}
+}
+
+/* ---------- olaylar ---------- */
+const sheet=$('#sheet');
+$('#seat-cards').innerHTML=ORDER.map(seatCardHTML).join('');
+
+sheet.addEventListener('click',async ev=>{
+  if(ev.target.closest('[data-close]')){closeSheets();return;}
+  const card=ev.target.closest('.card[data-seat]'),id=card&&card.dataset.seat;
+  const modeBtn=ev.target.closest('.seg button[data-m]');
+  if(modeBtn&&id){S.seats[id].mode=modeBtn.dataset.m;syncSheet();refreshSeats();persistSoon();return;}
+  const seg=ev.target.closest('.seg button[data-v]');
+  if(seg){
+    const g=seg.parentElement.id,v=seg.dataset.v;
+    if(g==='s-order')S.order=v;else if(g==='s-length')S.length=v;else if(g==='s-rounds')S.rounds=+v;
+    syncSheet();paintChips();persistSoon();return;
+  }
+  const act=ev.target.closest('[data-act]');if(!act)return;
+  if(act.dataset.act==='eye'){const k=card.querySelector('.key');k.classList.toggle('reveal');act.textContent=k.classList.contains('reveal')?'Gizle':'Göster';return;}
+  if(act.dataset.act==='pick'){S.seats[id].model=act.dataset.model;syncSheet();persistSoon();return;}
+  if(act.dataset.act==='test'){testSeat(id,card.querySelector('.result'));return;}
+  if(act.dataset.act==='models'){
+    const out=card.querySelector('.result');out.className='result';out.textContent='Liste alınıyor…';
+    try{
+      const list=await fetchModels(id);fetched[id]=list;renderModelChips(id);
+      out.textContent=list.length?list.length+' model bulundu. Birine dokunarak seç.':'Bu anahtarla uygun model bulunamadı.';out.className='result '+(list.length?'ok':'bad');
+    }catch(err){out.textContent=friendly(err,id)+' ('+detail(err)+')';out.className='result bad';}
+  }
+});
+sheet.addEventListener('input',ev=>{
+  const t=ev.target,card=t.closest('.card[data-seat]'),id=card&&card.dataset.seat;
+  if(t.classList.contains('key')&&id){
+    S.seats[id].key=t.value.trim();
+    if(S.seats[id].key&&S.seats[id].mode==='manual')S.seats[id].mode='auto';
+    const st=card.querySelector('.st');st.textContent=effMode(id)==='auto'?'Otomatik':'Elle (anahtar girilmedi)';
+    $$('.seg button',card).forEach(b=>b.setAttribute('aria-checked',String(b.dataset.m===S.seats[id].mode)));
+    const au=card.querySelector('.auto-only'),mo=card.querySelector('.manual-only');
+    if(au)au.hidden=IN_CLAUDE?S.seats[id].mode!=='auto':S.seats[id].mode==='off';mo.hidden=S.seats[id].mode!=='manual';
+    refreshSeats();
+  }else if(t.classList.contains('model')&&id){S.seats[id].model=t.value.trim();renderModelChips(id);const sm=card.querySelector('.adv summary');if(sm)sm.textContent='Model: '+(S.seats[id].model||SEATS[id].model);}
+  else if(t.id==='s-name')S.name=t.value.slice(0,40);
+  else if(t.id==='s-agenda')S.agenda=t.value.slice(0,500);
+  else if(t.id==='s-stream')S.stream=t.checked;
+  persistSoon();
+});
+$('#modal').addEventListener('click',ev=>{if(ev.target.closest('[data-close]'))closeSheets();});
+$('#modal-select').addEventListener('click',()=>{const ta=$('#modal-text');ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheets();});
+
+$('#btn-settings').addEventListener('click',()=>openSheet());
+$('#table').addEventListener('click',ev=>{const s=ev.target.closest('.seat[data-seat]');if(s)openSheet(s.dataset.seat);});
+$('#targets').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-target]');if(!b)return;
+  S.target=b.dataset.target;paintChips();updateMore();persistSoon();$('#msg').focus({preventScroll:true});
+});
+$('#btn-rounds').addEventListener('click',()=>{
+  S.rounds=S.rounds%3+1;paintChips();persistSoon();
+  toast(S.rounds===1?'Her mesajdan sonra herkes bir kez konuşur.':'Her mesajdan sonra herkes '+S.rounds+' kez konuşur; birbirine cevap verir.');
+});
+$('#btn-more').addEventListener('click',()=>runRoom('more'));
+$('#send').addEventListener('click',()=>{if(RUN)RUN.ctrl.abort();else sendMessage();});
+$('#btn-copy').addEventListener('click',async()=>{
+  const t=plainText();if(!t){toast('Kopyalanacak bir konuşma yok.');return;}
+  if(await copyText(t))toast('Konuşma kopyalandı.');else showText('Konuşmayı kopyala',t);
+});
+let armed=0;
+$('#btn-new').addEventListener('click',()=>{
+  if(!LOG.length){toast('Konuşma zaten boş.');return;}
+  if(Date.now()-armed<3000){armed=0;newMeeting();}else{armed=Date.now();toast('Yeni toplantı için tekrar dokun. Konuşma silinir.');}
+});
+let wipeArmed=0;
+$('#btn-wipe').addEventListener('click',()=>{
+  if(Date.now()-wipeArmed<3000){
+    wipeArmed=0;ORDER.forEach(id=>{S.seats[id].key='';if(S.seats[id].mode==='auto'&&!(IN_CLAUDE&&id==='claude'))S.seats[id].mode='manual';});
+    try{localStorage.removeItem(STORE);}catch(e){}memStore=null;
+    newMeeting();syncSheet();toast('Silindi.');
+  }else{wipeArmed=Date.now();toast('Silmek için tekrar dokun.');}
+});
+logEl.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act;
+  if(act==='openset'){openSheet();return;}
+  if(act==='starter'){const ta=$('#msg');ta.value=b.textContent;autosize();ta.focus();return;}
+  const host=b.closest('[data-id]'),eid=host&&host.dataset.id,e=LOG.find(x=>x.id===eid);
+  if(act==='retry')retry(e);
+  else if(act==='skip')resolveManual(eid,{skip:true});
+  else if(act==='addreply'){
+    const ta=host.querySelector('.paste'),t=ta.value.trim();
+    if(!t){toast('Önce cevabı yapıştır.');ta.focus();return;}
+    resolveManual(eid,{text:t});
+  }else if(act==='copyprompt'&&e){
+    copyText(e.prompt).then(ok=>{
+      if(ok){b.textContent='Kopyalandı';setTimeout(()=>{b.textContent='İstemi kopyala';},2000);}
+      else{const d=host.querySelector('details'),p=host.querySelector('.prompt');d.open=true;p.focus();p.select();toast('Kopyalanamadı. Açılan metni seçip kopyala.');}
+    });
+  }
+});
+const ta=$('#msg');
+function autosize(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';}
+ta.addEventListener('input',autosize);
+ta.addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&window.matchMedia('(pointer:fine)').matches){ev.preventDefault();sendMessage();}
+});
+if(window.visualViewport){
+  const fit=()=>{document.documentElement.style.setProperty('--vvh',Math.round(window.visualViewport.height)+'px');if(document.activeElement===ta)window.scrollTo(0,0);};
+  window.visualViewport.addEventListener('resize',fit);fit();
+}
+
+/* ---------- açılış ---------- */
+function start(d){
+  restore();
+  if(d&&typeof d==='object'){
+    if(d.s)mergeSettings(d.s);
+    if(Array.isArray(d.log)&&d.log.length)LOG=cleanLog(d.log);
+    if(typeof d.draft==='string'&&d.draft)ta.value=d.draft;
+  }
+  renderAll();refreshSeats();autosize();
+  if(IN_CLAUDE){
+    samplePromise=window.claude.use('sample').then(fn=>{sampleFn=typeof fn==='function'?fn:null;}).catch(()=>{sampleFn=null;})
+      .then(()=>{sampleDone=true;refreshSeats();rewelcome();if(!$('#sheet').hidden)syncSheet();});
+  }
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&typeof hot.snapshot==='function')hot.snapshot(snapshotState);
+if(hot&&typeof hot.ready==='function')hot.ready(start);else start((hot&&hot.data)||{});
+
+})();
+</script>
+</body>
+</html>
