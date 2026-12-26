@@ -681,6 +681,24 @@ body.demo #demoIz{display:flex}
 #modlar button{padding:9px 4px;border-radius:11px;border:1px solid #7be0a0aa;background:#1d5a3a88;color:#fff;font-family:inherit;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #modlar .pasif{border-color:#ffffff33;background:#ffffff0d;opacity:.6;text-decoration:line-through}
 #modlar .hatali{border-color:#ffb04a;background:#6a3a0a88}
+/* ---------- v28: elle kontrol, canlı çizim, dokunuş izi ---------- */
+#card,#tiles,#bottom,#mode{touch-action:none}
+#iz{position:fixed;inset:0;z-index:32;width:100%;height:100%;pointer-events:none}
+#bIpucu{position:relative;flex:none;order:3;margin:-3px -9px -4px 0;width:30px;height:26px;padding:0;border:0;border-radius:99px;font-size:15px;line-height:26px;background:linear-gradient(180deg,#ffeeb4,#f2a527);box-shadow:0 2px 0 #9a5410}
+#bIpucu::after{content:'';position:absolute;inset:-9px -8px}
+#bIpucu[hidden]{display:none}
+#mode #mname{flex:1 1 0;min-width:0}
+body.elle #tiles .t:not(.on){cursor:pointer}
+#ink{position:absolute;inset:0;z-index:2;width:100%;height:100%;touch-action:none}
+#alet{display:flex;gap:8px;align-items:center;justify-content:center;flex:none}
+#alet button{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid rgba(255,255,255,.35);font-size:16px;color:#fff;background:rgba(255,255,255,.14)}
+#alet button.secili{border-color:#fff;transform:scale(1.12)}
+body.bitti #alet{display:none}
+body.bitti .defter.canli{background:linear-gradient(180deg,#fffdf6,#f4ecda);border-color:#1d7a68}
+body.kopuk #feed,body.kopuk #tiles{opacity:.35}
+#gizli #bGuv{grid-column:1/-1;background:linear-gradient(90deg,#14705e,#1f8fae)}
+#gizli #bGuv.acik{background:#8a1a2c}
+#cizNo{margin-top:6px;font-size:13px;line-height:1.7;opacity:.85}
 </style>
 </head>
 <body class="safe">
@@ -717,8 +735,8 @@ body.demo #demoIz{display:flex}
 <div id="app">
   <div id="isiklar"></div>
   <header><div class="logo"><b>KELİME</b><i>ARENA</i><svg class="sapka"><use href="#s-sapka"/></svg></div><div class="sagust"><div class="pill" id="status">⚪ Bağlı değil</div><button id="bWarn"></button><button id="gear">⚙️</button></div><div id="note"></div>
-    <div id="gizli"><button id="bMola">👑 Zafer turu</button><button id="bMuz"></button><button id="bEnd">🏁 Yayını Bitir</button><button id="bEndX">✕</button><label>🔊 Ses<input id="gVol" type="range" min="0" max="100" step="5"><b id="gVolN"></b></label></div></header>
-  <div id="mode"><span id="mname">Hazır</span><span id="msec"></span></div>
+    <div id="gizli"><button id="bMola">👑 Zafer turu</button><button id="bMuz"></button><button id="bEnd">🏁 Yayını Bitir</button><button id="bEndX">✕</button><button id="bGuv" type="button"></button><label>🔊 Ses<input id="gVol" type="range" min="0" max="100" step="5"><b id="gVolN"></b></label></div></header>
+  <div id="mode"><span id="mname">Hazır</span><span id="msec"></span><button id="bIpucu" type="button" hidden aria-label="İpucu aç">💡</button></div>
   <div id="bar"><i></i></div>
   <div id="oy"></div>
   <div id="durum"><span></span></div>
@@ -746,6 +764,7 @@ body.demo #demoIz{display:flex}
 </div>
 <div id="kose"></div>
 <div id="yayin" aria-hidden="true"><div class="yh"><div class="yhost"><span id="yHostAv"></span><div><b id="yHostAd"></b><small id="yCanli"></small></div></div><button id="yKapat" type="button">🎮 Oyuna dön</button></div><div class="yhub"><div class="ycol" id="ySol"></div><div class="ymerkez"><div class="yhalka"><span style="--yo:0deg"><i>🎁</i></span><span style="--yo:60deg"><i>❤️</i></span><span style="--yo:120deg"><i>💬</i></span><span style="--yo:180deg"><i>👥</i></span><span style="--yo:240deg"><i>⭐</i></span><span style="--yo:300deg"><i>🏆</i></span></div><div class="ylogo"><small>🔴 CANLI</small><b>KELİME</b><b>ARENA</b></div></div><div class="ycol" id="ySag"></div></div><div class="yd" id="yDurumK"><div class="ydm"><b id="yDB"></b><small id="yDA"></small></div><button id="yGor" type="button" hidden>✓ Gördüm</button></div><div class="ysatir"><div class="ykart" id="yHedef"></div><div class="ykart" id="yTop"></div></div><div class="yo" id="yOyun"></div><div class="yince" id="yPin" hidden></div><div class="yince" id="ySira" hidden></div><div class="yk" id="yKatil"></div><div class="yf" id="yAkis"></div><div id="yBan"></div></div>
+<canvas id="iz"></canvas>
 <div id="toast"></div>
 <div id="sesYok">🔇 Ses durdu · yayıncı dokununca açılır</div>
 <div id="wipe"></div>
@@ -753,20 +772,32 @@ body.demo #demoIz{display:flex}
 <div id="son"></div>
 <div id="mola"></div>
 <div id="set">
-  <h2>⚙️ Yayın Paneli · v27</h2>
+  <h2>⚙️ Yayın Paneli · v28</h2>
   <label>TikTok kullanıcı adı</label><input id="iUser" placeholder="happyreelssi" autocapitalize="off" autocorrect="off">
   <label>Euler Stream API anahtarı (veya JWT)</label><input id="iKey" type="password" placeholder="Anahtarını yapıştır" autocomplete="off">
   <div class="not">Anahtar yalnızca bu telefonda saklanır, GitHub'a yüklenmez. Bu paneli yayında açma.</div>
 
   <h4>Yayın öncesi kontrol</h4>
   <div id="kontrol"></div>
-  <button class="btn s" id="bSina">🧪 Kendini dene (14 kısa senaryo)</button>
+  <button class="btn s" id="bSina">🧪 Kendini dene (18 kısa senaryo)</button>
   <pre id="sinaPre" hidden></pre>
   <button class="btn" id="bConnect">🔌 Bağlan ve Başlat</button>
   <div class="two"><button class="btn s" id="bDemo">🤖 Demo modu</button><button class="btn s" id="bStop">⏹ Durdur</button></div>
   <div class="two"><button class="btn s" id="bSkip">⏭ Turu geç</button><button class="btn s" id="bReset">🗑 Puanları sıfırla</button></div>
   <button class="btn s" id="bArsiv" hidden>↩️ Önceki yayının puanlarını geri getir</button>
   <div class="not">Her yayının puan tablosu sıfırdan başlar, eski yayının listesi ekrana gelmez.</div>
+
+  <h4>✋ Elle kontrol</h4>
+  <label><input type="checkbox" id="iHarf"> Harfleri ve ipuçlarını ben açayım (kapalı kutuya ya da 💡 düğmesine dokun)</label>
+  <label><input type="checkbox" id="iCiz"> Çiz ve Bil'i ben çizeyim (parmağını sürdükçe çizgiler gelir)</label>
+  <label><input type="checkbox" id="iIz"> Dokunuş izi ekranda görünsün</label>
+  <label>Canlı çizim listem (her satır bir kelime)</label><textarea id="iCizL" rows="4" placeholder="şemsiye&#10;balık"></textarea>
+  <button class="btn s" id="bCizL">🎲 10 kelime öner</button>
+  <div id="cizNo"></div>
+  <div class="not">Listeyi yayından önce numarasıyla bir kâğıda yaz. Yayında ekranda yalnızca "No 3" görünür, sen kâğıda bakıp boş sayfaya çizersin. Liste bitince hazır çizimlere geçilir.</div>
+  <label>🛡️ Yayın başı ısınma: hediye etkisi ve kendiliğinden oylama kapalı</label>
+  <select id="iIsin"><option value="0">Kapalı</option><option value="3">İlk 3 dakika</option><option value="5">İlk 5 dakika</option><option value="10">İlk 10 dakika</option></select>
+  <div class="not">Güvenli modu yayında açmak için KELİME ARENA yazısına 1 sn basılı tut, sonra 🛡️ düğmesine dokun.</div>
 
   <h4>⚖️ Canlı hakem</h4>
   <label>Tur nasıl geçsin</label>
@@ -3682,7 +3713,7 @@ tarih2:'data:image/webp;base64,UklGRkYdAABXRUJQVlA4WAoAAAAQAAAA+QAAdAAAQUxQSN0JA
 genel2:'data:image/webp;base64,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'};
 const $=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ka_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ka_'+k,JSON.stringify(v))}catch{}}};
-const cfg=Object.assign({user:'happyreelssi',key:'',time:60,sound:true,music:false,vol:100,sfx:100,pics:false,safe:true,words:'',ban:'',hediye:true,yilbasi:true,tus:'karisik',gec:'elle',oy:3,kalkan:true,kasa:25,sis:true,imza:true,notlar:'',kapali:[]},store.get('cfg',{}));
+const cfg=Object.assign({user:'happyreelssi',key:'',time:60,sound:true,music:false,vol:100,sfx:100,pics:false,safe:true,words:'',ban:'',hediye:true,yilbasi:true,tus:'karisik',gec:'elle',oy:3,kalkan:true,kasa:25,sis:true,imza:true,notlar:'',kapali:[],harf:true,ciz:true,iz:true,isinma:5,cizListe:''},store.get('cfg',{}));
 /* v26: eski sürümlerin artık olmayan ayarları (ekrandaki ses çubuğu, hediye listesi, elle tur başlatma) bir kez temizlenir; eski varsayılan adın yazım hatası düzelir */
 if(!cfg.v26){for(const x of['sunucu','vb','gl','goal','v20'])delete cfg[x];if(!cfg.v25)cfg.music=false;if(cfg.user==='happyreelsi')cfg.user='happyreelssi';Object.assign(cfg,{v25:1,v26:1,hediye:true,yilbasi:true});store.set('cfg',cfg)}
 /* v27: dış görsel (izleyici fotoğrafı) kapalı başlar; hakem, oylama ve arena ayarları varsayılanlarıyla gelir */
@@ -4210,6 +4241,14 @@ const GIFT_RULES={
   guvenlik:{idSakla:600,gonderenePuan:false,uyariGelinceKapan:true}
 };
 
+/* v28: yayıncının eli. Buradaki işlerin hiçbiri kendiliğinden olmaz, yalnızca gerçek dokunuşla çalışır */
+const MANUEL_RULES={
+  harf:{ara:450,sonKapali:2},                          // iki harf arası en az ms · son iki harf hep kapalı kalır
+  ipucu:{ara:1500},
+  cizim:{enAzYol:26,sonme:700,kalin:5,renk:['#4a3326','#d23c3c','#1f7fb8','#3c9440','#d07a12']}, // hazır çizimde bu kadar px süren hareket bir çizgi getirir
+  iz:{omur:480,kalin:11}
+};
+
 const VOTE_RULES={
   sure:20000,sureAraligi:[15000,20000],                // varsayılan 20 sn, izin verilen aralık 15–20 sn
   kilitGoster:3500,                                    // kazanan bu kadar ekranda durur
@@ -4393,11 +4432,12 @@ function puanDefteri({depo,saat=()=>Date.now(),ayniYayin=UYUM.oturum.ayniYayin})
    NORMAL ──koptu──────────▶ ASKIDA(baglanti) ──5 sn kesintisiz bağlantı──▶ NORMAL
    NORMAL ──süzgeç 3 hata──▶ ASKIDA(suzgec) ───öz sınama geçti────────────▶ NORMAL
    hepsi  ──TikTok uyarısı─▶ KAPALI(uyari) ────yalnızca panelden, elle────▶ NORMAL
+   hepsi  ──🛡️ düğmesi─────▶ KAPALI(elle) ─────aynı düğme─────────────────▶ NORMAL
    ASKIDA: otomatik hediye etkisi ve oylama durur, kuyruk bekler. KAPALI: ikisi de kapanır, oyun ve puanlar sürer.
    Aynı anda birden çok neden olabilir; hepsi kalkmadan NORMAL'e dönülmez. */
 function guvenliMod({saat=()=>Date.now(),sina=()=>true,degisti=()=>{}}={}){
-  const A=UYUM.guvenli,neden=new Map(),SIRA=['uyari','suzgec','baglanti'];let donus=0,hatalar=[],sonSinama=0;
-  const durum=()=>!neden.size?'NORMAL':neden.has('uyari')?'KAPALI':'ASKIDA';
+  const A=UYUM.guvenli,neden=new Map(),SIRA=['uyari','elle','suzgec','baglanti'];let donus=0,hatalar=[],sonSinama=0;
+  const durum=()=>!neden.size?'NORMAL':neden.has('uyari')||neden.has('elle')?'KAPALI':'ASKIDA';
   function koy(n,aciklama=''){if(neden.has(n))return false;neden.set(n,{z:saat(),aciklama});degisti({durum:durum(),neden:n,geldi:true,aciklama});return true}
   function kaldir(n){if(!neden.delete(n))return false;degisti({durum:durum(),neden:n,geldi:false,aciklama:''});return true}
   return{durum,koy,kaldir,izin:()=>!neden.size,var:n=>neden.has(n),neden:()=>SIRA.find(n=>neden.has(n))||null,liste:()=>[...neden.keys()],
@@ -4419,7 +4459,7 @@ function yayinGunlugu({depo,saat=()=>Date.now(),anlik=()=>({})}){
     e.i!=null&&`${e.i} kişi`,`${e.y} yorum/dk (${e.u} kişi)`,e.h&&`${e.h} hediye/dk`,e.b!=null&&`son dokunuş ${e.b} sn önce`,e.not].filter(Boolean).join(' · ');
   /* son 10 dakikanın özeti: kısıtlama geldiği anda ekranda ne oluyordu */
   function ozet(){const n=saat(),s=l.filter(e=>n-e.z<A.ozet),v=(k,f=Math.max)=>s.length?f(...s.map(e=>+e[k]||0)):0,tur=s.filter(e=>e.o==='tur');
-    return`son ${Math.round(A.ozet/60e3)} dk: ${tur.length} tur (${[...new Set(tur.map(e=>e.m))].join(', ')||'-'}), ${s.filter(e=>e.o==='etki').length} hediye etkisi, ${s.filter(e=>e.o==='oylama'&&/→/.test(e.not||'')).length} oylama, en çok ${v('y')} yorum/dk, ${v('u')} kişi yazdı, ${s.filter(e=>e.o==='geçiş'&&/hakem/.test(e.not||'')).length} geçişi hakem yaptı, en uzun dokunulmayan süre ${v('b')} sn`}
+    return`son ${Math.round(A.ozet/60e3)} dk: ${tur.length} tur (${[...new Set(tur.map(e=>e.m))].join(', ')||'-'}), ${s.filter(e=>e.o==='etki').length} hediye etkisi, ${s.filter(e=>e.o==='oylama'&&/→/.test(e.not||'')).length} oylama, en çok ${v('y')} yorum/dk, ${v('u')} kişi yazdı, ${s.filter(e=>e.o==='geçiş'&&/hakem/.test(e.not||'')).length} geçişi hakem yaptı, yayıncı elle ${['harf','ipucu','cizgi'].map(k=>s.reduce((t,e)=>t+(e.el?.[k]||0),0)+' '+(k==='cizgi'?'çizgi':k)).join(', ')} açtı, en uzun dokunulmayan süre ${v('b')} sn`}
   return{yaz,liste:()=>[...l],sil(){l=[];depo.set('gunluk',l)},ozet,
     say(t,u){akis.push({z:saat(),t,u});if(akis.length>3000)akis.splice(0,1000)},
     nabiz(){if(saat()-sonNabiz<A.nabiz)return;sonNabiz=saat();yaz('nabız')},
@@ -4435,6 +4475,9 @@ function onKontrol(d){
     s(d.suzgec,'Ad, tahmin ve oy süzgeci çalışıyor','Süzgeç takıldı: sayfayı yenile'),
     s(!d.foto,'Dış görsel kapalı','İzleyici fotoğrafları açık: telifli resim ekrana gelebilir'),
     s(d.gec==='elle','Tur geçişi sende: basmadan oyun ilerlemez','Kendiliğinden geçiş açık: en çok 3 tur üst üste döner'),
+    s(d.harf,'Harfleri sen açıyorsun','Harfler süreyle kendiliğinden açılıyor'),
+    s(d.isinma>0,`İlk ${d.isinma} dakika hediye etkisi yok`,'Yayın başı ısınma kapalı'),
+    s(!d.hediye,'Hediye etkileri kapalı, yalnızca teşekkür var','Hediye etkileri açık: kısıtlama açısından en riskli ayar bu'),
     s(!d.pasif,'Bütün bölümler açık',`${d.pasif} bölüm pasif: sırada çıkmayacak`),
     s(!d.uyari,'Bekleyen TikTok uyarısı yok','TikTok uyarısı var: önce nedenine bak'),
     s(!d.muzik,'Arka plan müziği kapalı','Müzik açık: "özgün olmayan içerik" uyarısı gelirse kapat'),
@@ -4736,7 +4779,7 @@ function hediyeMotoru(oyun,arayuz={},kural=GIFT_RULES,saat=()=>Date.now()){
       if(gorulen.has(o.id))return'tekrar'; // kopup bağlanınca aynı olay yeniden gelirse
       gorulen.add(o.id);while(gorulen.size>kural.guvenlik.idSakla)gorulen.delete(gorulen.values().next().value);
       oyun.idKaydet?.([...gorulen])}
-    if(!acik)return'kapali';
+    if(!acik||oyun.sessiz?.())return'kapali'; // ısınma ve güvenli mod: yalnızca teşekkür, sonradan toplu patlama olmaz
     const n=saat(),adet=Math.max(1,o.adet|0),deger=Math.max(1,+o.jeton||1)*adet;
     if(kademe(deger)==='yuksek'){onayaKoy(o);bantYaz();return'hakem'}
     const ayni=kuyruk.find(e=>e.uid===o.uid);
@@ -4833,6 +4876,7 @@ function hediyeMotoru(oyun,arayuz={},kural=GIFT_RULES,saat=()=>Date.now()){
     carpanKullan(){const c=carpan;carpan=1;bantYaz();return c},
     kapat(){acik=false;kuyruk=[];onay=[];plan=[];carpan=1;anlik=null;bantYaz()},
     ac(){acik=true;bantYaz()},
+    bosalt(){kuyruk=[];onay=[];plan=[];carpan=1;anlik=null;bantYaz()},
     sifirla(){kuyruk=[];onay=[];plan=[];carpan=1;tur={};sonraki=0;turNo=0;gecmis=[];sonEtki={};anlik=null;bantYaz()},
     bilgi:()=>({acik,durum:durum(),kuyruk:kuyruk.map(e=>({...e})),onay:onay.length,plan:[...plan],carpan,tur:{...tur},turNo,sonDakika:sonDakika().length,sonEtki:gecmis.length?gecmis[gecmis.length-1].ad:null})
   }}
@@ -4843,7 +4887,7 @@ function hediyeMotoru(oyun,arayuz={},kural=GIFT_RULES,saat=()=>Date.now()){
    ===================================================================== */
 function ozSinama(){
   const sahne=(ek={})=>{const o={t:0,asama:'soru',kapali:6,son:60000,bagli:true,etki:[],...ek};
-    o.m=hediyeMotoru({asama:()=>o.asama,bagli:()=>o.bagli,mod:()=>'kelime',modKat:()=>1,kalan:()=>(o.son-o.t)/1000,kapaliHarf:()=>o.kapali,harfSayisi:()=>6,etki:{harf_ac(){o.kapali--;return 1},ipucu_rozeti:()=>1,sure_ekle:()=>1}},{banner:e=>o.etki.push(e.etki)},undefined,()=>o.t);
+    o.m=hediyeMotoru({sessiz:()=>!!o.sessiz?.(),asama:()=>o.asama,bagli:()=>o.bagli,mod:()=>'kelime',modKat:()=>1,kalan:()=>(o.son-o.t)/1000,kapaliHarf:()=>o.kapali,harfSayisi:()=>6,etki:{harf_ac(){o.kapali--;return 1},ipucu_rozeti:()=>1,sure_ekle:()=>1}},{banner:e=>o.etki.push(e.etki)},undefined,()=>o.t);
     o.ver=(id,uid,jeton)=>o.m.gelen({id,uid,ad:uid,jeton,adet:1});o.ileri=ms=>{for(const h=o.t+ms;o.t<h;){o.t+=100;o.m.tik()}};o.m.turBasladi();return o};
   const S=suzgec(),L={
     'Küçük hediye harf açar, aynı olay ikinci kez işlenmez'(){const o=sahne();o.ver('1','a',1);const r=o.ver('1','a',1);o.ileri(4000);return r==='tekrar'&&o.etki.join()==='harf'},
@@ -4859,6 +4903,10 @@ function ozSinama(){
     'Demo verisi gerçek yayına giremez'(){const k=oturumKapisi(),d=k.ac('demo'),c=k.ac('canli');return!k.gecer('demo',d)&&!k.gecer('demo',c)&&k.gecer('canli',c)},
     'Süzgeç küfür, bağlantı, telefon ve hediye isteyen yazıyı durdurur'(){return S.sina()&&S.ad('www.site.com')==='İzleyici'&&!S.ekran('Gül gönder harf açılsın')&&S.temiz('tarih olsun')},
     'Güvenli mod kopunca açılır, 5 saniye kesintisiz bağlantıyla kapanır'(){let t=0;const g=guvenliMod({saat:()=>t});g.koptu();g.baglandi();t=3000;g.adim();const a=g.izin();t=6000;g.adim();return!a&&g.izin()},
+    'Isınmada hediye yalnızca teşekkür alır, sonradan etki yapmaz'(){let s=true;const o=sahne({sessiz:()=>s});const a=o.ver('1','a',1),b=o.ver('2','a',99);s=false;o.ileri(6000);return a==='kapali'&&b==='kapali'&&!o.etki.length&&o.m.gelen({id:'1',uid:'a',ad:'a',jeton:1})==='tekrar'},
+    'Boşaltınca kuyruk ve bekleyen özel tur silinir'(){const o=sahne();o.ver('1','a',1);o.ver('2','b',99);o.m.bosalt();o.ileri(6000);return!o.m.onayBekleyen().length&&!o.etki.includes('harf')},
+    'Elle açılan güvenli mod yalnızca elle kapanır'(){let t=0;const g=guvenliMod({saat:()=>t});g.koy('elle');g.koptu();g.baglandi();t=9000;g.adim();const a=g.durum();g.kaldir('elle');return a==='KAPALI'&&g.izin()},
+    'Sahte dokunuş harf açmaz'(){return!elleIzin({isTrusted:false},'harf')&&!elleIzin(null,'harf')},
     'Kombo kalkanı seriyi bir kez korur'(){const z=zincirTakip();for(let i=0;i<3;i++)z.bildi('a');const r=z.bildi('b');z.bildi('b');return r.korunan.join()==='a'&&!z.seri('a')}};
   return Object.entries(L).map(([ad,f])=>{let ok=false,hata='';try{ok=!!f()}catch(e){hata=String(e?.message||e)}return{ad,ok,hata}})}
 
@@ -4869,7 +4917,7 @@ const bad=s=>!SUZ.temiz(s),reklam=()=>false; // tek süzgeç: "temiz" küfür, b
 const clean=u=>{const name=SUZ.ad(u.name);return name==='İzleyici'?{...u,name,pic:undefined,thumb:undefined}:{...u,name}};
 const KAPI=oturumKapisi(),DEFTER=puanDefteri({depo:store});
 const GUVEN=guvenliMod({sina:()=>SUZ.sina(),degisti:o=>{GUNLUK.yaz('güvenli mod',{not:(o.geldi?'başladı: ':'bitti: ')+GUVEN_AD[o.neden]+(o.aciklama?' · '+o.aciklama:'')});OY.guvenli(GUVEN.durum());oyCiz();bantYaz()}});
-const GUVEN_AD={uyari:'TikTok uyarısı',suzgec:'süzgeç takıldı',baglanti:'bağlantı yok'};
+const GUVEN_AD={uyari:'TikTok uyarısı',elle:'yayıncı açtı',suzgec:'süzgeç takıldı',baglanti:'bağlantı yok'};
 const OY=oylamaMotoru({olay:(d,yazi,o)=>oyOlayi(d,yazi,o)}),HAKEM=hakemMasasi(),TAKIM=takimKapismasi(),ZINCIR=zincirTakip({kalkan:()=>cfg.kalkan}),KASA=hedefKasasi({hedef:()=>cfg.kasa}),
   SIS=sisPerdesi(),IMZA=imzaKarti({notlar:()=>cfg.notlar}),NABIZ=nabizOlcer(),KARANTINA=bolumKarantina({kapali:()=>cfg.kapali||[]});
 let sonDokunus=Date.now();
@@ -4883,7 +4931,7 @@ const kasaKur=()=>KASA.kur(Object.values(scores).reduce((t,x)=>t+(x.d||0),0));
 function oturumBaslat(tur){
   stopDemo();disconnect();stop();const no=KAPI.ac(tur);
   KISI.clear();combos.clear();seen.clear();tesekkur.clear();sandiklar.clear();anketler.clear();YY.length=0;for(const k in yySay)yySay[k]=0;
-  sonKatilan=yyHost=yyHedef=yyPin=null;yyBas=0;yyTop=[];yySira='';forced=[];vip={};fans={};likes=0;G.round=0;bag=[];prev='';heard=0;hearts=null;watching=null;
+  sonKatilan=yyHost=yyHedef=yyPin=null;yyBas=0;yyTop=[];yySira='';forced=[];vip={};fans={};likes=0;isinSon=0;isinBas=false;G.round=0;bag=[];prev='';heard=0;hearts=null;watching=null;
   MOTOR.sifirla();GUVEN.sifirla();SUZ.unut();OY.sifirla();HAKEM.sifirla();TAKIM.bitir();ZINCIR.sifirla();IMZA.sifirla();NABIZ.sifirla();KARANTINA.sifirla();
   Object.assign(G,{bekle:false,kopZ:0,yorum:[],kasa:false,oySay:0,secili:null,onayAc:false,kart:null});
   scores=DEFTER.ac(tur);molaKur();kasaKur();boardView=0;$('#toast').replaceChildren();$('#kose').replaceChildren();document.body.classList.toggle('demo',tur==='demo');board();oyCiz();takimCiz();return no}
@@ -4919,6 +4967,8 @@ const Q={
       x=pick(zor.length&&Math.random()<.65?zor:uygun,y=>'g:'+y.w),harf=w=>[...w].sort().join(''),h=harf(x.w);
     return{tag:'🔀 Karışık harf · '+x.cat,q:`Harfleri sıraya diz, ${[...x.w].length} harfli kelimeyi yaz! 🧩`,w:x.w,alt:[x.w,...WORDS.filter(y=>y.w!==x.w&&harf(y.w)===h).map(y=>y.w)],scramble:true,extras:['Tanım: '+x.c,first(x.w),last(x.w)],reveal:x.long}},
   cizim(){
+    const elle=cfg.ciz&&cizListe().find(x=>!used.has('cl:'+x.w));
+    if(elle){pick([elle],y=>'cl:'+y.w);return{tag:`🎨 Canlı çizim · No ${elle.n}`,q:'Ne çiziyorum?',w:elle.w,alt:[elle.w,...(CIZALT[elle.w]||[])],elle:true,extras:[first(elle.w),last(elle.w)]}}
     if(Math.random()<.45){const w=pick(Object.keys(CIZ2),y=>'c2:'+y),def=CIZ2[w][2],parca=w.split(' ').length;
       return{tag:'🎨 Çiz ve bil · 2 resim = 1 cevap',q:'İki resmi birleştir: ne anlatıyorum? 🤔',w,draw:true,long:true,
         extras:['Tanım: '+def,parca>1?`Cevap ${parca} kelime`:'Cevap tek kelime',first(w),last(w)],reveal:`${up(CIZ2[w][0])} + ${up(CIZ2[w][1])} = ${up(w)}. ${def}.`}}
@@ -5458,6 +5508,7 @@ const sureSec=mode=>{const R=ARENA_RULES.ritim;return Math.max(20,Math.round((R.
 function setup(mode){
   const M=MOD[mode],b=document.body.classList,type=mode==='bulmaca'?'cross':mode==='avi'?'search':'word';
   const dur=mode==='hiz'?25:type==='cross'?180:type==='search'?130:sureSec(mode);
+  ELLE.tur={harf:0,ipucu:0,cizgi:0};
   Object.assign(G,{type,dur,end:Date.now()+dur*1000,step:0,flash:0,shown:[],tahmin:[],extraI:0,drawN:0,drawDone:0,drawing:false,R:null,X:null,S:null,tick:0,grace:false,kart:null,gizli:0,duello:false});SIS.kapat();
   for(const s of['#emo','#draw','#puz','#tiles','#clue'])$(s).innerHTML='';$('#hint').className='off';$('#gorsel').className='bos';$('#soru').style.setProperty('--k',1);
   b.remove('bitti','bildi');b.toggle('big',type!=='word');
@@ -5492,7 +5543,7 @@ function setupWord(mode){
   else if(R.tema&&!R.draw){e.className='tema';e.textContent=R.tema}
   if(mode==='genel'&&sisKur(mode)&&R.e)R.extras=R.extras.filter(x=>!x.startsWith('Emoji: ')); // emoji zaten mozaiğin içinde
   $('#gorsel').className=e.firstChild?(e.className||''):'bos';if(R.emoji)fitEmo();
-  if(R.draw){startDraw();sisKur(mode)}
+  if(R.draw){startDraw();sisKur(mode);if(cfg.ciz)inkKur()}else if(R.elle){$('#draw').innerHTML='<div class="defter canli"></div><div id="alet"></div>';inkKur();aletKur()}
   tiles();hintChip();sigdir();
 }
 /* emoji dizisi tek satıra sığsın; çok uzunsa iki satıra bölünsün */
@@ -5506,7 +5557,7 @@ function tiles(all){const R=G.R;if(!R)return;const max=innerWidth-14,n=R.L.lengt
   let w=Math.min(44,Math.floor((max-4*(n-1)-9*(words.length-1))/(n-(words.length-1))),fit);
   if(w<28){w=Math.min(32,fit);while(w>22&&rows(w)>2)w--}
   let i=0;$('#tiles').replaceChildren(...words.map(word=>{const g=document.createElement('div');g.className='wd';
-    for(const c of[...word]){const d=document.createElement('div'),on=all||R.open[i];d.className='t'+(on?' on':'')+(i===R.yeni?' yeni':'');d.style.width=w+'px';d.style.height=Math.min(48,Math.max(30,w*1.22))+'px';d.style.fontSize=Math.min(27,w*.68)+'px';d.textContent=on?up(c):'';g.append(d);i++}
+    for(const c of[...word]){const d=document.createElement('div'),on=all||R.open[i];d.dataset.i=i;d.className='t'+(on?' on':'')+(i===R.yeni?' yeni':'');d.style.width=w+'px';d.style.height=Math.min(48,Math.max(30,w*1.22))+'px';d.style.fontSize=Math.min(27,w*.68)+'px';d.textContent=on?up(c):'';g.append(d);i++}
     i++;return g}));R.yeni=-1}
 function hintChip(){const h=$('#hint');
   if(G.shown.length){h.className='open';h.textContent='💡 '+G.shown.join(' · ')}
@@ -5520,12 +5571,13 @@ function flashHint(n){
   clearTimeout(flashT);flashT=setTimeout(()=>{if(G.n===tur&&G.play)hintChip()},8000)}
 
 /* ---- harf ve ipucu ---- */
-function openLetter(){
+function openLetter(yer){
   if(!G.play)return false;
   if(G.type==='cross')return crossCell();
   if(G.type==='search')return searchMark();
   const R=G.R,h=R.open.map((o,i)=>o?-1:i).filter(i=>i>=0);if(h.length<=2)return false; // son iki harf hep kapalı kalır
-  R.yeni=h[rnd(h.length)];R.open[R.yeni]=true;tiles();sfx('tus');return true}
+  if(yer!=null&&!h.includes(yer))return false;
+  R.yeni=yer??h[rnd(h.length)];R.open[R.yeni]=true;tiles();sfx('tus');return true}
 /* cevap açılırken kalan harfler klavyede yazılıyormuş gibi sırayla gelir */
 function harfDiz(l){const id=G.n,R=G.R,yer=R.L.map((c,k)=>c===' '?-1:k).filter(k=>k>=0);tiles(true);const k=[...document.querySelectorAll('#tiles .t')],adim=Math.min(95,760/Math.max(1,l.length));
   l.forEach((i,n)=>{const d=k[yer.indexOf(i)];if(!d)return;const y=d.textContent;d.classList.remove('on');d.textContent='';setTimeout(()=>{if(G.n!==id||!d.isConnected)return;d.classList.add('on');d.textContent=y;sfx('tus')},120+n*adim)})}
@@ -5547,7 +5599,7 @@ const HEDIYE_ETKI={
 const MOTOR=hediyeMotoru({
   asama:()=>!G.run?'bos':G.play?(G.grace?'son':'soru'):G.asama,
   kalan:()=>G.play&&!G.grace?(G.end-Date.now())/1000:0,
-  bagli:()=>(live||demoOn)&&GUVEN.izin(),askiNedeni:()=>GUVEN.neden()==='suzgec'?'Bekleniyor':'Bağlantı bekleniyor',mod:()=>G.mode,modKat:()=>MOD[G.mode]?.kat||1,kapaliHarf:()=>kapaliHarf(),harfSayisi:()=>harfSayisi(),
+  bagli:()=>(live||demoOn)&&GUVEN.izin(),sessiz:()=>isinmada()||GUVEN.var('elle'),askiNedeni:()=>GUVEN.neden()==='suzgec'?'Bekleniyor':'Bağlantı bekleniyor',mod:()=>G.mode,modKat:()=>MOD[G.mode]?.kat||1,kapaliHarf:()=>kapaliHarf(),harfSayisi:()=>harfSayisi(),
   kayitliId:()=>store.get('hediyeId',[]),idKaydet(l){clearTimeout(idT);idT=setTimeout(()=>store.set('hediyeId',l.slice(-300)),1000)},
   etki:HEDIYE_ETKI},{
   /* etki uygulandı: günlüğe yazılır, teşekkür edilir. Hediyenin karşılığı hiçbir yazıda geçmez; oyunun durumu yalnızca banttadır */
@@ -5628,6 +5680,64 @@ function sisBitir(){
   else{c.width=sisKaynak.width;c.height=sisKaynak.height;c.getContext('2d').drawImage(sisKaynak,0,0);c.classList.add('net')}
   sisKaynak=null}
 function sisArtir(n){const k=SIS.netlestir(n);if(k)sisCiz(true);return k}
+/* =====================================================================
+   KELİME ARENA v28 · YAYINCININ ELİ
+   Harf, ipucu, çizgi ve dokunuş izi. Hepsi tarayıcının gerçek dokunuş olayına (isTrusted) bağlıdır; oyun dokunuş taklit etmez.
+   ===================================================================== */
+var isinSon=0,isinBas=false,donZ=Date.now();
+const isinmada=()=>Date.now()<isinSon;
+const ELLE={tur:{harf:0,ipucu:0,cizgi:0},son:{}};
+/* gerçek dokunuş mu ve çift basma değil mi */
+function elleIzin(e,tur){if(!e?.isTrusted)return false;const n=Date.now(),ara=MANUEL_RULES[tur]?.ara||0;if(n-(ELLE.son[tur]||0)<ara)return false;ELLE.son[tur]=n;return true}
+const elleOlur=()=>cfg.harf&&G.play&&!document.body.classList.contains('kor');
+$('#tiles').addEventListener('click',e=>{const d=e.target.closest('.t');if(!d||d.classList.contains('on')||!elleOlur()||!elleIzin(e,'harf'))return;if(openLetter(+d.dataset.i))ELLE.tur.harf++});
+$('#puz').addEventListener('click',e=>{if(!elleOlur())return;const c=e.target.closest('.xc'),a=e.target.closest('.ws');if(!c&&!a||!elleIzin(e,'harf'))return;if(c?crossCell(c.dataset.k):searchMark())ELLE.tur.harf++});
+$('#bIpucu').addEventListener('click',e=>{if(!elleOlur()||!elleIzin(e,'ipucu'))return;if(G.type==='word'?HEDIYE_ETKI.ipucu_rozeti():HEDIYE_ETKI.kutu_ac())ELLE.tur.ipucu++});
+
+/* ---- canlı çizim ----
+   Kendi listenden gelen turda boş sayfaya parmakla çizilir, çizgi kalır. Hazır çizimde parmak izi söner, her hareket resmin sıradaki çizgisini getirir */
+let inkL=[],inkRenk=MANUEL_RULES.cizim.renk[0];
+const cizListe=()=>String(cfg.cizListe||'').split('\n').map(x=>x.trim().toLocaleLowerCase('tr').replace(/\s+/g,' ')).filter(x=>/^[a-zçğıöşüâîû ]{2,22}$/.test(x)).map((w,i)=>({w,n:i+1}));
+function cizNoYaz(){cfg.cizListe=$('#iCizL').value;const l=cizListe();$('#cizNo').textContent=l.map(x=>`${x.n}. ${x.w}${used.has('cl:'+x.w)?' ✓':''}`).join('  ·  ')}
+$('#iCizL').addEventListener('input',cizNoYaz);
+$('#bCizL').onclick=()=>{const v=$('#iCizL').value.trim(),var_=new Set(cizListe().map(x=>x.w));$('#iCizL').value=(v?v+'\n':'')+shuffle(Object.keys(D).filter(w=>D[w].length>=3&&!var_.has(w)&&!used.has('cl:'+w))).slice(0,10).join('\n');cizNoYaz()};
+function inkCiz(){const c=$('#ink');if(!c)return;const o=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;
+  if(c.width!==Math.round(w*o)||c.height!==Math.round(h*o)){c.width=Math.round(w*o);c.height=Math.round(h*o)}
+  const x=c.getContext('2d'),n=Date.now();x.setTransform(o,0,0,o,0,0);x.clearRect(0,0,w,h);x.lineCap=x.lineJoin='round';
+  /* noktalar kısa kenara göre saklanır: kartın boyu değişince çizim ezilmez */
+  const k=Math.min(w,h),X=p=>w/2+p[0]*k,Y=p=>h/2+p[1]*k;
+  for(const l of inkL){x.globalAlpha=l.son?Math.max(0,1-(n-l.son)/MANUEL_RULES.cizim.sonme):1;x.strokeStyle=l.r;x.lineWidth=MANUEL_RULES.cizim.kalin;const p=l.p;x.beginPath();x.moveTo(X(p[0]),Y(p[0]));
+    for(let i=1;i<p.length-1;i++)x.quadraticCurveTo(X(p[i]),Y(p[i]),(X(p[i])+X(p[i+1]))/2,(Y(p[i])+Y(p[i+1]))/2);const q=p[p.length-1];x.lineTo(X(q)+.01,Y(q));x.stroke()}
+  x.globalAlpha=1}
+function inkKur(){
+  const kendi=!!G.R.elle,c=document.createElement('canvas');c.id='ink';inkL=[];$('#draw .defter').append(c);let akt=null,pid=null,yol=0;
+  const yer=e=>{const b=c.getBoundingClientRect(),k=Math.min(b.width,b.height);return[(e.clientX-b.left-b.width/2)/k,(e.clientY-b.top-b.height/2)/k,k]};
+  const cizgi=()=>{ELLE.tur.cizgi++;if(!kendi)drawTo(G.drawN+1)};
+  c.addEventListener('pointerdown',e=>{if(!e.isTrusted||!G.play||akt)return;pid=e.pointerId;try{c.setPointerCapture(pid)}catch{}akt={r:kendi?inkRenk:'#e8a13a',p:[yer(e)]};yol=0;inkL.push(akt);inkCiz()});
+  c.addEventListener('pointermove',e=>{if(!akt||e.pointerId!==pid)return;const p=yer(e),q=akt.p[akt.p.length-1],m=Math.hypot(p[0]-q[0],p[1]-q[1])*p[2];if(m<2)return;akt.p.push(p);yol+=m;inkCiz()});
+  const bit=e=>{if(!akt||e.pointerId!==pid)return;const l=akt;akt=null;if(yol>=MANUEL_RULES.cizim.enAzYol&&G.play)cizgi();
+    if(!kendi){l.son=Date.now();const sil=()=>{inkL=inkL.filter(x=>!x.son||Date.now()-x.son<MANUEL_RULES.cizim.sonme);inkCiz();if(inkL.some(x=>x.son)&&c.isConnected)requestAnimationFrame(sil)};sil()}};
+  c.addEventListener('pointerup',bit);c.addEventListener('pointercancel',bit);new ResizeObserver(inkCiz).observe(c)}
+function aletKur(){const a=$('#alet'),b=(t,f)=>{const d=document.createElement('button');d.type='button';d.textContent=t;d.onclick=e=>{if(e.isTrusted&&G.play)f(d)};return d};
+  a.append(...MANUEL_RULES.cizim.renk.map(r=>{const d=b('',d=>{inkRenk=r;for(const x of a.children)x.classList.toggle('secili',x===d)});d.style.background=r;d.classList.toggle('secili',r===inkRenk);return d}),b('↩️',()=>{inkL.pop();inkCiz()}),b('🗑️',()=>{inkL=[];inkCiz()}))}
+
+/* ---- dokunuş izi: parmağın gerçekten geçtiği yer kısa süre parlar. Boştayken hiçbir şey çizmez, telefonu ısıtmaz ---- */
+{const c=$('#iz'),x=c.getContext('2d'),M=MANUEL_RULES.iz;let p=[],don=false,basili=null;
+  const ciz=()=>{const n=Date.now(),o=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;if(c.width!==w*o||c.height!==h*o){c.width=w*o;c.height=h*o}
+    x.setTransform(o,0,0,o,0,0);x.clearRect(0,0,w,h);p=p.filter(q=>n-q.z<M.omur);x.lineCap='round';
+    for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];if(b.bas)continue;const k=1-(n-b.z)/M.omur;x.strokeStyle=`rgba(255,214,90,${.75*k})`;x.lineWidth=M.kalin*k;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+    for(const q of p)if(q.bas){const t=(n-q.z)/M.omur;x.strokeStyle=`rgba(255,255,255,${.8*(1-t)})`;x.lineWidth=3;x.beginPath();x.arc(q.x,q.y,10+26*t,0,7);x.stroke()}
+    if(basili){x.fillStyle='rgba(255,236,170,.9)';x.strokeStyle='rgba(120,60,0,.55)';x.lineWidth=2;x.beginPath();x.arc(basili.x,basili.y,9,0,7);x.fill();x.stroke()}
+    if(p.length||basili)requestAnimationFrame(ciz);else don=false};
+  const ekle=(e,bas)=>{if(!e.isTrusted||!cfg.iz||e.target.closest?.('#set,#yayin')){basili=null;return}const q={x:e.clientX,y:e.clientY,z:Date.now(),bas};basili=q;if(e.target.id!=='ink')p.push(q);if(p.length>90)p.shift();if(!don){don=true;requestAnimationFrame(ciz)}};
+  document.addEventListener('pointerdown',e=>ekle(e,true),{passive:true,capture:true});
+  document.addEventListener('pointermove',e=>{if(basili)ekle(e,false)},{passive:true,capture:true});
+  for(const t of['pointerup','pointercancel'])document.addEventListener(t,()=>basili=null,{passive:true,capture:true})}
+
+/* ---- güvenli mod düğmesi ve ekran temizliği ---- */
+function temizEkran(){$('#toast').replaceChildren();$('#kose').replaceChildren();document.body.classList.remove('toastli');clearTimeout(tesT);tesKim.clear();tesBuyuk=false;$('#note').classList.remove('show');yaziBak();bantYaz()}
+function guvYaz(){const a=GUVEN.var('elle'),b=$('#bGuv');b.classList.toggle('acik',a);b.textContent=a?'🛡️ Güvenli mod açık · kapat':'🛡️ Güvenli moda geç'}
+$('#bGuv').onclick=e=>{if(!e.isTrusted)return;if(GUVEN.var('elle'))GUVEN.kaldir('elle');else{MOTOR.bosalt();GUVEN.koy('elle');temizEkran()}guvYaz();masaCiz();hakemTaze();closeDrawer()};
 /* ---- kare bulmaca ---- */
 const enKucuk=n=>document.body.classList.contains('hakemli')?n-6:n; // küçük ekranda hakem düğmelerine yer kalsın
 function kartIci(){const c=$('#card'),s=getComputedStyle(c);return c.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)}
@@ -5669,9 +5779,9 @@ function renderCross(){
   g.style.gridTemplate=`repeat(${X.H},${s}px)/repeat(${X.W},${s}px)`;
   const cells=new Map();
   for(const w of X.list)[...w.it.w].forEach((c,i)=>{const x=w.x+(w.d?0:i),y=w.y+(w.d?i:0),k=x+','+y,v=cells.get(k)||{x,y,c,n:'',done:false};if(!i)v.n=w.n;if(w.done)v.done=true;cells.set(k,v)});
-  for(const[k,v]of cells){const d=document.createElement('div'),show=v.done||X.open.has(k);d.className='xc'+(v.done?' ok':show?' hint':'');d.style.gridArea=`${v.y+1}/${v.x+1}`;d.style.fontSize=s*.6+'px';d.innerHTML=(v.n?`<small>${v.n}</small>`:'')+(show?up(v.c):'');g.append(d)}
+  for(const[k,v]of cells){const d=document.createElement('div'),show=v.done||X.open.has(k);d.dataset.k=k;d.className='xc'+(v.done?' ok':show?' hint':'');d.style.gridArea=`${v.y+1}/${v.x+1}`;d.style.fontSize=s*.6+'px';d.innerHTML=(v.n?`<small>${v.n}</small>`:'')+(show?up(v.c):'');g.append(d)}
   G.cells=cells}
-function crossCell(){const h=[...G.cells].filter(([k,v])=>!v.done&&!G.X.open.has(k));if(h.length<=1)return false;G.X.open.add(h[rnd(h.length)][0]);renderCross();sfx('tus');return true}
+function crossCell(yer){const h=[...G.cells].filter(([k,v])=>!v.done&&!G.X.open.has(k));if(h.length<=1||yer&&!h.some(([k])=>k===yer))return false;G.X.open.add(yer||h[rnd(h.length)][0]);renderCross();sfx('tus');return true}
 
 /* ---- kelime avı ---- */
 function genSearch(){
@@ -5720,7 +5830,7 @@ const altinYazi=(t,c='ans')=>{const y='<svg viewBox="0 0 27 40"><use href="#s-yi
   const d=document.createElement('div');d.className='ansk';d.innerHTML=`${y}<div class="altin ${c}" data-t="${esc(t)}">${esc(t)}</div>${y}`;return d};
 async function finish(winner,pts,notes=[],seri=null){
   if(!G.play)return;G.play=false;G.asama='cevap';const id=G.n,b=document.body.classList;
-  clearTimeout(flashT);bantYaz();b.remove('kor','duello');b.add('bitti','hakemli');sisBitir();if(!winner&&G.type==='word')ZINCIR.bosGecti();IMZA.turBitti();G.oySay++;GUNLUK.yaz('cevap',{not:winner?'bilindi':'süre doldu'});
+  clearTimeout(flashT);bantYaz();b.remove('kor','duello');b.add('bitti','hakemli');sisBitir();if(!winner&&G.type==='word')ZINCIR.bosGecti();IMZA.turBitti();G.oySay++;GUNLUK.yaz('cevap',{el:{...ELLE.tur},not:(winner?'bilindi':'süre doldu')+` · elle ${ELLE.tur.harf} harf, ${ELLE.tur.ipucu} ipucu, ${ELLE.tur.cizgi} çizgi`});
   if(G.type==='word'){
     const R=G.R,kapali=R.open.map((o,i)=>o?-1:i).filter(i=>i>=0);R.open=R.L.map(()=>true);harfDiz(kapali);if(R.draw)drawTo(99,true);if(winner)b.add('bildi');
     const c=$('#clue'),ek=(cls,t)=>{const d=document.createElement('div');d.className=cls;d.textContent=t;return d};
@@ -5738,11 +5848,11 @@ async function finish(winner,pts,notes=[],seri=null){
   await sleep(winner?1500:1100);if(!(G.run&&G.n===id))return;
   hakemAc(true)} // oyun burada durur: sıradaki tur, hakem SONRAKİ TUR'a basınca başlar
 setInterval(()=>{MOTOR.tik();ybSaat();if(!G.play)return;const left=Math.max(0,(G.end-Date.now())/1000),r=Math.min(1,left/G.dur),s=Math.ceil(left);
-  $('#bar').style.setProperty('--p',G.grace?0:r);$('#msec').textContent=G.grace?'⏳ Son cevaplar!':G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`;
+  $('#bar').style.setProperty('--p',G.grace?0:r);$('#msec').textContent=document.body.classList.contains('kopuk')?'📡 Bekliyor':G.grace?'⏳ Son cevaplar!':G.type==='word'?`${s} sn · ${points()} puan`:`${s} sn`;
   const plan=G.type!=='word'?[.65,.52,.42,.32,.24,.16,.08]:G.mode==='zor'?[.3]:[.5,.25];
-  if(G.step<plan.length&&r<plan[G.step]&&otomatikHarf())G.step++;
-  if(G.type==='word'&&G.dur>=45&&G.flash<2&&r<(G.flash?.3:.6)&&MOTOR.izin())flashHint(G.flash++);
-  if(G.type==='word'&&G.R.draw){const n=G.drawAll,auto=Math.max(CIZ2[G.R.w]?2:1,Math.ceil(Math.min(1,(1-r)/.5)*n*.7));
+  if(!cfg.harf&&G.step<plan.length&&r<plan[G.step]&&otomatikHarf())G.step++;
+  if(!cfg.harf&&G.type==='word'&&G.dur>=45&&G.flash<2&&r<(G.flash?.3:.6)&&MOTOR.izin())flashHint(G.flash++);
+  if(!cfg.ciz&&G.type==='word'&&G.R.draw){const n=G.drawAll,auto=Math.max(CIZ2[G.R.w]?2:1,Math.ceil(Math.min(1,(1-r)/.5)*n*.7));
     const hedef=left<12?n:auto+G.drawBonus;if(hedef>G.drawN)drawTo(hedef)}
   if(G.gizli&&Date.now()>=G.gizli){G.gizli=0;document.body.classList.remove('kor');sfx('kart')}else if(G.gizli)$('#korS').textContent=Math.ceil((G.gizli-Date.now())/1000);
   if(G.kart==='duello'&&!G.duello&&(left<=ARENA_RULES.kartlar.duello.son||G.grace)){G.duello=true;document.body.classList.add('duello');bantYaz();sfx('kart')}
@@ -5793,7 +5903,7 @@ setInterval(()=>{if(G.run&&(G.play||G.asama==='cevap')&&Date.now()-noteAt>40000&
 /* TikTok uyarı ya da kısıtlama mesajı yollarsa saatli küçük simge yanar; dokununca kapanır */
 let sonUyari=null;
 const uyar=(neden)=>{sonUyari={z:Date.now(),neden:String(neden||'TikTok uyarısı').replace(/^Webcast|Message$/g,''),mod:MOD[G.mode]&&G.mode!=='imza'?G.mode:null};yyEkle('uya',null,'TikTok uyarısı: '+sonUyari.neden);const b=$('#bWarn');b.innerHTML='⚠️<small>'+new Date().toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})+'</small>';b.classList.add('show');document.body.classList.add('warn');$('#note').classList.remove('show');yaziBak();
-  GUNLUK.kisit(sonUyari.neden,{o2:OY.ozet()});hediyeKapat();GUVEN.koy('uyari');masaCiz()}; // uyarı geldi: hediye etkileri ve oylama ⚙️'dan açılana kadar kapanır, o anın kaydı günlüğe geçer
+  GUNLUK.kisit(sonUyari.neden,{o2:OY.ozet()});hediyeKapat();MOTOR.bosalt();GUVEN.koy('uyari');temizEkran();masaCiz()}; // uyarı geldi: hediye etkileri ve oylama ⚙️'dan açılana kadar kapanır, o anın kaydı günlüğe geçer
 function hediyeKapat(){MOTOR.kapat();if(cfg.hediye){cfg.hediye=false;store.set('cfg',cfg);$('#iHediye').checked=false}}
 
 /* ---- yılbaşı teması: 15 Aralık – 6 Ocak arasında kendiliğinden açık, ⚙️'dan kapatılabilir ----
@@ -6052,7 +6162,7 @@ function connect(){
   status('🟡 Bağlanıyor');
   const s=ws=new WebSocket(`wss://ws.eulerstream.com?uniqueId=${encodeURIComponent(user)}&${auth}=${encodeURIComponent(k)}`);
   lastData=Date.now();
-  s.onopen=()=>{if(ws!==s)return;tries=0;live=true;lastData=Date.now();GUVEN.baglandi();GUNLUK.yaz('bağlandı');statusLine();yyEkle('sis',null,'🟢 TikTok yayınına bağlandı')};
+  s.onopen=()=>{if(ws!==s)return;tries=0;live=true;lastData=Date.now();GUVEN.baglandi();GUNLUK.yaz('bağlandı');if(!isinBas){isinBas=true;if(cfg.isinma>0){isinSon=Date.now()+cfg.isinma*60e3;GUNLUK.yaz('ısınma',{not:cfg.isinma+' dk'})}}statusLine();yyEkle('sis',null,'🟢 TikTok yayınına bağlandı')};
   s.onmessage=e=>{lastData=Date.now();staleMs=75000;let list;try{list=JSON.parse(e.data).messages||[]}catch{return}
     for(const m of list)try{gelenMesaj(m,'canli',oturum)}catch(err){console.warn(err)}}; // bir mesajdaki hata diğerlerini düşürmesin
   s.onclose=e=>{if(ws!==s)return;if(live)G.kopZ=Date.now();live=false;GUVEN.koptu(ERR[e.code]||'kod '+e.code);GUNLUK.yaz('koptu',{not:ERR[e.code]||'kod '+e.code});yyEkle('sis',null,'🔴 Bağlantı: '+(ERR[e.code]||'kod '+e.code));status('🔴 '+(ERR[e.code]||'Koptu '+e.code));toast('Bağlantı: '+(ERR[e.code]||'kod '+e.code));
@@ -6184,7 +6294,7 @@ function takimSonu(){const d=TAKIM.turBitti();takimCiz();if(!d?.bitti)return;con
   setTimeout(()=>{if(TAKIM.var())kose({name:k==null?'=':d.sec[k].ad},'oku',k==null?'⚔️ Berabere':`⚔️ ${d.sec[k].ad} kazandı`,`${d.sec[0].puan.toLocaleString('tr')} – ${d.sec[1].puan.toLocaleString('tr')}`,'',6000)},2600)}
 
 /* ---- kasa: hedef dolunca cevap ekranında 3 seçenekli oylama açılır ---- */
-function kasaBak(){if(!G.kasa||G.asama!=='cevap'||!$('#hakem').classList.contains('show')||OY.var()||OY.kazanan()||!GUVEN.izin())return;G.kasa=false;
+function kasaBak(){if(!G.kasa||G.asama!=='cevap'||!$('#hakem').classList.contains('show')||OY.var()||OY.kazanan()||isinmada()||!GUVEN.izin())return;G.kasa=false;
   if(OY.basla(ARENA_RULES.kasa.secimler,{tur:'kasa'})){kose({name:'🔓'},'odul','Kasa açıldı',`${KASA.durum().hedef} doğru tahmin tamam. Sıradaki turu siz seçin`,'',5500);burst(120);sfx('kasa');oyCiz();hakemTaze()}}
 
 /* ---- yayıncı imza kartı: 4–5 turda bir soru yerine. Büyük geçiş ekranı gelmez, ritim kırılır ---- */
@@ -6202,6 +6312,11 @@ function baglantiBekle(){G.bekle=true;G.asama='bekle';hideWin();gecisKapat();cle
 /* ---- ortak saat: güvenli mod, oylama, VAR, kasa, nabız ---- */
 let varIdi=false,nabizZ=0;
 setInterval(()=>{
+  /* bağlantı 8 sn'den uzun koptuysa soru donar: kimse cevap yazamazken süre işlemez, liste soluklaşır */
+  const simdi=Date.now(),gecen=simdi-donZ,kop=G.run&&baglantiYok();donZ=simdi;document.body.classList.toggle('kopuk',kop);
+  if(kop&&G.play){G.end+=gecen;G.soruZ+=gecen;if(G.gizli)G.gizli+=gecen}
+  if(isinSon&&simdi>=isinSon){isinSon=0;GUNLUK.yaz('ısınma bitti')}
+  $('#bIpucu').hidden=!(cfg.harf&&G.play&&(G.type!=='word'||G.extraI<G.R.extras.length));
   GUVEN.adim();OY.guvenli(GUVEN.durum());OY.tik(G.asama==='gecis'||G.asama==='mola');oyCiz();
   if(Date.now()-nabizZ>1000){nabizZ=Date.now();const s=String(G.run?NABIZ.seviye():0);if(document.body.dataset.nabiz!==s)document.body.dataset.nabiz=s}
   const v=HAKEM.varAcik(),kd=KASA.durum();$('#fsag').textContent=v?`⚖️ VAR ${HAKEM.varKalan()} sn`:G.run?`🔒 ${kd.n}/${kd.hedef}`:'';
@@ -6213,12 +6328,12 @@ setInterval(()=>{
   if(cfg.gec==='25'&&$('#hakem').classList.contains('show')&&!$('#bGec').classList.contains('basildi')&&Date.now()-hakemZ>ARENA_RULES.gecis.basmazsam&&!G.secili&&!OY.var()&&HAKEM.kendiGec())turGec('kendiliğinden');
   /* birkaç turda bir oylama soru sürerken kendiliğinden açılır */
   const K=VOTE_RULES.kendiliginden;
-  if(cfg.oy>0&&G.play&&!G.grace&&G.type==='word'&&!G.kart&&G.oySay>=cfg.oy&&Date.now()-G.soruZ>K.gecikme&&(G.end-Date.now())/1000>K.enAzKalan)oyAc()},250);
+  if(cfg.oy>0&&!isinmada()&&G.play&&!G.grace&&G.type==='word'&&!G.kart&&G.oySay>=cfg.oy&&Date.now()-G.soruZ>K.gecikme&&(G.end-Date.now())/1000>K.enAzKalan)oyAc()},250);
 
 /* ---- yayın öncesi kontrol listesi ve özet ---- */
 function kontrolYaz(){
   const k=$('#kontrol');let kayit=false;try{localStorage.setItem('ka_dene','1');kayit=localStorage.getItem('ka_dene')==='1';localStorage.removeItem('ka_dene')}catch{}
-  const l=onKontrol({ad:!!$('#iUser').value.trim(),anahtar:!!$('#iKey').value.trim(),demo:demoOn,suzgec:SUZ.sina(),foto:$('#iPics').checked,gec:$('#iGec').value,pasif:(cfg.kapali||[]).length,uyari:!!sonUyari&&!sonUyari.gor,muzik:$('#iMusic').checked,kayit});
+  const l=onKontrol({ad:!!$('#iUser').value.trim(),anahtar:!!$('#iKey').value.trim(),demo:demoOn,suzgec:SUZ.sina(),foto:$('#iPics').checked,gec:$('#iGec').value,harf:$('#iHarf').checked,isinma:+$('#iIsin').value,hediye:$('#iHediye').checked,pasif:(cfg.kapali||[]).length,uyari:!!sonUyari&&!sonUyari.gor,muzik:$('#iMusic').checked,kayit});
   k.replaceChildren(...l.map(x=>Object.assign(document.createElement('div'),{className:x.ok?'ok':'dik',textContent:(x.ok?'✅ ':'⚠️ ')+x.yazi})),
     ...['Rahatsız Etme açık, bildirim düşmeyecek','Kendi yayınıma başka hesaptan girmeyeceğim','Telefonun başındayım, turu ben geçireceğim'].map(t=>Object.assign(document.createElement('div'),{className:'elle',textContent:'☐ '+t})))}
 /* bölümler: dokununca pasife alınır, sırada ve oylamada çıkmaz */
@@ -6261,11 +6376,11 @@ function yeniSes(){
 ['touchend','click'].forEach(t=>document.addEventListener(t,()=>{if(!ac)return;if(sesKirik)yeniSes();else if(ac.state!=='running')ac.resume()?.catch?.(()=>{})},{passive:true}));
 addEventListener('pageshow',()=>{acW0=0;try{ac?.resume()?.catch?.(()=>{})}catch{}});
 addEventListener('resize',()=>{fit();if(G.run&&G.type&&G.asama!=='gecis'){if(G.type==='word'){tiles(!G.play);sigdir()}else renderPuzzle()}});
-const KUTULAR={iSound:'sound',iMusic:'music',iPics:'pics',iSafe:'safe',iHediye:'hediye',iYb:'yilbasi',iKalkan:'kalkan',iSis:'sis',iImza:'imza'},SECIM={iGec:'gec',iOy:'oy',iKasa:'kasa',iTus:'tus'},YAZILAR={iNot:'notlar',iUser:'user',iKey:'key',iWords:'words',iBan:'ban'};
+const KUTULAR={iSound:'sound',iMusic:'music',iPics:'pics',iSafe:'safe',iHediye:'hediye',iYb:'yilbasi',iKalkan:'kalkan',iSis:'sis',iImza:'imza',iHarf:'harf',iCiz:'ciz',iIz:'iz'},SECIM={iIsin:'isinma',iGec:'gec',iOy:'oy',iKasa:'kasa',iTus:'tus'},YAZILAR={iCizL:'cizListe',iNot:'notlar',iUser:'user',iKey:'key',iWords:'words',iBan:'ban'};
 function load(){for(const[i,k]of Object.entries(KUTULAR))$('#'+i).checked=!!cfg[k];for(const[i,k]of Object.entries(YAZILAR))$('#'+i).value=cfg[k];
-  for(const[i,k]of Object.entries(SECIM))$('#'+i).value=String(cfg[k]);$('#iTime').value=cfg.time;$('#iSfx').value=cfg.sfx;$('#vSfx').textContent=cfg.sfx+'%';sesYaz();muzBtn();document.body.classList.toggle('safe',cfg.safe)}
+  for(const[i,k]of Object.entries(SECIM))$('#'+i).value=String(cfg[k]);$('#iTime').value=cfg.time;$('#iSfx').value=cfg.sfx;$('#vSfx').textContent=cfg.sfx+'%';sesYaz();muzBtn();cizNoYaz();document.body.classList.toggle('safe',cfg.safe);document.body.classList.toggle('elle',cfg.harf)}
 function save(){for(const[i,k]of Object.entries(KUTULAR))cfg[k]=$('#'+i).checked;for(const[i,k]of Object.entries(YAZILAR))cfg[k]=$('#'+i).value;
-  cfg.gec=$('#iGec').value;cfg.oy=+$('#iOy').value;cfg.kasa=+$('#iKasa').value;cfg.tus=$('#iTus').value;cfg.time=+$('#iTime').value||60;cfg.sfx=+$('#iSfx').value;store.set('cfg',cfg);document.body.classList.toggle('safe',cfg.safe);WORDS=words();MUZ.ayar();muzBtn();ybKur();
+  cfg.isinma=+$('#iIsin').value;cfg.gec=$('#iGec').value;cfg.oy=+$('#iOy').value;cfg.kasa=+$('#iKasa').value;cfg.tus=$('#iTus').value;cfg.time=+$('#iTime').value||60;cfg.sfx=+$('#iSfx').value;store.set('cfg',cfg);document.body.classList.toggle('safe',cfg.safe);document.body.classList.toggle('elle',cfg.harf);WORDS=words();MUZ.ayar();muzBtn();ybKur();
   if(cfg.hediye){GUVEN.kaldir('uyari');MOTOR.ac()}else MOTOR.kapat();kasaKur();if(!cfg.imza)IMZA.sifirla();board();sigdir()}
 function go(){save();try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}keepAwake();$('#set').classList.remove('show');
   if(!G.run){MUZ.sifirla();MOTOR.sifirla();molaKur();G.run=true;G.tahmin=[];board();noteAt=Date.now()-32000;GUNLUK.yaz('başladı',{not:KAPI.tur()==='demo'?'demo':'canlı yayın'});nextRound()}}
@@ -6274,7 +6389,7 @@ $('#bKisit').onclick=()=>{$('#set').classList.remove('show');uyar('Yayıncı iş
 /* ⚙️ › 📋: TikTok'tan gelen sistem mesajları (kısıtlama gelirse ekran görüntüsü alıp göndermek için) */
 const kisaTur=x=>x.replace(/^Webcast|Message$/g,'');
 /* yayın günlüğü: kısıtlama gelirse kopyalayıp göndermek için. İçinde kişi adı ve yorum yoktur, TikTok'un sistem mesajları altına eklenir */
-const gunlukMetni=()=>'KELİME ARENA v27 · YAYIN GÜNLÜĞÜ\n'+GUNLUK.metin()+'\n\nTIKTOK SİSTEM MESAJLARI\n'+(sysLog.length?sysLog.map(x=>`${new Date(x.z).toLocaleString('tr',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})} · ${kisaTur(x.t)}${x.n>1?' ×'+x.n:''}${x.s?' — '+x.s:''}`).join('\n'):'yok');
+const gunlukMetni=()=>'KELİME ARENA v28 · YAYIN GÜNLÜĞÜ\n'+GUNLUK.metin()+'\n\nTIKTOK SİSTEM MESAJLARI\n'+(sysLog.length?sysLog.map(x=>`${new Date(x.z).toLocaleString('tr',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})} · ${kisaTur(x.t)}${x.n>1?' ×'+x.n:''}${x.s?' — '+x.s:''}`).join('\n'):'yok');
 $('#bGunluk').onclick=async()=>{const p=$('#sysPre'),b=$('#bGunluk'),t=gunlukMetni();p.hidden=false;p.textContent=t;p.scrollTop=p.scrollHeight;let ok=true;
   try{await navigator.clipboard.writeText(t)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
   b.textContent=ok?'✅ Kopyalandı, sohbete yapıştır':'Aşağıdaki yazıyı seçip kopyala';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='📋 Yayın günlüğünü kopyala',4000)};
@@ -6296,7 +6411,7 @@ function temizle(etiket,yazi){document.body.classList.remove('big','bitti','bild
 /* ---- gizli bölme: "KELİME ARENA" yazısına 1 sn basılı tut ---- */
 let holdT,drawerT;
 function closeDrawer(){clearTimeout(drawerT);$('#gizli').classList.remove('show');document.body.classList.remove('cekmece')}
-function openDrawer(){closeDrawer();$('#gizli').classList.add('show');document.body.classList.add('cekmece');drawerT=setTimeout(closeDrawer,5000)}
+function openDrawer(){closeDrawer();guvYaz();$('#gizli').classList.add('show');document.body.classList.add('cekmece');drawerT=setTimeout(closeDrawer,5000)}
 const logo=$('.logo'),release=()=>clearTimeout(holdT);
 logo.addEventListener('pointerdown',()=>{release();holdT=setTimeout(openDrawer,900)});
 for(const ev of['pointerup','pointercancel','pointerleave'])logo.addEventListener(ev,release);
@@ -6376,7 +6491,7 @@ $('#iSfx').oninput=()=>{cfg.sfx=+$('#iSfx').value;$('#vSfx').textContent=cfg.sfx
 $('#iSfx').onchange=()=>{store.set('cfg',cfg);sfx('dogru',1)}; // bırakınca örnek çalar: seviyeyi duyarak ayarla
 $('#gear').onclick=()=>{panelTaze();$('#set').classList.add('show')};
 function panelTaze(){const a=DEFTER.arsiv();$('#bArsiv').hidden=!a||KAPI.tur()!=='canli';kontrolYaz();modlarYaz()}
-for(const i of['iUser','iKey','iPics','iMusic','iGec'])$('#'+i).addEventListener('change',()=>kontrolYaz());
+for(const i of['iUser','iKey','iPics','iMusic','iGec','iHarf','iIsin','iHediye'])$('#'+i).addEventListener('change',()=>kontrolYaz());
 $('#bClose').onclick=()=>{save();$('#set').classList.remove('show')};
 $('#bConnect').onclick=()=>{save();if(!cfg.user.trim()||!cfg.key.trim())return alert('Kullanıcı adı ve API anahtarı gerekli');
   oturumBaslat('canli');GUVEN.koptu('ilk bağlantı');go();connect()};
